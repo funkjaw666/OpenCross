@@ -580,7 +580,7 @@ Features (the U of `GET_FEATURE_LEVEL`):
 | 7 | Randomizer (`mods.md` section 8.1) | 1: chests, enemies, shops, encounters and starting gear from a seed |
 | 8 | Floating text (`rules/battle.md` section 14) | 1: the labels, their places, the Hide*Messages switches and the colours |
 | 9 | Detail panel tweaks (`rules/menus.md` section 19) | 1: the description boxes reflowed and scrolled, StatusChance, ConsumIcon, SmallText |
-| 100 | Classic levels (`rules/battle.md` section 15; an id of its own, away from the running numbers) | 1: experience from enemies, a level per character with its growth and grid cells, ExpRate, ReserveShare |
+| 100 | Classic levels (`rules/battle.md` section 15; an id of its own, away from the running numbers) | 1: experience from enemies, a level per character with its growth and grid cells, Mode, ExpRate, ReserveShare |
 
 
 ## 8. Entity and global flag bits

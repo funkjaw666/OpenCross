@@ -143,12 +143,14 @@ void test_feature() {
   const features::Resolved none = features::resolve({}, {});
   const BattleOptions::Levels defaults;
   CHECK(!none.enabled(features::kClassicLevels));
+  CHECK_EQ(none.value(features::kClassicLevels, "Mode"), kNormalMode);
   CHECK_EQ(none.value(features::kClassicLevels, "ExpRate"), defaults.exp_percent);
   CHECK_EQ(none.value(features::kClassicLevels, "ReserveShare"), defaults.reserve_percent);
   const std::vector<std::pair<std::string, std::string>> overrides = {
-      {"ClassicLevels.Enabled", "1"}, {"ClassicLevels.ExpRate", "5000"}, {"ClassicLevels.ReserveShare", "0"}};
+      {"ClassicLevels.Enabled", "1"}, {"ClassicLevels.Mode", "9"}, {"ClassicLevels.ExpRate", "5000"}, {"ClassicLevels.ReserveShare", "0"}};
   const features::Resolved player = features::resolve({}, overrides);
   CHECK(player.enabled(features::kClassicLevels));
+  CHECK_EQ(player.value(features::kClassicLevels, "Mode"), kHardMode);
   CHECK_EQ(player.value(features::kClassicLevels, "ExpRate"), 1000);
   CHECK_EQ(player.value(features::kClassicLevels, "ReserveShare"), 0);
 }
@@ -181,6 +183,11 @@ void test_curve() {
   CHECK_EQ(enemy_exp(32767), 32767);
   CHECK_EQ(enemy_exp(32768), 0);
   CHECK_EQ(enemy_exp(65535), 0);
+  CHECK_EQ(mode_exp_percent(kStoryMode), 200);
+  CHECK_EQ(mode_exp_percent(kNormalMode), 100);
+  CHECK_EQ(mode_exp_percent(kHardMode), 70);
+  CHECK_EQ(mode_exp_percent(-1), 100);
+  CHECK_EQ(mode_exp_percent(3), 100);
   CHECK_EQ(exp_share(300, 75), 225);
   CHECK_EQ(exp_share(101, 75), 75);
   CHECK_EQ(exp_share(300, 0), 0);

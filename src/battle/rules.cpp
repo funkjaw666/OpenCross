@@ -375,6 +375,14 @@ int enemy_exp(int max_hp) {
 
 int exp_share(int exp, int percent) { return static_cast<int>(std::max<s64>(0, static_cast<s64>(exp) * percent / 100)); }
 
+int mode_exp_percent(int mode) {
+  switch (mode) {
+    case kStoryMode: return 200;
+    case kHardMode: return 70;
+    default: return 100;
+  }
+}
+
 // ------------------------------------------------------------------------------------------------ victory
 int gold_reward(int base_total, bool bonus, int percent) {
   const int gear = bonus ? base_total * 125 / 100 : base_total;

@@ -89,11 +89,12 @@ constexpr std::array<Setting, 4> kDetailedDescriptionsSettings = {{
 }};
 
 // Classic levels (battle/rules.h): enemies pay experience and every character grows by a level of its own instead of by the stars.
-// ExpRate scales what the enemies pay, ReserveShare is the share a knocked-out party member and the characters outside the party
-// take, both in percent.
-constexpr std::array<Setting, 3> kClassicLevelsSettings = {{
+// Mode picks what the enemies pay (battle::mode_exp_percent), ExpRate scales it, ReserveShare is the share a knocked-out party member
+// and the characters outside the party take, both in percent.
+constexpr std::array<Setting, 4> kClassicLevelsSettings = {{
     {"Enabled", 0, 0, 1, "Classic levels"},
-    {"ExpRate", 100, 10, 1000, "Experience from enemies, in percent"},
+    {"Mode", 1, 0, 2, "Mode: 0 = story (more experience), 1 = normal, 2 = hard (less experience)"},
+    {"ExpRate", 100, 10, 1000, "Experience from enemies, in percent of the mode's"},
     {"ReserveShare", 75, 0, 100, "Experience share of knocked-out members and characters outside the party, in percent"},
 }};
 
