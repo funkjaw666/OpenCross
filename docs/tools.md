@@ -16,7 +16,7 @@ Common conventions:
 | `OPENCROSS_GAMEDIR` | Game folder when `-g` is absent. Most tools then fall back to the usual discovery (`platform::find_game_dir`); `occ`, `ocaudio`, `ocprd` fail without either. |
 | `-l <lang>` | `ocmovie` only: language of the movie (default `en`). |
 | `-v` | Verbose: `ochd`, `ocstage validate`, `ocbattle soak`, `pac-soak`, `fx-audit`, `versus`, `occ dialogue-*`. |
-| `ocbattleview`, `ocflow`, `ocmenudemo`, `ocshopdemo` | Take no `-g`; they read `opencross.ini` next to the exe (`ocbattleview`: or `--config`) and search for the data as the game does (`[Paths] Source`, `GameDir`, `Disc1` / `Disc2` / `DiscDir`, `[Disc] Region`; `docs/architecture.md` 3.7). |
+| `ocbattleview`, `ocflow`, `ocmenudemo`, `ocshopdemo`, `oclevels` | Take no `-g`; they read `opencross.ini` next to the exe (`ocbattleview`: or `--config`) and search for the data as the game does (`[Paths] Source`, `GameDir`, `Disc1` / `Disc2` / `DiscDir`, `[Disc] Region`; `docs/architecture.md` 3.7). |
 | `ocmodelview` | `-g`, else `OPENCROSS_GAMEDIR`, else `[Paths] GameDir` of `opencross.ini` next to the exe, else discovery. |
 
 `ocbattle soak` exits 1 on anomalies or exceptions, `pac-soak` on exceptions, `versus` on a divergence, `ochd` on decode or size failures, `ocstage validate` when a stage fails; `ocbattle fx-audit` exits 0 after a completed run.
@@ -299,7 +299,21 @@ Source: `tools/ocdisc.cpp`, on the disc reader in `src/import/disc/` (`docs/form
 | `audit` | `<image> --against <cdrom.dat> [--disc N] [--only C1,C2]` | Every file of the disc through the importers the engine uses for it, next to the same importers on the `cdrom.dat` member of that name (`docs/formats/disc.md` 4: disc files carry up to 7 trailing bytes). Both sides serve the same set of files (the disc's, plus the two `.fnd` indexes from `cdrom.dat`). Per-file checks: `tim`, `sszl`, `drp`, `room`, `room-models`, `room-sound` (yos0 banks / yos1 frames), `room-prd`, `model` (field and battle models as the engine reads them), `field-ex`, `weapon`, `stage`, `effect` (battle effect packs and their meshes), `pac`, `music`, `wave` (instrument banks), `menu-model`, and the validators `room-check`, `model-check`, `stage-check` (the format checks of `occ` / `ocstage validate`); whole-game checks run once: `tables`, `menu-tables`, `sfx`, `text-tables` (one per table), `text-rooms`, `text-battles`, `font`, `disc-index`, `title`, `menu-art`, `battle-fx` (every effect slot). A Japanese disc must give the same outcome and the same decoded result (a digest; the trailing zero bytes of a drp entry are not hashed) as the member; another build must import wherever the member does (a validator failing on its edited data is a note, not a problem). Prints per check the files, the failures on each side, the problems and notes, then every problem and note. `--only` runs the named checks. Exit 1 on any problem. About ten minutes per disc in a Debug build. |
 | `drives` | | Every optical drive: device name, disc or no disc, volume label, then for a disc the read mode (raw via READ CD / raw read, or cooked 2048), sector count and the same identity lines as `identify`. Prints `no optical drives` when the system has none. Exit 1 when no drive holds a Chrono Cross disc. |
 
-### 1.16 Files written by the tools
+### 1.16 `oclevels` (classic levels: what the fights pay)
+
+Source: `tools/oclevels.cpp`. `opencross oclevels <outdir>` writes what every fight pays under the classic levels (`rules/battle.md` section 15) as tables, for tuning `ExpRate` against the fights the rooms hold. The data is found as the game finds it, so the tool also runs from disc images. It prints the counts: the rooms and those it could not read, the battle sites and the unresolved ones, the scenes and the boss scenes.
+
+| File | Content |
+|---|---|
+| `stars.csv` | The star table (`formats/battle_data.md` section 1): per star the normal battles its minor growth takes, the pending tenths and the progress step. |
+| `enemies.csv` | Every enemy record: name, max HP, ATK, DEF, HIT, EVD, MAG, MDEF, gold and the innate byte. |
+| `chars.csv` | Every character record: name, its seven starting stats, its seven Lv 99 values and its growth column. |
+| `growth.csv` | Every character record at every level from 1 to 99: the seven stats the level-ups give it (`battle::level_up` from the record `make_party_member` builds) and, as `star_` columns, what `level - 1` star-ups alone give the same record (`typical_star_growth`). Each value is the rounded mean of 32 histories. |
+| `scenes.csv` | Every scene that places an enemy: `boss` (the scene's boss bit), `counted_end` (its battle script ends the fight on a count, `battle::ends_on_count`), `exp` (what `enemy_exp` gives for every copy of every group the party can fight, before `ExpRate`), `enemies` as `id:count` joined by `\|`, and `kept`, the records among them that the party can never target (`battle::scene_opponents`), which pay nothing. |
+| `sites.csv` | Every battle op of the room-script scan (`architecture.md` 4.7), one row per battle id: the room, its story area row and area name, the entity with its role, slot and code offset, the op, the scene of each variant in variant order (eight for an encounter id, one for an id from 0x200; -1 for a variant outside the tables) and each variant's odds out of 2550 (`variant_bands`), both joined by `\|`, `boss` when one of them is a boss scene, the least and most `exp` of the variants and their mean by the odds, and the story values and the conditions of the op's guards. An op whose operand the scan cannot resolve has one row with those columns empty. |
+| `areas.csv` | The story areas in story order with their story values. |
+
+### 1.17 Files written by the tools
 
 | Tool | Output |
 |---|---|
@@ -313,6 +327,7 @@ Source: `tools/ocdisc.cpp`, on the disc reader in `src/import/disc/` (`docs/form
 | `ocflow`, `ocmenudemo`, `ocshopdemo` | `flow_shots/`, `menu_shots/`, `shop_shots/` next to the exe, or the folder given to `--shots`. |
 | `ocaudio decode`, `mix`, `render-seq`, `render-sfx` | The WAV path given. |
 | `ocguide` | The browser profile in `%LOCALAPPDATA%\OpenCross\guides\browser`; `html` also the file given. |
+| `oclevels` | `stars.csv`, `enemies.csv`, `chars.csv`, `growth.csv`, `scenes.csv`, `sites.csv`, `areas.csv` under `<outdir>`. |
 
 ## 2. Gates
 

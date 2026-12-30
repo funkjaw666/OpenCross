@@ -1,6 +1,7 @@
 # Developer tools, linked into opencross.exe and run as `opencross <tool> [args]` (src/tool_main.cpp): one shipped binary.
 #   occ (rooms / models / scripts / effects / saves), octext, ocaudio, ochd, ocprd, ocstage, ocbattle, ocmovie,
-#   ocdisc, ocbattleview, ocbattleseq, ocflow, ocmenudemo, ocshopdemo, ocmodelview, ocsteam, ocguide (the "oc" prefix is optional: `opencross battleview 7`).
+#   ocdisc, ocbattleview, ocbattleseq, ocflow, ocmenudemo, ocshopdemo, ocmodelview, ocsteam, ocguide, oclevels (the "oc" prefix is optional:
+#   `opencross battleview 7`).
 add_library(oc_tools STATIC
   occ.cpp
   occ_save.cpp
@@ -24,6 +25,7 @@ add_library(oc_tools STATIC
   ocmodelview.cpp
   ocsteam.cpp
   ocguide.cpp
+  oclevels.cpp
   model_view.cpp
   tool_util.cpp
   ${CMAKE_SOURCE_DIR}/src/game/battle/demo_main.cpp

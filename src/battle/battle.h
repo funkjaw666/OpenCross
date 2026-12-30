@@ -122,6 +122,9 @@ PartyMember make_party_member(const data::GameTables& tables, int char_id, int s
 // without that record set.
 std::array<int, 7> lv99_targets(const data::GameTables& tables, int record, const std::string& set = "char");
 void unlock_grid(PartyMember& member, const data::GameTables& tables, int star);
+// Classic levels: one level-up of `member`, the growth of the star below its level, added to `gains`; the next star's pending deltas
+// are rolled from `rng`.
+void level_up(PartyMember& member, const data::GameTables& tables, Rng& rng, std::array<int, 7>& gains);
 
 struct Unit {
   bool present = false, pc = false;
@@ -1030,7 +1033,6 @@ class Battle {
   void finish(Outcome outcome, int code = -1);
   void compute_rewards();
   void pay_experience(int exp);
-  void level_up(PartyMember& member, std::array<int, 7>& gains);
   // The innate byte's colour mask is bits 2..7; bit 1 makes the unit absorb elements of its own colour.
   int colour_of(const Unit& unit) const { return data::colour_index_of_bit(static_cast<u8>(unit.innate & 0xFC)); }
   // A multi-caster tech's participants, unit numbers, -1 = none: a PC's double / triple tech lists the party slots holding the

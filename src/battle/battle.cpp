@@ -3652,7 +3652,7 @@ void Battle::pay_experience(int exp) {
     *earner.taken = member.exp - held;
     *earner.gains = {};
     while (member.level < kMaxLevel && member.exp >= exp_at_level(member.level + 1)) {
-      level_up(member, *earner.gains);
+      level_up(member, tables_, rng_, *earner.gains);
       ++*earner.level_ups;
     }
   }
@@ -3661,9 +3661,9 @@ void Battle::pay_experience(int exp) {
 // One level-up: the growth of the star below the level, its whole minor growth and then its pending deltas, each limited by the Lv 99
 // values. Below the top level the stats then become the snapshot, the next star's pending deltas are rolled and the grid cells of the
 // new level open.
-void Battle::level_up(PartyMember& member, std::array<int, 7>& gains) {
+void level_up(PartyMember& member, const data::GameTables& tables, Rng& rng, std::array<int, 7>& gains) {
   const size_t star = static_cast<size_t>(member.level - 1);
-  const int pending_tenths = star < tables_.star_rows.size() ? tables_.star_rows[star][1] : 0;
+  const int pending_tenths = star < tables.star_rows.size() ? tables.star_rows[star][1] : 0;
   for (size_t k = 0; k < 7; ++k) {
     const int before = member.stat[k];
     member.stat[k] += limit_gain(full_minor_growth(member.snap[k], member.pending[k], member.stat[k], pending_tenths), member.stat[k], member.lv99[k]);
@@ -3674,9 +3674,9 @@ void Battle::level_up(PartyMember& member, std::array<int, 7>& gains) {
   ++member.level;
   if (member.level >= kMaxLevel) return;
   member.snap = member.stat;
-  member.pending[0] = next_pending_hp(rng_, member.stat[0], member.lv99[0], member.level - 1);
-  for (size_t k = 1; k < 7; ++k) member.pending[k] = next_pending_stat(rng_, member.stat[k], member.lv99[k], member.level - 1);
-  reopen_grid(member, tables_, member.level - 1);
+  member.pending[0] = next_pending_hp(rng, member.stat[0], member.lv99[0], member.level - 1);
+  for (size_t k = 1; k < 7; ++k) member.pending[k] = next_pending_stat(rng, member.stat[k], member.lv99[k], member.level - 1);
+  reopen_grid(member, tables, member.level - 1);
 }
 
 // ------------------------------------------------------------------------------------------------ AI
