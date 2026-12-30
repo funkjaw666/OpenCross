@@ -178,6 +178,15 @@ void test_curve() {
   CHECK_EQ(level_of_exp(0), 1);
   CHECK_EQ(level_of_exp(-50), 1);
   CHECK_EQ(level_of_exp(2000000000), 99);
+  CHECK_EQ(level_progress(1, 0), 0);
+  CHECK_EQ(level_progress(1, 150), 500);
+  CHECK_EQ(level_progress(1, 299), 996);
+  CHECK_EQ(level_progress(2, 300), 0);
+  CHECK_EQ(level_progress(2, 0), 0);
+  CHECK_EQ(level_progress(2, 5000), 1000);
+  CHECK_EQ(level_progress(98, exp_at_level(98) + 14700), 500);
+  CHECK_EQ(level_progress(99, 0), 1000);
+  CHECK_EQ(level_progress(0, 150), 500);
   CHECK_EQ(enemy_exp(32), 32);
   CHECK_EQ(enemy_exp(-5), 0);
   CHECK_EQ(enemy_exp(32767), 32767);
@@ -633,11 +642,13 @@ void test_session() {
   state.slot.head[save::head::kStarsTotal] = 99;
   CHECK(state.level(0) == (save::CharLevel{99, 1455300}));
   CHECK_EQ(state.exp_to_next_level(0), 0);
+  CHECK_EQ(state.level_progress(0), 1000);
   state.slot.head[save::head::kStarsTotal] = 0;
   state.slot.set_level(5, {200, 77});
   CHECK(state.level(5) == (save::CharLevel{99, 77}));
   state.slot.set_level(5, {3, 1000});
   CHECK_EQ(state.exp_to_next_level(5), 800);
+  CHECK_EQ(state.level_progress(5), 111);
   state.slot.levels.clear();
 
   // A won fight that pays 900: the party's character rises to level 3, the one outside takes 675 and rises to level 2. Both go into the

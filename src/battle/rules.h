@@ -234,6 +234,9 @@ int exp_to_next(int level);
 int exp_at_level(int level);
 // The level a character with `exp` experience has reached.
 int level_of_exp(int exp);
+// How far a character at `level` holding `exp` is on the way to its next level, in thousandths: 0 at the level's first experience and
+// below it, 1000 at the top level.
+int level_progress(int level, int exp);
 // What a defeated enemy pays: its record's max HP. A value above the most a unit holds (32767) is a placeholder that the battle script
 // replaces, and pays nothing.
 int enemy_exp(int max_hp);

@@ -107,8 +107,8 @@ struct CardValues {
   int stamina = 0;
   bool known = true;
   int grid_character = -1;
-  // Classic levels: the level shown after the name, 0 = none.
-  int level = 0;
+  // Classic levels: the level shown after the name, 0 = none, and the way to the next one in thousandths.
+  int level = 0, level_bar = 0;
 };
 
 }  // namespace mainmenu

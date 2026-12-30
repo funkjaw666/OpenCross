@@ -246,6 +246,8 @@ class GameState {
   save::CharLevel level(int character) const;
   // The experience the character still needs for its next level, 0 at the top level.
   int exp_to_next_level(int character) const;
+  // How far the character is on the way to its next level, in thousandths (battle::level_progress).
+  int level_progress(int character) const;
   // eslot < 0: current gear.
   Stats stats_with(int character, int eslot, int item) const;
   // The candidate list of a slot. An accessory list opens with a reserved row (stock_slot -1, item 0; selectable when the slot is

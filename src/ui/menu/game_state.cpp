@@ -172,6 +172,11 @@ int GameState::exp_to_next_level(int character) const {
   return held.exp < next ? static_cast<int>(next - held.exp) : 0;
 }
 
+int GameState::level_progress(int character) const {
+  const save::CharLevel held = level(character);
+  return battle::level_progress(held.level, static_cast<int>(std::min<u32>(held.exp, static_cast<u32>(battle::exp_at_level(battle::kMaxLevel)))));
+}
+
 const data::StatRec* GameState::rec(int character) const {
   if (!rules || !rules->tables || character < 0) return nullptr;
   // The record set of the state (the dream's char20.bin until FE 3F, else char.bin; SaveSlot::dream_records): the +0x30 level masks

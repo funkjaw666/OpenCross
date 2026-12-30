@@ -368,6 +368,13 @@ int level_of_exp(int exp) {
   return level;
 }
 
+int level_progress(int level, int exp) {
+  const int reached = std::clamp(level, 1, kMaxLevel);
+  if (reached >= kMaxLevel) return 1000;
+  const int step = exp_to_next(reached);
+  return static_cast<int>(static_cast<s64>(std::clamp(exp - exp_at_level(reached), 0, step)) * 1000 / step);
+}
+
 int enemy_exp(int max_hp) {
   constexpr int kMostUnitHp = 32767;
   return max_hp > kMostUnitHp ? 0 : std::max(0, max_hp);

@@ -358,7 +358,7 @@ void MainMenu::Impl::card_hd(float card_x, float card_y, int character, bool sta
                   std::min<int>(ch.def, 99), std::min<int>(ch.evd, 99), std::min<int>(ch.mdef, 99)};
   values.stamina = std::min(gs->stamina_recovery(character), 99);
   values.grid_character = character;
-  if (levels_shown()) values.level = gs->level(character).level;
+  if (levels_shown()) values.level = gs->level(character).level, values.level_bar = gs->level_progress(character);
   card_body(card_x, card_y, values, stats, stamina, group_id);
 }
 
@@ -366,6 +366,15 @@ void MainMenu::Impl::card_hd(float card_x, float card_y, int character, bool sta
 void MainMenu::Impl::card_body(float card_x, float card_y, const CardValues& values, bool stats, bool stamina, int group_id) {
   const float number_scale = 0.275f;
   const int lang_idx = lang_index();
+  // Classic levels: the way to the next level as a bar over the rule the frame draws under the name, built as the battle's bars: a
+  // black frame and the part reached one pixel in. The main list's frame and the status panel's carry the rule at their own places.
+  if (values.level > 0 && (group_id == 7 || group_id == 0x34)) {
+    const bool status = group_id == 0x34;
+    const float left = card_x + (status ? 4.0f : 10.5f), right = card_x + (status ? 124.4f : 126.0f), top = card_y + (status ? 23.5f : 24.0f);
+    constexpr float kHeight = 2.8f;
+    rect(PX(left - 1), PY(top - 1), PX(right - left + 2), PY(kHeight + 2), rgb(0, 0, 0));
+    rect(PX(left), PY(top), PX(right - left) * static_cast<float>(values.level_bar) / 1000.0f, PY(kHeight), kGold);
+  }
   // The PS1 draws the card's name 1 pixel left and 4 higher than this layout.
   HL(card_x + (ps1_text() ? 6.0f : 8.2f), card_y + (ps1_text() ? 7.9f : 11.9f), values.name, kName, 0.35f);
   // Classic levels: "Lv" and the level on the name's line, ending 8 before the grid minimap, clear of its frame.
