@@ -178,6 +178,9 @@ void test_curve() {
   CHECK_EQ(level_of_exp(2000000000), 99);
   CHECK_EQ(enemy_exp(32), 32);
   CHECK_EQ(enemy_exp(-5), 0);
+  CHECK_EQ(enemy_exp(32767), 32767);
+  CHECK_EQ(enemy_exp(32768), 0);
+  CHECK_EQ(enemy_exp(65535), 0);
   CHECK_EQ(exp_share(300, 75), 225);
   CHECK_EQ(exp_share(101, 75), 75);
   CHECK_EQ(exp_share(300, 0), 0);

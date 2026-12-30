@@ -368,7 +368,10 @@ int level_of_exp(int exp) {
   return level;
 }
 
-int enemy_exp(int max_hp) { return std::max(0, max_hp); }
+int enemy_exp(int max_hp) {
+  constexpr int kMostUnitHp = 32767;
+  return max_hp > kMostUnitHp ? 0 : std::max(0, max_hp);
+}
 
 int exp_share(int exp, int percent) { return static_cast<int>(std::max<s64>(0, static_cast<s64>(exp) * percent / 100)); }
 
