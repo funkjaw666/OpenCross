@@ -1,5 +1,6 @@
 # Builds the classic-levels work on Windows: the release engine with the Classic Levels mod folder beside it, kept as a build artifact
-# (never a release), then every registered test. Each run's logs go to the branch classic-levels-logs, which every run replaces.
+# and on the branch classic-levels-build (never a release), then every registered test. Each run's logs go to the branch
+# classic-levels-logs. Every run replaces both branches.
 name: classic-levels
 
 on:
@@ -111,6 +112,26 @@ jobs:
           name: opencross-classic-levels
           path: dist
           if-no-files-found: error
+
+      - name: Publish the build to the branch classic-levels-build
+        if: steps.release.outcome == 'success'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $out = "$env:RUNNER_TEMP\oc-build-repo"
+          New-Item -ItemType Directory -Force $out | Out-Null
+          Copy-Item dist\* $out -Recurse
+          $hash = (Get-FileHash "$out\opencross.exe" -Algorithm SHA256).Hash.ToLower()
+          "commit $env:GITHUB_SHA, run $env:GITHUB_RUN_ID attempt $env:GITHUB_RUN_ATTEMPT", "sha256 $hash opencross.exe" | Set-Content "$out\build.txt"
+          git -C $out init -q -b classic-levels-build
+          git -C $out config core.autocrlf false
+          git -C $out add -A -f
+          git -C $out -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Build of run $env:GITHUB_RUN_ID ($env:GITHUB_SHA)"
+          git -C $out push -q --force "https://x-access-token:$env:GH_TOKEN@github.com/$env:GITHUB_REPOSITORY" HEAD:refs/heads/classic-levels-build
+          if ($LASTEXITCODE -ne 0) { "::warning::the build branch could not be pushed" }
+          exit 0
 
       - name: Build and run every registered test
         if: always()
