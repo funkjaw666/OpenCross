@@ -494,6 +494,21 @@ void test_tuning() {
   CHECK_EQ(plus.battle.rewards().exp, 300);
 }
 
+void test_undying() {
+  // The Radius tutorial's first enemy slot never dies, so its record pays nothing; the same record in any other scene pays.
+  for (const int scene : {0, Battle::kUndyingScene}) {
+    data::GameTables tables = make_tables(30000);
+    tables.scenes.resize(static_cast<size_t>(Battle::kUndyingScene) + 1, tables.scenes[0]);
+    ScriptedRng rng{ScriptedRng::Fallback::Lo};
+    NullBrain brain;
+    Battle battle{tables, rng, brain};
+    rng.push(0);
+    rng.push(100);
+    CHECK(battle.start({make_member(0)}, scene, levels_on()));
+    CHECK_EQ(battle.unit(Battle::kUndyingUnit).exp, scene == Battle::kUndyingScene ? 0 : 30000);
+  }
+}
+
 void test_state_hash() {
   // Off, a member's level and experience are no part of the battle's state; on, they are.
   const auto hash_of = [](bool on, int level) {
@@ -752,6 +767,7 @@ int main() {
   test_top_level();
   test_cheats();
   test_tuning();
+  test_undying();
   test_state_hash();
   test_save();
   test_session();

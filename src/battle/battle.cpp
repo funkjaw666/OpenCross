@@ -354,7 +354,7 @@ void Battle::init_enemy(int slot, int monster_id, const BattleOptions& opt, cons
   unit.countdown = rng_.rnd(scene_ > 0x17F ? 1 : 0, ap);
   if (tables_.gear.empty()) unit.eq.wp = 22;
   unit.gold = scale_percent(rec.gold(), tuning.gold_percent);
-  if (opt.levels.on) unit.exp = enemy_exp(scale_percent(rec.max_hp(), tuning.hp_percent));
+  if (opt.levels.on && !undying(slot)) unit.exp = enemy_exp(scale_percent(rec.max_hp(), tuning.hp_percent));
   unit.drop_row = tuning.drop_row >= 0 ? tuning.drop_row : rec.drop_row();
   unit.kind = rec.model();
   unit.drop_base = rec.drop_base();

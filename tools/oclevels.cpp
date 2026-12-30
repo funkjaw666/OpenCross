@@ -68,12 +68,17 @@ bool kept_out(const battle::SceneOpponents& fight, int enemy) {
          std::find(fight.fought.begin(), fight.fought.end(), enemy) == fight.fought.end();
 }
 
-// What a scene pays: every copy of every group it places that the party can fight.
-int scene_exp(const data::GameTables& tables, const data::SceneRec& rec, const battle::SceneOpponents& fight) {
+// What a scene pays: every copy of every group it places that the party can fight, less the unit that never dies.
+int scene_exp(const data::GameTables& tables, const data::SceneRec& rec, const battle::SceneOpponents& fight, int scene) {
   int exp = 0;
+  int slot = battle::kPcSlots;
   for (int group = 0; group < 3; ++group) {
-    if (!places(tables, rec, group) || kept_out(fight, rec.enemy_id(group))) continue;
-    exp += rec.enemy_count(group) * battle::enemy_exp(tables.enemies[static_cast<size_t>(rec.enemy_id(group))].max_hp());
+    if (!places(tables, rec, group)) continue;
+    const int first = slot;
+    slot += rec.enemy_count(group);
+    if (kept_out(fight, rec.enemy_id(group))) continue;
+    const bool undying = scene == battle::Battle::kUndyingScene && first <= battle::Battle::kUndyingUnit && battle::Battle::kUndyingUnit < slot;
+    exp += (rec.enemy_count(group) - (undying ? 1 : 0)) * battle::enemy_exp(tables.enemies[static_cast<size_t>(rec.enemy_id(group))].max_hp());
   }
   return exp;
 }
@@ -209,7 +214,7 @@ int oclevels_main(int argc, char** argv) {
       if (kept_out(fight, enemy)) kept += (kept.empty() ? "" : "|") + std::to_string(enemy);
     ++scene_rows;
     boss_scenes += rec.boss() ? 1 : 0;
-    scenes << std::format("{},{},{},{},{},{}\n", scene, rec.boss() ? 1 : 0, fight.counted_end ? 1 : 0, scene_exp(tables, rec, fight), list, kept);
+    scenes << std::format("{},{},{},{},{},{}\n", scene, rec.boss() ? 1 : 0, fight.counted_end ? 1 : 0, scene_exp(tables, rec, fight, static_cast<int>(scene)), list, kept);
   }
 
   std::ofstream sites(out_dir / "sites.csv", std::ios::binary);
@@ -251,7 +256,7 @@ int oclevels_main(int argc, char** argv) {
           odds_list += (odds_list.empty() ? "" : "|") + std::to_string(share);
           if (!held) continue;
           const data::SceneRec& rec = tables.scenes[static_cast<size_t>(scene)];
-          const int exp = scene_exp(tables, rec, fights[static_cast<size_t>(scene)]);
+          const int exp = scene_exp(tables, rec, fights[static_cast<size_t>(scene)], scene);
           boss = boss || rec.boss();
           least = count ? std::min(least, exp) : exp;
           most = std::max(most, exp);
