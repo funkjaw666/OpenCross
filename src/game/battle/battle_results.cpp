@@ -782,9 +782,9 @@ struct BattleResults::Impl {
     if (cur >= static_cast<int>(gain_list.size())) return;
     const Row& row = rows[static_cast<size_t>(gain_list[static_cast<size_t>(cur)])];
     ps1_text(row.name, 0xB4, 0x42 + dy);
-    // Classic levels: "Lv" at 0x100 and the level the member rose to from 0x110 on the name's line.
+    // Classic levels: "Lv" at 0xFC and, a blank's width after it, the level the member rose to from 0x110 on the name's line.
     if (row.level_ups > 0) {
-      ps1_text(kLevelWord, 0x100, 0x42 + dy);
+      ps1_text(kLevelWord, 0xFC, 0x42 + dy);
       ps1_digits(static_cast<u32>(std::clamp(row.level, 1, 99)), 2, 0x110, 0x42 + dy);
     }
     float y = 0x52 + dy;
