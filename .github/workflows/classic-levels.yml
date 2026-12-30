@@ -101,7 +101,7 @@ jobs:
           Enabled=1
           ; Experience from enemies, in percent (10 to 1000).
           ExpRate=100
-          ; Share of the experience for characters outside the party, in percent (0 to 100).
+          ; Share of the experience for knocked-out members and characters outside the party, in percent (0 to 100).
           ReserveShare=75
           '@ | Set-Content dist\mods\ClassicLevels\mod.ini
 

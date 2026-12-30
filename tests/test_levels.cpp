@@ -285,7 +285,7 @@ void test_lv99_limit() {
 }
 
 void test_shares() {
-  // The party's knocked-out member takes nothing; the characters outside the party take the reserve share, 75 % of 400.
+  // The party's knocked-out member and the characters outside the party take the reserve share, 75 % of 400.
   Fight fight(400);
   BattleOptions opt = levels_on();
   opt.bench = {make_member(7), make_member(5)};
@@ -296,11 +296,12 @@ void test_shares() {
   CHECK_EQ(rewards.exp, 400);
   CHECK_EQ(rewards.exp_gains[0], 400);
   CHECK_EQ(rewards.level_ups[0], 1);
-  CHECK_EQ(rewards.exp_gains[1], 0);
-  CHECK_EQ(rewards.level_ups[1], 0);
-  CHECK_EQ(fight.battle.party()[1].level, 1);
-  CHECK_EQ(fight.battle.party()[1].exp, 0);
-  CHECK(fight.battle.party()[1].stat == (Stats{50, 9, 5, 85, 8, 7, 7}));
+  CHECK_EQ(rewards.exp_gains[1], 300);
+  CHECK_EQ(rewards.level_ups[1], 1);
+  CHECK_EQ(fight.battle.party()[1].level, 2);
+  CHECK_EQ(fight.battle.party()[1].exp, 300);
+  CHECK(rewards.gains[1] == (Stats{27, 33, 20, 0, 13, 2, 0}));
+  CHECK(fight.battle.party()[1].stat == (Stats{77, 42, 25, 85, 21, 9, 7}));
   CHECK_EQ(rewards.bench_exp.size(), 2);
   CHECK_EQ(rewards.bench_exp[0], 300);
   CHECK_EQ(rewards.bench_exp[1], 300);
@@ -314,7 +315,11 @@ void test_shares() {
     Fight other(400);
     BattleOptions share = levels_on(100, percent);
     share.bench = {make_member(7)};
-    CHECK(other.win({make_member(0)}, share));
+    CHECK(other.start({make_member(0), make_member(1)}, share));
+    other.knock_out(1);
+    CHECK(other.finish());
+    CHECK_EQ(other.battle.rewards().exp_gains[1], percent * 4);
+    CHECK_EQ(other.battle.party()[1].level, percent ? 2 : 1);
     CHECK_EQ(other.battle.rewards().bench_exp[0], percent * 4);
     CHECK_EQ(other.battle.bench()[0].level, percent ? 2 : 1);
   }
@@ -421,8 +426,8 @@ void test_top_level() {
 }
 
 void test_cheats() {
-  // Max stat growth: every victory is a level for the party's fighters, however little the enemies pay. The characters outside the
-  // party keep to their share.
+  // Max stat growth: every victory is a level for the party's fighters, however little the enemies pay. The knocked-out member and the
+  // characters outside the party keep to their share.
   Fight fight(10);
   BattleOptions opt = levels_on();
   opt.bench = {make_member(7)};
@@ -436,6 +441,7 @@ void test_cheats() {
   CHECK_EQ(fight.battle.rewards().level_ups[0], 1);
   CHECK_EQ(fight.battle.party()[0].level, 2);
   CHECK_EQ(fight.battle.party()[0].exp, 300);
+  CHECK_EQ(fight.battle.rewards().exp_gains[1], 7);
   CHECK_EQ(fight.battle.party()[1].level, 1);
   CHECK_EQ(fight.battle.rewards().bench_exp[0], 7);
   CHECK_EQ(fight.battle.bench()[0].level, 1);

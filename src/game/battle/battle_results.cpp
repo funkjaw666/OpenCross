@@ -964,7 +964,7 @@ struct BattleResults::Impl {
     pt = 0;
   }
   // The member's gains are applied to the live values - max HP and current HP both rise by the HP gain (cap 999). A knocked-out
-  // member (only with the shared-growth cheat) stays at 0 HP.
+  // member (it has gains with the shared-growth cheat, or when its level rose) stays at 0 HP.
   void show_member(int slot) {
     Row& row = rows[static_cast<size_t>(slot)];
     if (row.shown) return;

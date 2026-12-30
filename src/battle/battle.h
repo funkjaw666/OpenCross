@@ -589,8 +589,8 @@ struct BattleOptions {
   // The Floating text addon: the rules record a TextEvent for what they do without a text of the game's own. Off, nothing is recorded.
   bool text_events = false;
   // Classic levels (an OpenCross feature, off in the game as shipped): a victory pays experience and each character grows by its own
-  // level, not by the stars. exp_percent scales what the enemies pay, reserve_percent is the share the characters outside the party
-  // take of it.
+  // level, not by the stars. exp_percent scales what the enemies pay, reserve_percent is the share a knocked-out party member and the
+  // characters outside the party take of it.
   struct Levels {
     bool on = false;
     int exp_percent = 100;

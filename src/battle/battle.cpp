@@ -3606,8 +3606,9 @@ void Battle::compute_rewards() {
   }
 }
 
-// Classic levels: `exp` = what the defeated enemies pay. Every party member that is not knocked out takes it, every character outside
-// the party the reserve share of it, and each rises while its experience covers the next level. A boss fight still gives its star.
+// Classic levels: `exp` = what the defeated enemies pay. Every party member that is not knocked out takes it, a knocked-out member and
+// every character outside the party the reserve share of it, and each rises while its experience covers the next level. A boss fight
+// still gives its star.
 void Battle::pay_experience(int exp) {
   rewards_.levels = true;
   rewards_.exp = exp_share(exp, opt_.levels.exp_percent);
@@ -3631,12 +3632,15 @@ void Battle::pay_experience(int exp) {
   };
   std::vector<Earner> earners;
   // Cheats: shared growth pays the knocked-out members and the characters outside the party in full.
-  for (size_t i = 0; i < party_.size(); ++i)
-    if (units_[i].conscious() || cheats_.shared_growth)
-      earners.push_back({&party_[i], rewards_.exp, &rewards_.gains[i], &rewards_.exp_gains[i], &rewards_.level_ups[i], cheats_.instant_growth});
+  const int reserve = cheats_.shared_growth ? rewards_.exp : exp_share(rewards_.exp, opt_.levels.reserve_percent);
+  for (size_t i = 0; i < party_.size(); ++i) {
+    const bool conscious = units_[i].conscious();
+    earners.push_back({&party_[i], conscious ? rewards_.exp : reserve, &rewards_.gains[i], &rewards_.exp_gains[i], &rewards_.level_ups[i],
+                       cheats_.instant_growth && (conscious || cheats_.shared_growth)});
+  }
   for (size_t i = 0; i < bench_.size(); ++i)
-    earners.push_back({&bench_[i], cheats_.shared_growth ? rewards_.exp : exp_share(rewards_.exp, opt_.levels.reserve_percent), &rewards_.bench_gains[i],
-                       &rewards_.bench_exp[i], &rewards_.bench_level_ups[i], cheats_.instant_growth && cheats_.shared_growth});
+    earners.push_back({&bench_[i], reserve, &rewards_.bench_gains[i], &rewards_.bench_exp[i], &rewards_.bench_level_ups[i],
+                       cheats_.instant_growth && cheats_.shared_growth});
   // In character id order, as the star-up rolls.
   std::stable_sort(earners.begin(), earners.end(), [](const Earner& lhs, const Earner& rhs) { return lhs.member->char_id < rhs.member->char_id; });
   for (const Earner& earner : earners) {

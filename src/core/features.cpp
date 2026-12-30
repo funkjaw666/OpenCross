@@ -89,11 +89,12 @@ constexpr std::array<Setting, 4> kDetailedDescriptionsSettings = {{
 }};
 
 // Classic levels (battle/rules.h): enemies pay experience and every character grows by a level of its own instead of by the stars.
-// ExpRate scales what the enemies pay, ReserveShare is the share the characters outside the party take, both in percent.
+// ExpRate scales what the enemies pay, ReserveShare is the share a knocked-out party member and the characters outside the party
+// take, both in percent.
 constexpr std::array<Setting, 3> kClassicLevelsSettings = {{
     {"Enabled", 0, 0, 1, "Classic levels"},
     {"ExpRate", 100, 10, 1000, "Experience from enemies, in percent"},
-    {"ReserveShare", 75, 0, 100, "Experience share of characters outside the party, in percent"},
+    {"ReserveShare", 75, 0, 100, "Experience share of knocked-out members and characters outside the party, in percent"},
 }};
 
 // Party swap, the party screen tweaks, the randomizer, floating text, the detail panel tweaks and the classic levels work on the game as
@@ -132,7 +133,7 @@ constexpr std::array<Feature, 10> kFeatures = {{
     {kClassicLevels, 1, "ClassicLevels", "Classic levels", kClassicLevelsSettings, true,
      "Leveling as in a traditional RPG. Defeated enemies give experience, every character has a level of its own up to 99, and a "
      "level-up brings the stat growth and the grid cells a star level used to bring, so fighting more makes the party stronger. Bosses "
-     "still give their stars for summons. Characters outside the party earn a share of the experience."},
+     "still give their stars for summons. Knocked-out members and characters outside the party earn a share of the experience."},
 }};
 
 std::string_view trim(std::string_view text) {
