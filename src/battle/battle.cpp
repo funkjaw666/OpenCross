@@ -448,6 +448,10 @@ void Battle::reset_battle_state() {
   form_owed_ = -1;
 }
 
+void Battle::note_opening() {
+  for (size_t i = 0; i < opening_.size(); ++i) opening_[i] = {units_[i].hp, units_[i].lo};
+}
+
 bool Battle::start(std::vector<PartyMember> party, int scene, const BattleOptions& opt) {
   if (scene < 0 || scene >= static_cast<int>(tables_.scenes.size())) return false;
   if (party.empty() || party.size() > kPcSlots) return false;
@@ -520,6 +524,7 @@ bool Battle::start(std::vector<PartyMember> party, int scene, const BattleOption
   say(std::format("battle start: scene {}  ring [{} {} {}]", scene, data::colour_name(ring_[0]), data::colour_name(ring_[1]),
                   data::colour_name(ring_[2])));
   brain_.begin_battle(*this, rng_);
+  note_opening();
   settle();
   return true;
 }
@@ -573,6 +578,7 @@ bool Battle::start_versus(const VersusSide& side_a, const VersusSide& side_b, in
   for (int unit = 0; unit < kPlayerUnits; ++unit) refresh_seal_flags(unit);
   say(std::format("versus start: field {}  ring [{} {} {}]", battlefield, data::colour_name(ring_[0]), data::colour_name(ring_[1]),
                   data::colour_name(ring_[2])));
+  note_opening();
   settle();
   return true;
 }

@@ -1661,6 +1661,35 @@ struct AttackBrain final : EnemyBrain {
   }
 };
 
+// The enemy turns that come before the first menu are resolved inside start(): the HP and the status word every unit held before them
+// stay readable, and without such a turn they are the units' own.
+void test_opening_state() {
+  Fixture quiet;
+  CHECK(quiet.battle.events().empty());
+  for (int i = 0; i < kUnits; ++i) {
+    CHECK_EQ(quiet.battle.opening_hp(i), quiet.battle.unit(i).hp);
+    CHECK_EQ(quiet.battle.opening_lo(i), quiet.battle.unit(i).lo);
+  }
+  data::GameTables tables = make_tables();
+  ScriptedRng rng{Lo::Fallback::Lo};
+  AttackBrain brain;
+  Battle battle{tables, rng, brain};
+  // The countdown roll is 0: the enemy hits PC 0 before the first menu.
+  rng.push(0);
+  rng.push(0);
+  CHECK(battle.start({make_member(0, "A"), make_member(1, "B"), make_member(2, "C")}, 0));
+  CHECK(!battle.events().empty());
+  CHECK(battle.unit(0).hp < 50);
+  CHECK_EQ(battle.opening_hp(0), 50);
+  CHECK_EQ(battle.opening_lo(0), battle.unit(0).lo);
+  CHECK_EQ(battle.opening_hp(1), 50);
+  CHECK_EQ(battle.opening_hp(3), battle.unit(3).hp);
+  if (!battle.events().empty()) {
+    CHECK_EQ(battle.events().front().hp_before, 50);
+    CHECK_EQ(battle.events().back().hp_after, battle.unit(0).hp);
+  }
+}
+
 void test_frozen_turns() {
   // Frozen landing adds 3 to the countdown; the frozen unit stays out of alive() but its countdown runs, and at 0 an enemy takes its turn:
   // its first action ends the freeze. A frozen PC at 0 gets its script turn instead of the countdown reset; it passes.
@@ -7441,6 +7470,7 @@ int main() {
   test_status_message();
   test_status_mode_codes();
   test_caster_result_slot();
+  test_opening_state();
   test_frozen_turns();
   test_field_ring_writes();
   test_queued_cast_targets();

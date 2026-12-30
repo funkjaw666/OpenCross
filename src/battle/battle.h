@@ -651,6 +651,10 @@ class Battle {
   // ---- views
   const Unit& unit(int index) const { return units_[static_cast<size_t>(index)]; }
   Unit& unit_mut(int index) { return units_[static_cast<size_t>(index)]; }
+  // The HP and status word (Unit::lo) a unit held when the battle was set up, before the turns start() resolves (the enemies' opening
+  // turns): what a view shows until it has presented those turns.
+  int opening_hp(int index) const { return opening_[static_cast<size_t>(index)].hp; }
+  u32 opening_lo(int index) const { return opening_[static_cast<size_t>(index)].lo; }
   const std::array<int, 3>& ring() const { return ring_; }
   // Dev: replaces the field ring (colour indices 0..5, kRingAllColours or -1 per slot).
   void set_ring(const std::array<int, 3>& ring) {
@@ -893,6 +897,8 @@ class Battle {
   void say(std::string line) { log_.push_back(std::move(line)); }
   // The state start() and start_versus() both begin from.
   void reset_battle_state();
+  // Keeps every unit's HP and status word for opening_hp() / opening_lo(), before the scheduler's first pass.
+  void note_opening();
   // The party record a PC unit came from (versus: side B's for units 3..5); null for an enemy or an empty slot.
   PartyMember* record_of(int unit);
   int& stars_left(int side) { return versus_ && side == 1 ? stars_b_ : growth_.counter; }
@@ -1070,6 +1076,11 @@ class Battle {
   Rng& rng_;
   EnemyBrain& brain_;
   std::array<Unit, kUnits> units_{};
+  struct Opening {
+    int hp = 0;
+    u32 lo = 0;
+  };
+  std::array<Opening, kUnits> opening_{};
   std::array<int, 3> ring_{-1, -1, -1};
   // duel_roster_: the whole party of the Lynx duel, of which only the leader stays in party_.
   std::vector<PartyMember> party_, bench_, duel_roster_;

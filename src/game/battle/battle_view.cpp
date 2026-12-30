@@ -603,9 +603,11 @@ void BattleView::run_load_step(LoadJob& job) {
     const int unit_id = job.step - kUnits0;
     const battle::Unit& unit = bunit(unit_id);
     Visual& visual = vis_[static_cast<size_t>(unit_id)];
-    visual.hp_disp = static_cast<float>(unit.hp);
-    visual.hp_shown = unit.hp;
-    visual.status_shown = unit.lo;
+    // The rules have resolved the enemies' opening turns, which play after the intro: the HUD starts from the HP and the status word the
+    // unit held before them.
+    visual.hp_shown = battle_->opening_hp(rules_unit(unit_id));
+    visual.hp_disp = static_cast<float>(visual.hp_shown);
+    visual.status_shown = battle_->opening_lo(rules_unit(unit_id));
     reset_bar_flashes(unit_id);
     if (!unit.present) return;
     bind_unit_model(unit_id);
