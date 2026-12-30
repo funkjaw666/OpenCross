@@ -368,8 +368,8 @@ void MainMenu::Impl::card_body(float card_x, float card_y, const CardValues& val
   const int lang_idx = lang_index();
   // The PS1 draws the card's name 1 pixel left and 4 higher than this layout.
   HL(card_x + (ps1_text() ? 6.0f : 8.2f), card_y + (ps1_text() ? 7.9f : 11.9f), values.name, kName, 0.35f);
-  // Classic levels: "Lv" and the level on the name's line, ending 5 before the grid minimap.
-  if (values.level > 0) HL(card_x + 126.0f, card_y + (ps1_text() ? 7.9f : 11.9f), utf32("Lv " + std::to_string(values.level)), kName, 0.29f, true);
+  // Classic levels: "Lv" and the level on the name's line, ending 8 before the grid minimap, clear of its frame.
+  if (values.level > 0) HL(card_x + 123.0f, card_y + (ps1_text() ? 7.9f : 11.9f), utf32("Lv " + std::to_string(values.level)), kName, 0.29f, true);
   const int innate = values.innate;
   if (!texs.hd()) {
     // Played from the discs the captions are the frame's own; the numbers are sheet digits at the PS1's slots.

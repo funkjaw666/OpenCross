@@ -762,11 +762,12 @@ struct BattleResults::Impl {
     const float panel_y = static_cast<float>(kPanelY) - slide, dy = -slide;
     sheet(kSheetPanels, 3, static_cast<float>(kPanelX), panel_y);
     disc_amount(gold, panel_y + 0x90);
-    // Classic levels: the experience the fight paid in the gold line's digit slots one line above it, on the PowerUp pages; "EXP" stands
-    // where the gold line has its word, after the digits (Japanese) or before them (USA).
+    // Classic levels: the experience the fight paid in the gold line's digit slots, on the PowerUp pages, on a line clear of the panel's
+    // rule below it and of a seventh growth line above it; "EXP" stands where the gold line has its word, after the digits (Japanese)
+    // or from the word's left edge (USA).
     if (exp >= 0 && phase == Phase::PowerUp) {
-      disc_amount(exp, panel_y + 0x82);
-      sheet_name(kExpWord, by_build(0xB4, 0x101), panel_y + 0x82);
+      disc_amount(exp, panel_y + 0x7F);
+      sheet_name(kExpWord, by_build(0xA8, 0x101), panel_y + 0x7F);
     }
     if (phase == Phase::Spoils) disc_spoils(dy);
     else if (phase == Phase::Heal) disc_heal_menu(dy);
