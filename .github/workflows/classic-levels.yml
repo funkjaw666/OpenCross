@@ -1,0 +1,154 @@
+# Builds the classic-levels work on Windows: the release engine with the Classic Levels mod folder beside it, kept as a build artifact
+# (never a release), then every registered test. Each run's logs go to the branch classic-levels-logs, which every run replaces.
+name: classic-levels
+
+on:
+  push:
+    branches: [classic-levels]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: classic-levels-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 240
+    env:
+      VCPKG_ROOT: ${{ github.workspace }}\..\vcpkg
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log folder
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\oc-logs" | Out-Null
+          "OC_LOGS=$env:RUNNER_TEMP\oc-logs" >> $env:GITHUB_ENV
+
+      - name: vcpkg at the manifest baseline
+        shell: pwsh
+        run: |
+          $baseline = (Get-Content vcpkg.json -Raw | ConvertFrom-Json).'builtin-baseline'
+          git clone https://github.com/microsoft/vcpkg $env:VCPKG_ROOT
+          git -C $env:VCPKG_ROOT checkout -q $baseline
+          & "$env:VCPKG_ROOT\bootstrap-vcpkg.bat" -disableMetrics
+          New-Item -ItemType Directory -Force "${{ runner.temp }}\vcpkg-cache" | Out-Null
+          "VCPKG_BINARY_SOURCES=clear;files,$env:RUNNER_TEMP\vcpkg-cache,readwrite" >> $env:GITHUB_ENV
+
+      - id: vcpkg-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}\vcpkg-cache
+          key: vcpkg-${{ hashFiles('vcpkg.json') }}-${{ github.run_id }}
+          restore-keys: |
+            vcpkg-${{ hashFiles('vcpkg.json') }}-
+            vcpkg-
+
+      - id: librempeg-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: third_party/librempeg
+          key: librempeg-${{ hashFiles('scripts/build-librempeg.*', 'scripts/install-librempeg.py') }}
+
+      - name: librempeg
+        if: steps.librempeg-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          choco install nasm make -y --no-progress
+          .\scripts\build-librempeg.ps1 -NasmDir "$env:ProgramFiles\NASM"
+
+      - uses: actions/cache/save@v4
+        if: steps.librempeg-cache.outputs.cache-hit != 'true'
+        with:
+          path: third_party/librempeg
+          key: ${{ steps.librempeg-cache.outputs.cache-primary-key }}
+
+      - name: Build the release engine
+        id: release
+        shell: pwsh
+        run: |
+          $log = "$env:OC_LOGS\build-release.log"
+          cmd /c "pwsh -NoProfile -File build.ps1 release -Target opencross -WholeProgram -VcpkgRoot `"$env:VCPKG_ROOT`" > `"$log`" 2>&1"
+          $code = $LASTEXITCODE
+          Get-Content $log -Tail 400
+          "release build: exit code $code" | Add-Content "$env:OC_LOGS\status.txt"
+          exit $code
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: ${{ runner.temp }}\vcpkg-cache
+          key: ${{ steps.vcpkg-cache.outputs.cache-primary-key }}
+
+      - name: Put the engine and the mod folder together
+        if: steps.release.outcome == 'success'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist\mods\ClassicLevels | Out-Null
+          Copy-Item build\win-x64\bin\Release\opencross.exe dist\
+          @'
+          ; Classic Levels by Funkjaw: leveling as in a traditional RPG, for an OpenCross build that has the ClassicLevels feature.
+          [Mod]
+          Name=Classic Levels
+          Version=0.1
+          Author=Funkjaw
+
+          [ClassicLevels]
+          Enabled=1
+          ; Experience from enemies, in percent (10 to 1000).
+          ExpRate=100
+          ; Share of the experience for characters outside the party, in percent (0 to 100).
+          ReserveShare=75
+          '@ | Set-Content dist\mods\ClassicLevels\mod.ini
+
+      - uses: actions/upload-artifact@v4
+        if: steps.release.outcome == 'success'
+        with:
+          name: opencross-classic-levels
+          path: dist
+          if-no-files-found: error
+
+      - name: Build and run every registered test
+        if: always()
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          $vcvars = "$vs\VC\Auxiliary\Build\vcvars64.bat"
+          $log = "$env:OC_LOGS\build-debug.log"
+          cmd /c "`"$vcvars`" >nul 2>&1 && cmake --build --preset debug -- -k 0 > `"$log`" 2>&1"
+          $build = $LASTEXITCODE
+          Get-Content $log -Tail 200
+          "debug build: exit code $build" | Add-Content "$env:OC_LOGS\status.txt"
+          $log = "$env:OC_LOGS\tests.log"
+          cmd /c "ctest --preset debug --timeout 600 > `"$log`" 2>&1"
+          $tests = $LASTEXITCODE
+          Get-Content $log -Tail 200
+          "tests: exit code $tests" | Add-Content "$env:OC_LOGS\status.txt"
+          if ($build -ne 0) { exit $build }
+          exit $tests
+
+      - name: Publish the logs to the branch classic-levels-logs
+        if: always()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $out = "$env:RUNNER_TEMP\oc-logs-repo"
+          New-Item -ItemType Directory -Force $out | Out-Null
+          Copy-Item "$env:OC_LOGS\*" $out -ErrorAction SilentlyContinue
+          Copy-Item build\win-x64\Testing\Temporary\LastTest.log $out -ErrorAction SilentlyContinue
+          "commit $env:GITHUB_SHA, run $env:GITHUB_RUN_ID attempt $env:GITHUB_RUN_ATTEMPT, job ${{ job.status }}" | Add-Content "$out\status.txt"
+          Get-ChildItem $out -File | Where-Object { $_.Length -gt 30MB } | ForEach-Object { $tail = Get-Content $_.FullName -Tail 200000; Set-Content $_.FullName $tail }
+          Get-ChildItem $out -Filter *.log | Select-String -Pattern ' error [A-Z]+[0-9]+|fatal error|\*\*\*Failed|^FAILED:' | Select-Object -First 10 |
+            ForEach-Object { "::error title=$($_.Filename)::$($_.Line.Trim())" }
+          git -C $out init -q -b classic-levels-logs
+          git -C $out add -A
+          git -C $out -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Logs of run $env:GITHUB_RUN_ID ($env:GITHUB_SHA)"
+          git -C $out push -q --force "https://x-access-token:$env:GH_TOKEN@github.com/$env:GITHUB_REPOSITORY" HEAD:refs/heads/classic-levels-logs
+          if ($LASTEXITCODE -ne 0) { "::warning::the logs branch could not be pushed" }
+          exit 0
