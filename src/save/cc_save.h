@@ -147,6 +147,14 @@ struct SaveChar {
   u8 flags = 0;
 };
 
+// A character's classic level (an OpenCross feature): the level 1..99 and the experience it holds. Level 0: the character has none yet
+// (a save from the game as shipped).
+struct CharLevel {
+  u8 level = 0;
+  u32 exp = 0;
+  bool operator==(const CharLevel&) const = default;
+};
+
 struct SaveSlot {
   std::array<u8, kHeadSize> head{};
   std::array<u8, kTailSize> tail{};
@@ -171,6 +179,8 @@ struct SaveSlot {
   std::array<int, 3> party_added{-1, -1, -1};
   int relief_added = -1;
   std::vector<int> reserve_added;
+  // The classic levels by character id; a character past its end has none. Kept in the side file (OpenCross only).
+  std::vector<CharLevel> levels;
   // Not saved (session only): the records come from char20.bin (the dream: boot / FE 2F state until FE 3F reloads char.bin).
   // OpenCross looks the file's record bytes (level masks, growth column) up in this set (game/new_game.h).
   bool dream_records = false;
@@ -181,6 +191,9 @@ struct SaveSlot {
   bool is_character(int id) const { return id >= 0 && (id < kNumChars || (id >= kFirstAddedChar && id < static_cast<int>(chars.size()))); }
   // The characters the slot holds, in id order.
   std::vector<int> character_ids() const;
+  // The classic level of character `id` (level 0: none). set_level ignores an id that is not a character.
+  CharLevel level(int id) const;
+  void set_level(int id, CharLevel value);
   // Raw-head accessors (writes keep the preview copies in sync where one exists).
   // The party seats: character ids, -1 = empty. set_party takes anything that is not a character as empty (pass -1: with enough
   // characters added, 0xFF is one).

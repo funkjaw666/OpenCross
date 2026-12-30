@@ -772,6 +772,11 @@ std::string FieldWorld::describe_ent(int i) const {
 
 int FieldWorld::debug_char_stat(int id, int what) const {
   if (!gs_ || !gs_->slot.is_character(id)) return -1;
+  // Route `assert charlevel`: the level and the experience of the classic levels (rules/battle.md section 15).
+  if (what == 4 || what == 5) {
+    const save::CharLevel held = gs_->level(id);
+    return what == 4 ? held.level : static_cast<int>(held.exp);
+  }
   const save::SaveChar& character = gs_->slot.chars[static_cast<size_t>(id)];
   return what == 0 ? character.cur_hp : what == 1 ? character.max_hp : character.status;
 }

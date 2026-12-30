@@ -47,14 +47,15 @@ void load_records(const data::GameTables* tables, save::SaveSlot& slot, bool dre
 void derive_growth(const data::GameTables* tables, save::SaveSlot& slot, bool dream, u32 seed);
 // Every record's masks |= el_mask[star][growth column] for star = 0 .. stars - 1 (no cell-existence test, as the PS1); `fresh`
 // also sets every element nibble to kEquippedFill. (The PS1 also rewrites the grid lock bit 0x4000 from the masks; OpenCross
-// derives the lock from the masks: GameState::cell_available.)
+// derives the lock from the masks: GameState::cell_available.) A record with a level of the classic levels is passed over: its masks
+// hold the cells of its level.
 void star_unlocks(const data::GameTables* tables, save::SaveSlot& slot, bool dream, bool fresh);
 // Party {Serge, -, -}, key items = Time Shifter only (the PS1: none), recruited = Serge, lock bitmap = 1, the other roster bitmaps
 // 0. The relief member is not touched.
 void reset_party(save::SaveSlot& slot);
 // Options 2, pad tables kDefaultButtons, play time 0.
 void reset_options(save::SaveSlot& slot);
-// char.bin records (names kept), stars 0, growth, no star unlocks, nibbles 5. dream_records = false.
+// char.bin records (names kept), stars 0, growth, no star unlocks, nibbles 5, no level of the classic levels. dream_records = false.
 void real_records(const data::GameTables* tables, save::SaveSlot& slot, u32 seed);
 // A loaded slot made before a mod added characters holds no record for them (max HP 0): each gets the record a new game gives it
 // (real_records' record, growth and the star unlocks of the slot's stars; name and flags kept). Returns how many records it filled.
@@ -77,15 +78,16 @@ int growth_column(const data::GameTables* tables, const save::SaveSlot& slot, in
 void rde_playinit_end(const data::GameTables* tables, save::SaveSlot& slot, const std::array<u16, 8>* pip_masks, u32 seed);
 // RDE's Pip stat sync, only with 99 stars and Pip in a form 0x2B..0x30: max HP and the six stats become the lv99para.bin record of
 // the form, the current HP moves with max HP (clamped 0..the new max HP), the HP and stat snapshots take the new values; the pending
-// growth words stay. Runs after a fight that changed Pip's form and on a card load whose ext_save.dat pair is not valid.
+// growth words stay. Runs after a fight that changed Pip's form and on a card load whose ext_save.dat pair is not valid. Not for a
+// Pip with a level of the classic levels below 99, who is still growing.
 void pip_form_stats(const data::GameTables* tables, save::SaveSlot& slot);
 // After a fight that changed Pip's form at 99 stars: his masks gain those of a full 99-star growth in the form, the new-game masks
-// plus every el_mask cell of the form's growth column (no cell-existence test).
+// plus every el_mask cell of the form's growth column (no cell-existence test). The same exception as pip_form_stats.
 void pip_form_unlocks(const data::GameTables* tables, save::SaveSlot& slot);
 // Load-time repair of records that missed star-up growth. From kRepairMinStars up, a record whose stats hold less than kRepairFloor
 // of the growth a typical record has at the save's star count (the mean of star-up histories from its char.bin start, averaged over
 // the stats that grow) cannot come from the star-ups; its stats are raised to that typical record, the snapshots follow, the current
-// HP gains what max HP gained. Returns how many records changed.
+// HP gains what max HP gained. A record with a level of the classic levels is left alone. Returns how many records changed.
 inline constexpr int kRepairMinStars = 8;
 inline constexpr double kRepairFloor = 0.35;
 int repair_missed_star_ups(const data::GameTables* tables, save::SaveSlot& slot);

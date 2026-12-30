@@ -107,6 +107,8 @@ struct CardValues {
   int stamina = 0;
   bool known = true;
   int grid_character = -1;
+  // Classic levels: the level shown after the name, 0 = none.
+  int level = 0;
 };
 
 }  // namespace mainmenu
@@ -202,6 +204,8 @@ struct MainMenu::Impl {
   bool eq_list = false;
   // Detail panel tweaks (feature kDetailedDescriptions): the description boxes of the equipment and Elements screens, scrolled by line.
   DescriptionOptions desc;
+  // The Classic levels addon is on (MainMenu::set_classic_levels).
+  bool classic_levels = false;
   ScrollText eq_text, el_text;
   ScrollKeys scroll_keys;
   // key items / settings / save
@@ -360,6 +364,7 @@ struct MainMenu::Impl {
   int party_pick_start() const { return std::min(member, std::max(0, static_cast<int>(party().size()) - 1)); }
 
   // Defined in main_menu_main.cpp.
+  bool levels_shown() const;
   const char* main_label(int row) const;
   void update_main(const Nav& nav);
   void update_roster(const Nav& nav);

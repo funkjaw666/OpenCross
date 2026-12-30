@@ -385,6 +385,7 @@ void MainMenu::set_oc_page(OcPage page, bool on) {
 void MainMenu::set_collection(const save::Collection* collection) { impl_->collection = collection; }
 void MainMenu::set_records_show_all(bool on) { impl_->records_show_all = on; }
 void MainMenu::set_description_options(const DescriptionOptions& options) { impl_->desc = options; }
+void MainMenu::set_classic_levels(bool on) { impl_->classic_levels = on; }
 void MainMenu::set_grid_presets(save::Collection* collection, std::function<void()> changed) {
   impl_->preset_store = collection;
   impl_->preset_changed = std::move(changed);

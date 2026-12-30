@@ -119,6 +119,10 @@ FieldBattleArgs App::make_field_battle_args(const game::FieldWorld::BattleReques
       }
     }
     floating_text_options(features, bopt);
+    // Classic levels: never in the opening dream, whose records are not the game's.
+    bopt.levels.on = features.enabled(features::kClassicLevels) && !gstate.slot.dream_records;
+    bopt.levels.exp_percent = features.value(features::kClassicLevels, "ExpRate");
+    bopt.levels.reserve_percent = features.value(features::kClassicLevels, "ReserveShare");
     if (battle_args.scene == 0x1DD) {
       bopt.duel_names = game::duel_names(gstate, names);
       if (const int relief = gstate.slot.relief(); relief >= 0) bopt.duel_relief = relief;

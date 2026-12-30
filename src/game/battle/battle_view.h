@@ -129,6 +129,8 @@ class BattleView {
     // The randomizer's drop table and enemy tuning (battle::BattleOptions::drops / enemy_tuning).
     std::shared_ptr<const std::vector<data::DropRow>> drops;
     std::array<battle::EnemyTuning, 3> enemy_tuning{};
+    // The Classic levels addon (battle::BattleOptions::levels).
+    battle::BattleOptions::Levels levels;
     // The Floating text addon: where each kind shows (bfloat::Place by bfloat::Kind); all off = the game as shipped.
     std::array<u8, bfloat::kKindCount> float_text{};
     // The Floating text addon: the game's status message is left out when a label says the same (bfloat::label_covers_message).

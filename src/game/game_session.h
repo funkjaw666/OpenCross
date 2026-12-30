@@ -63,6 +63,9 @@ BattleSetup battle_setup(const data::GameTables& tables, const ui::GameState& gs
 // counters and (after a boss) the new grid unlocks. Stamina is not carried (every battle starts at 7.0).
 // Rewards only on Outcome::Victory; HP / status / growth state are written for every outcome, also for the characters that fought and
 // were swapped out (party swap). The saved party itself is not changed (keep_swapped_lineup).
+// A victory paid by the classic levels (battle::Rewards::levels) also writes every character's level and experience, the stats and
+// growth words of the characters outside the party that rose, and opens each risen character's grid cells up to its level; a star-up
+// then opens none.
 // `progress` (optional) receives the growth progress counter after the battle.
 BattleSummary apply_battle_result(ui::GameState& gs, const data::GameTables& tables, const battle::Battle& finished_battle, int* progress = nullptr);
 

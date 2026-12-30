@@ -90,6 +90,9 @@ struct PartyMember {
   int kind = -1;
   // Pip's form change happened in this battle: kind, growth column and the tech cells go back into the save record.
   bool evolved = false;
+  // Classic levels (an OpenCross feature): the level (1..99) and the experience the character holds; the battle reads and raises them
+  // only with BattleOptions::levels on.
+  int level = 1, exp = 0;
 };
 
 // Pip's forms. Kind byte 0x2B base, 0x2C / 0x2D first forms, 0x2E..0x30 second.
@@ -175,6 +178,8 @@ struct Unit {
   // Remembered command-menu cursor of a PC, set by script op 7B (reset value 3).
   std::array<u8, 2> menu_cursor{3, 3};
   int gold = 0, drop_row = 0, drop_base = 0;
+  // Classic levels: the experience the enemy pays when it is defeated (0 with the feature off).
+  int exp = 0;
   // Control block word mode 41 fills with script variable 45 at the cast; script op 0x9F reads it.
   int ctrl12 = 0;
   // Already pilfered (mode 30, one steal per enemy).
@@ -234,6 +239,13 @@ struct Rewards {
   // Stat deltas applied by growth: per party slot, and per BattleOptions::bench entry (star-up, or any victory with shared growth).
   std::array<std::array<int, 7>, kPcSlots> gains{};
   std::vector<std::array<int, 7>> bench_gains;
+  // Classic levels (BattleOptions::levels): `levels` = the fight paid by them; `exp` = what the defeated enemies paid, exp_gains /
+  // bench_exp = what each party slot and each BattleOptions::bench entry took of it, level_ups / bench_level_ups = the levels each rose
+  // (their stat deltas are in gains / bench_gains).
+  bool levels = false;
+  int exp = 0;
+  std::array<int, kPcSlots> exp_gains{}, level_ups{};
+  std::vector<int> bench_exp, bench_level_ups;
 };
 
 // The HUD's element-trap block: shown or not, and the element id each side has trapped (0 none).
@@ -576,6 +588,15 @@ struct BattleOptions {
   std::array<EnemyTuning, 3> enemy_tuning{};
   // The Floating text addon: the rules record a TextEvent for what they do without a text of the game's own. Off, nothing is recorded.
   bool text_events = false;
+  // Classic levels (an OpenCross feature, off in the game as shipped): a victory pays experience and each character grows by its own
+  // level, not by the stars. exp_percent scales what the enemies pay, reserve_percent is the share the characters outside the party
+  // take of it.
+  struct Levels {
+    bool on = false;
+    int exp_percent = 100;
+    int reserve_percent = 75;
+  };
+  Levels levels;
 };
 
 // The knocked-out units when a hit pass starts, as masks of unit slots: `again` = the roster's ones (the party, an enemy whose scripted
@@ -655,6 +676,8 @@ class Battle {
   int scene() const { return scene_; }
   // The party slots fight as monsters (BattleOptions::monster_party): nothing of the fight goes back to the party records.
   bool monster_party() const { return monster_party_; }
+  // Classic levels (BattleOptions::levels) are on for this fight.
+  bool levels_enabled() const { return opt_.levels.on; }
   // ---- party swap (BattleOptions::party_swap)
   // On for this fight: never in a monster-party scene or the Lynx duel.
   bool swap_enabled() const { return opt_.party_swap && !monster_party_ && scene_ != 0x1DD; }
@@ -1000,6 +1023,8 @@ class Battle {
   bool run_plan(int unit, const std::vector<EnemyAction>& plan, bool set_countdown);
   void finish(Outcome outcome, int code = -1);
   void compute_rewards();
+  void pay_experience(int exp);
+  void level_up(PartyMember& member, std::array<int, 7>& gains);
   // The innate byte's colour mask is bits 2..7; bit 1 makes the unit absorb elements of its own colour.
   int colour_of(const Unit& unit) const { return data::colour_index_of_bit(static_cast<u8>(unit.innate & 0xFC)); }
   // A multi-caster tech's participants, unit numbers, -1 = none: a PC's double / triple tech lists the party slots holding the

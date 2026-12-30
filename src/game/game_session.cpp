@@ -106,6 +106,9 @@ battle::PartyMember party_member_from_state(const data::GameTables& tables, cons
   const bool dream = gs.slot.dream_records && tables.char_sets.count("char20") != 0;
   battle::PartyMember member = battle::make_party_member(tables, char_id, star, dream ? "char20" : "char");
   if (!gs.slot.is_character(char_id)) return member;
+  const save::CharLevel held = gs.level(char_id);
+  member.level = held.level;
+  member.exp = static_cast<int>(std::min<u32>(held.exp, static_cast<u32>(battle::exp_at_level(battle::kMaxLevel))));
   // Pip's forms: the evolution rewrites only the record's growth column (3 3 3 4 5 6 for kinds 0x2B..0x30 = char.bin 43..48) and
   // the 2-3 tech cells; the grid layout stays record 43's (identical in 43..48). The kind comes from the record's model id.
   member.growth_col = static_cast<u8>(newgame::growth_column(&tables, gs.slot, char_id, dream));
@@ -229,21 +232,32 @@ BattleSetup battle_setup(const data::GameTables& tables, const ui::GameState& gs
 
 namespace {
 
-// The star-up's grid unlocks: in every record, recruited or not, the el_mask cells of stars 0 .. `star` (the new star) that the
-// record's grid has are opened in the save's per-row masks, whatever the cells hold.
-void star_up_unlocks(ui::GameState& gs, const data::GameTables& tables, int star) {
+// The grid unlocks of stars 0 .. `star` in one record: the el_mask cells that the record's grid has are opened in the save's per-row
+// masks, whatever the cells hold.
+void open_star_cells(ui::GameState& gs, const data::GameTables& tables, int char_id, int star) {
   const bool dream = gs.slot.dream_records && tables.char_sets.count("char20") != 0;
   const int last = std::min<int>(star, static_cast<int>(tables.growth.size()) - 1);
-  for (const int char_id : gs.slot.character_ids()) {
-    const int growth_col = newgame::growth_column(&tables, gs.slot, char_id, dream) & 7;
-    save::SaveChar& save_char = gs.slot.chars[static_cast<size_t>(char_id)];
-    for (int level = 0; level <= last; ++level) {
-      const int cell = tables.growth[static_cast<size_t>(level)][static_cast<size_t>(growth_col)];
-      if (cell == 0xFF || cell >= data::kGridCells) continue;
-      const int row = cell / ui::GameState::kCols, col = cell % ui::GameState::kCols;
-      if (gs.cell_exists(char_id, row, col)) save_char.unlocked[static_cast<size_t>(row)] |= static_cast<u16>(1u << col);
-    }
+  const int growth_col = newgame::growth_column(&tables, gs.slot, char_id, dream) & 7;
+  save::SaveChar& save_char = gs.slot.chars[static_cast<size_t>(char_id)];
+  for (int level = 0; level <= last; ++level) {
+    const int cell = tables.growth[static_cast<size_t>(level)][static_cast<size_t>(growth_col)];
+    if (cell == 0xFF || cell >= data::kGridCells) continue;
+    const int row = cell / ui::GameState::kCols, col = cell % ui::GameState::kCols;
+    if (gs.cell_exists(char_id, row, col)) save_char.unlocked[static_cast<size_t>(row)] |= static_cast<u16>(1u << col);
   }
+}
+
+// The star-up's grid unlocks: every record, recruited or not, opens the cells of stars 0 .. `star` (the new star).
+void star_up_unlocks(ui::GameState& gs, const data::GameTables& tables, int star) {
+  for (const int char_id : gs.slot.character_ids()) open_star_cells(gs, tables, char_id, star);
+}
+
+// Classic levels: a fight's level and experience go into the save, and a character that rose opens the cells of the stars its level
+// holds, 0 .. level - 1.
+void write_level(ui::GameState& gs, const data::GameTables& tables, const battle::PartyMember& member, int level_ups) {
+  if (!gs.slot.is_character(member.char_id)) return;
+  gs.slot.set_level(member.char_id, {static_cast<u8>(member.level), static_cast<u32>(member.exp)});
+  if (level_ups > 0) open_star_cells(gs, tables, member.char_id, member.level - 1);
 }
 
 
@@ -334,7 +348,22 @@ BattleSummary apply_battle_result(ui::GameState& gs, const data::GameTables& tab
     if (drop & 0x8000) sum.elements += gs.add_element(drop & 0x7FFF) ? 1 : 0;
     else sum.items += gs.add_item(drop) ? 1 : 0;
   }
-  if (rewards.star_up) {
+  if (rewards.levels) {
+    // Classic levels: the characters that fought have their stats and growth words written above; those outside the party that rose
+    // get theirs here, recruited or not, as a star-up writes them. The star and the stars current still follow a boss fight.
+    sum.star_up = rewards.star_up;
+    if (rewards.star_up) gs.slot.head[kStarOff] = static_cast<u8>(std::min(99, finished_battle.growth().star));
+    for (size_t i = 0; i < party.size(); ++i) write_level(gs, tables, party[i], rewards.level_ups[i]);
+    for (size_t i = 0; i < finished_battle.bench().size() && i < rewards.bench_level_ups.size(); ++i) {
+      const battle::PartyMember& member = finished_battle.bench()[i];
+      if (!gs.slot.is_character(member.char_id)) continue;
+      write_level(gs, tables, member, rewards.bench_level_ups[i]);
+      if (rewards.bench_level_ups[i] == 0) continue;
+      save::SaveChar& save_char = gs.slot.chars[static_cast<size_t>(member.char_id)];
+      for (int k = 0; k < 7; ++k) set_stat(save_char, k, member.stat[static_cast<size_t>(k)]);
+      write_growth(save_char, member);
+    }
+  } else if (rewards.star_up) {
     sum.star_up = true;
     // The core ran from the real star: its growth state is the new one (stars 0..99).
     gs.slot.head[kStarOff] = static_cast<u8>(std::min(99, finished_battle.growth().star));

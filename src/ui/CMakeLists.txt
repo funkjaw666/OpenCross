@@ -73,7 +73,7 @@ add_library(oc_ui STATIC
   shop/shop_demo.h
   shop/shop_demo.cpp
 )
-target_link_libraries(oc_ui PUBLIC oc_core oc_platform oc_vfs oc_import oc_text oc_render oc_save oc_data SDL3::SDL3)
+target_link_libraries(oc_ui PUBLIC oc_core oc_platform oc_vfs oc_import oc_text oc_render oc_save oc_data oc_battle SDL3::SDL3)
 
 # Status-screen, Enemies-page and Grand Slam picker model views (they need the field Actor, so they live outside oc_ui, which oc_game
 # depends on).

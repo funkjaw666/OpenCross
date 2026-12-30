@@ -395,6 +395,7 @@ void BattleView::run_load_step(LoadJob& job) {
   bopt.swap_reserve = opt.swap_reserve;
   bopt.drops = opt.drops;
   bopt.enemy_tuning = opt.enemy_tuning;
+  bopt.levels = opt.levels;
   float_text_ = opt.float_text;
   hide_status_messages_ = opt.hide_status_messages;
   hide_steal_messages_ = opt.hide_steal_messages;

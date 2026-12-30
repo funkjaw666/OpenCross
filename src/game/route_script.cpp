@@ -1122,6 +1122,13 @@ bool Route::run(const Cmd& cmd, const RouteState& st, platform::Input&, RouteOut
       const bool want_set = args[4] == "set";
       log::info("route: char {} status {:#x}", id, got);
       if (got < 0 || ((got & mask) == mask) != want_set) return bad(std::format("char {} status is {:#x}, expected {:#x} {}", id, got, mask, args[4]));
+    } else if (args[1] == "charlevel") {
+      // assert charlevel <char> <min> <max>
+      int id = 0, lo = 0, hi = 0;
+      if (args.size() < 5 || !to_int(args[2], id) || !to_int(args[3], lo) || !to_int(args[4], hi) || !st.char_stat) return bad("assert charlevel <char> <min> <max>");
+      const int got = st.char_stat(id, 4);
+      log::info("route: char {} level {} exp {} (want {}..{})", id, got, st.char_stat(id, 5), lo, hi);
+      if (got < lo || got > hi) return bad(std::format("char {} level is {}, expected {}..{}", id, got, lo, hi));
     } else if (args[1] == "remote") {
       int want = 0;
       if (!to_int(args[2], want) || !st.remote_drawn) return bad("assert remote <n>");

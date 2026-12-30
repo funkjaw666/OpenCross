@@ -79,6 +79,7 @@
 //   set hp <char> <value> | set status <char> <hexbits>   debug write of a character's current HP / status bits (1 poison, 8 burn,
 //                                 10 sprain, 20 flu)
 //   assert hp <char> <min> <max>  current HP of a character in [min, max]     assert status <char> <hexmask> set|clear
+//   assert charlevel <char> <min> <max>   the character's level of the classic levels in [min, max] (logged with its experience)
 //   request <kind> [arg]          debug: ask the host for what a field opcode would (money <n> = set the gold, battle <encounter> = A3 (battlefield 0), rename <char> = FE 4A, party = FE 5B,
 //                                 save = FE 85 (cleared-save prompt), ngplus = FE 84 (New Game+ list), menu = FE 72 (save-point main menu), disc <n> = FE 65 (n = disc - 1), movie <n> = 7E / D4 (on the disc in use), trading <row> = FE 67, weaponshop <row> = FE 68,
 //                                 party_add <char|name> = add a character to the party (a name: a character mods add, by its name), party_remove <ref> = 7D, keyitem <n> = give key item n, slotdump <n> = write the game as one save
@@ -153,7 +154,8 @@ namespace oc::game {
 //   battle_hit_box() -> "<shown> <cursor> <waiting> <stamina>": the HIT% box drawn (1 / 0), its cursor row, the picks waiting, the menu PC's stamina;
 //   battle_hit_meter() -> "<shown> <picks> <ended>": the HIT% pick meter drawn (1 / 0), each recorded pick's strength from the bottom ("-" = none), the picks whose hit ended;
 //   battle_sig() -> battle state summary (scene, unit HP / KO / outcome), "" = no battle;
-//   char_stat(char, 0 current HP | 1 max HP | 2 status bits) -> value, -1 = none; set_char_stat is the debug write of the same.
+//   char_stat(char, 0 current HP | 1 max HP | 2 status bits | 4 level | 5 experience of the classic levels) -> value, -1 = none;
+//   set_char_stat is the debug write of the same, the levels left out.
 struct RouteState {
   // Driver tick (counts every simulated step, field or battle).
   u64 tick = 0;

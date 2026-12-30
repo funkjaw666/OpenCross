@@ -262,6 +262,7 @@ An assert finishes at once; a failing one stops the run (section 4). Passing ass
 | `config <section> <key> <value>` | The settings in force store that key with that value (as `opencross.ini` would hold it; logged), e.g. `assert config Game RecordsHints full`. A `--config` run never writes its ini, so this is how a route checks a setting changed in a menu. |
 | `hp <char> <min> <max>` | Current HP in the range. |
 | `status <char> <hexmask> set\|clear` | All mask bits are set / not all set. |
+| `charlevel <char> <min> <max>` | The character's level of the classic levels (`rules/battle.md` section 15) in the range, logged with its experience. A character without a stored level stands one above the star level, with the addon on or off. |
 | `near <ent\|player> <x> <z> <tol>` | World position within `tol` of the point. |
 | `facing <who> <angle> [tol]` | Facing (4096 per turn) within `tol` (default 64). |
 | `gap <who> <who> <min> <max>` | Horizontal distance between two entities within the range. |

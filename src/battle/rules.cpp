@@ -350,6 +350,28 @@ std::array<int, 7> typical_star_growth(const std::array<int, 7>& base, const std
   return mean;
 }
 
+// ------------------------------------------------------------------------------------------------ classic levels
+namespace {
+constexpr int kExpPerLevel = 300;
+}  // namespace
+
+int exp_to_next(int level) { return level >= 1 && level < kMaxLevel ? kExpPerLevel * level : 0; }
+
+int exp_at_level(int level) {
+  const int reached = std::clamp(level, 1, kMaxLevel);
+  return kExpPerLevel / 2 * reached * (reached - 1);
+}
+
+int level_of_exp(int exp) {
+  int level = 1;
+  while (level < kMaxLevel && exp >= exp_at_level(level + 1)) ++level;
+  return level;
+}
+
+int enemy_exp(int max_hp) { return std::max(0, max_hp); }
+
+int exp_share(int exp, int percent) { return static_cast<int>(std::max<s64>(0, static_cast<s64>(exp) * percent / 100)); }
+
 // ------------------------------------------------------------------------------------------------ victory
 int gold_reward(int base_total, bool bonus, int percent) {
   const int gear = bonus ? base_total * 125 / 100 : base_total;

@@ -1,0 +1,35 @@
+# Classic levels in Arni (alu_a01f): Serge and Kid at level 1 beat the Arni encounter (two Komodo Pups) for ten times its experience
+# ([Features] ClassicLevels.ExpRate=1000), so both rise. The log has "battle results: exp <n>, level-ups for 2 members" and a
+# "route: char <id> level <n> exp <n>" line for each check. Shots: cl_01 the results screen on the first member's page (each row's
+# level, the EXP line above the gold, the new level on the gains panel), cl_02 the second member's page, cl_03 the spoils, cl_04 the
+# main menu with the level on each card, cl_05 the Status screen with its EXP line.
+0 wait idle 600
+- assert charlevel 0 1 1              # no stars: level 1
+- request party_add 1                 # Kid
+- request battle 1
+- wait battle results 9000            # BattleAuto plays the fight
+- wait 100                            # the fade-in is over
+- screenshot cl_01_first_page.png
+- wait 180                            # auto mode turns each page after 180 ticks
+- screenshot cl_02_second_page.png
+- wait 180
+- screenshot cl_03_spoils.png
+- wait battle end 1800
+- wait idle 900
+- assert charlevel 0 2 9              # Serge and Kid took the experience in full
+- assert charlevel 1 2 9
+- assert charlevel 2 1 9              # a character outside the party: the reserve share
+- tap tab                             # the menu key
+- wait menu open 120
+- wait 40
+- screenshot cl_04_menu.png
+- tap confirm                         # Status: member pick
+- wait 20
+- tap confirm                         # the status screen of the first member
+- wait 90
+- screenshot cl_05_status.png
+- tap cancel
+- wait 40
+- tap cancel
+- wait menu closed 300
+- quit

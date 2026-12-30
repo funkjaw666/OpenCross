@@ -109,6 +109,14 @@ std::vector<int> SaveSlot::character_ids() const {
     if (is_character(id)) ids.push_back(id);
   return ids;
 }
+CharLevel SaveSlot::level(int id) const {
+  return is_character(id) && static_cast<size_t>(id) < levels.size() ? levels[static_cast<size_t>(id)] : CharLevel{};
+}
+void SaveSlot::set_level(int id, CharLevel value) {
+  if (!is_character(id)) return;
+  if (levels.size() <= static_cast<size_t>(id)) levels.resize(static_cast<size_t>(id) + 1);
+  levels[static_cast<size_t>(id)] = value;
+}
 std::array<int, 3> SaveSlot::party() const {
   std::array<int, 3> ids{};
   for (size_t i = 0; i < 3; ++i) {
@@ -485,6 +493,9 @@ inline constexpr u16 kKeyItemNames = 8;
 inline constexpr u16 kCharacters = 9;
 // The party seats and reserve slots that hold them.
 inline constexpr u16 kCharacterSeats = 10;
+// The classic levels: level and experience of every character that has one. The tag is the letters "LV", not the next running number,
+// so that the numbers later sections take never reach it and a save keeps its levels from build to build.
+inline constexpr u16 kLevels = 0x4C56;
 }  // namespace side_tag
 // Item ids the stream keeps: the game's own records.
 constexpr u16 kStreamItems = 0x100;
@@ -838,6 +849,41 @@ void apply_character_seats(SaveSlot& slot, ByteSpan bytes, const std::map<u16, u
   for (u32 i = 0; i < count && 10 + 2 * i + 2 <= bytes.size(); ++i) slot.reserve_added[i] = seat(10 + 2 * i);
 }
 
+// Section kLevels: u16 n + n x {u16 id, u8 level, u32 experience}, every character with a level (an added character by the id
+// kCharacters saved it under).
+constexpr size_t kLevelEntry = 7;
+Bytes level_section(const SaveSlot& slot) {
+  Bytes entries;
+  u32 count = 0;
+  for (const int id : slot.character_ids()) {
+    const CharLevel held = slot.level(id);
+    if (held.level == 0) continue;
+    put16(entries, static_cast<u32>(id));
+    entries.push_back(held.level);
+    put32(entries, held.exp);
+    ++count;
+  }
+  if (count == 0) return {};
+  Bytes out;
+  put16(out, count);
+  out.insert(out.end(), entries.begin(), entries.end());
+  return out;
+}
+void apply_levels(SaveSlot& slot, ByteSpan bytes, const std::map<u16, u16>& moved) {
+  if (bytes.size() < 2) return;
+  const u32 count = rd(&bytes[0], 2);
+  for (u32 i = 0; i < count && 2 + kLevelEntry * (i + 1) <= bytes.size(); ++i) {
+    const u8* entry = &bytes[2 + kLevelEntry * i];
+    const u16 saved = rd16(entry);
+    int id = saved;
+    if (saved >= kNumChars) {
+      const auto it = moved.find(saved);
+      id = it == moved.end() || it->second == 0 ? -1 : it->second;
+    }
+    slot.set_level(id, {entry[2], rd(entry + 3, 4)});
+  }
+}
+
 // Section kModVariables: u16 n + n x {u8 length, length bytes of name, u16 value}, in name order.
 Bytes mod_variable_section(const SaveSlot& slot) {
   Bytes entries;
@@ -877,7 +923,8 @@ Bytes side_file(const SaveSlot& slot) {
                                             {side_tag::kKeyItemIds, key_item_id_section(slot)},
                                             {side_tag::kKeyItemNames, key_item_name_section(slot)},
                                             {side_tag::kCharacters, character_section(slot)},
-                                            {side_tag::kCharacterSeats, character_seat_section(slot)}};
+                                            {side_tag::kCharacterSeats, character_seat_section(slot)},
+                                            {side_tag::kLevels, level_section(slot)}};
   Bytes out(kSideMagic.begin(), kSideMagic.end());
   put32(out, kSideVersion);
   for (const auto& [tag, bytes] : sections) {
@@ -910,7 +957,7 @@ void apply_side_file(SaveSlot& slot) {
     log::warn("save: OpenCross side file {:016x} missing", key);
     return;
   }
-  ByteSpan names, item_names_bytes, key_item_names_bytes, characters, seats;
+  ByteSpan names, item_names_bytes, key_item_names_bytes, characters, seats, levels;
   for (size_t at = kSideHeader; at + kSectionHeader <= bytes.size();) {
     const u32 tag = rd(&bytes[at], 2);
     const u32 size = rd(&bytes[at + 2], 4);
@@ -925,10 +972,13 @@ void apply_side_file(SaveSlot& slot) {
     if (tag == side_tag::kKeyItemNames) key_item_names_bytes = section;
     if (tag == side_tag::kCharacters) characters = section;
     if (tag == side_tag::kCharacterSeats) seats = section;
+    if (tag == side_tag::kLevels) levels = section;
     at += kSectionHeader + size;
   }
   // The added characters first: the element and item names then reach their grids and equipment too.
-  apply_character_seats(slot, seats, apply_characters(slot, characters));
+  const std::map<u16, u16> moved = apply_characters(slot, characters);
+  apply_character_seats(slot, seats, moved);
+  apply_levels(slot, levels, moved);
   apply_element_names(slot, names);
   apply_item_names(slot, item_names_bytes);
   apply_key_item_names(slot, key_item_names_bytes);

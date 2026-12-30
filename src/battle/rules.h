@@ -225,6 +225,20 @@ std::array<int, 7> star_growth(const std::array<int, 7>& base, const std::array<
 std::array<int, 7> typical_star_growth(const std::array<int, 7>& base, const std::array<int, 7>& lv99, int star, Rng& rng, int runs);
 inline int progress_cap(const StarRow& row) { return static_cast<short>(row.step * row.battles); }
 
+// ---- classic levels (an OpenCross feature)
+// A character's level runs from 1 to kMaxLevel. A level-up gives the growth of one star, so level L holds that of the stars 0 .. L - 2.
+inline constexpr int kMaxLevel = 99;
+// The experience the step from `level` to the next one takes: 300 x level, 0 from the top level on.
+int exp_to_next(int level);
+// The experience a character holds when it reaches `level`: every step below it, 150 x level x (level - 1).
+int exp_at_level(int level);
+// The level a character with `exp` experience has reached.
+int level_of_exp(int exp);
+// What a defeated enemy pays: its record's max HP.
+int enemy_exp(int max_hp);
+// `percent` of an experience amount, rounded down, floor 0.
+int exp_share(int exp, int percent);
+
 // ---- victory
 // x125/100 with the gear bonus, then `percent` / 100 (the Cheats tab's gold multiplier), limited to the gold cap.
 constexpr int kRewardGoldCap = 9999999;

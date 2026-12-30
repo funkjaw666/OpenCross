@@ -290,6 +290,25 @@ int main() {
     }
     CHECK(named && numbered);
   }
+  // ---- assert charlevel: a character's level of the classic levels, from the stat hook (4 level, 5 experience)
+  {
+    auto run_level = [](const char* line, int level) {
+      Sim sim;
+      std::string err;
+      CHECK(sim.route.load(write_tmp("oc_route_level.txt", line), &err));
+      sim.st.char_stat = [level](int id, int what) { return id != 7 ? -1 : what == 4 ? level : what == 5 ? 900 : 0; };
+      int guard = 0;
+      while (sim.step() && !sim.last.failed && ++guard < 20) {}
+      return !sim.last.failed;
+    };
+    CHECK(run_level("0 assert charlevel 7 3 3\n- quit\n", 3));
+    CHECK(run_level("0 assert charlevel 7 2 9\n- quit\n", 9));
+    CHECK(!run_level("0 assert charlevel 7 4 9\n- quit\n", 3));
+    CHECK(!run_level("0 assert charlevel 7 1 2\n- quit\n", 3));
+    // No such character, and a missing argument.
+    CHECK(!run_level("0 assert charlevel 8 1 99\n- quit\n", 3));
+    CHECK(!run_level("0 assert charlevel 7 1\n- quit\n", 3));
+  }
   // ---- bad command
   {
     Sim sim;

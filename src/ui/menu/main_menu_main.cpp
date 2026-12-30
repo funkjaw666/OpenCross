@@ -27,6 +27,9 @@ const Str6 kPickLabels[2] = {{{"Use", "Utiliser", "Usa", "Einsetzen", "Usar", "ã
 
 }  // namespace
 
+// The Classic levels addon shows its levels: never in the opening dream, whose records are not the game's.
+bool MainMenu::Impl::levels_shown() const { return classic_levels && gs && !gs->slot.dream_records; }
+
 const char* MainMenu::Impl::main_label(int row) const { return row == kOcRow ? S6(kOpenCrossLabel) : S6(kMainLabels[std::clamp(row, 0, 5)]); }
 
 void MainMenu::Impl::update_main(const Nav& nav) {
@@ -355,6 +358,7 @@ void MainMenu::Impl::card_hd(float card_x, float card_y, int character, bool sta
                   std::min<int>(ch.def, 99), std::min<int>(ch.evd, 99), std::min<int>(ch.mdef, 99)};
   values.stamina = std::min(gs->stamina_recovery(character), 99);
   values.grid_character = character;
+  if (levels_shown()) values.level = gs->level(character).level;
   card_body(card_x, card_y, values, stats, stamina, group_id);
 }
 
@@ -364,6 +368,8 @@ void MainMenu::Impl::card_body(float card_x, float card_y, const CardValues& val
   const int lang_idx = lang_index();
   // The PS1 draws the card's name 1 pixel left and 4 higher than this layout.
   HL(card_x + (ps1_text() ? 6.0f : 8.2f), card_y + (ps1_text() ? 7.9f : 11.9f), values.name, kName, 0.35f);
+  // Classic levels: "Lv" and the level on the name's line, ending 5 before the grid minimap.
+  if (values.level > 0) HL(card_x + 126.0f, card_y + (ps1_text() ? 7.9f : 11.9f), utf32("Lv " + std::to_string(values.level)), kName, 0.29f, true);
   const int innate = values.innate;
   if (!texs.hd()) {
     // Played from the discs the captions are the frame's own; the numbers are sheet digits at the PS1's slots.
@@ -596,6 +602,12 @@ void MainMenu::Impl::build_status() {
   const float panel_x = 42.0f;
   group(Left);
   status_panel(character, panel_x, 42);
+  // Classic levels: the member's experience and what its next level still needs, on a line of their own above the panel.
+  if (levels_shown()) {
+    std::string line = "EXP " + std::to_string(gs->level(character).exp);
+    if (const int next = gs->exp_to_next_level(character); next > 0) line += "   Next " + std::to_string(next);
+    HL(panel_x + (ps1_text() ? 6.0f : 8.2f), ps1_text() ? 22.0f : 26.0f, utf32(line), kText, 0.29f);
+  }
   if (profile) {
     Frame(63, panel_x, 180);
     notch_caption(panel_x, 180, 6);

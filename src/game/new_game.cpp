@@ -21,6 +21,12 @@ const data::CharSet* char_set(const data::GameTables* tables, bool dream) {
 
 u8 u7(int value) { return static_cast<u8>(std::clamp(value, 0, 127)); }
 
+// A record with a level of the classic levels below the top one is still growing by its levels, whatever the stars.
+bool below_top_level(const save::SaveSlot& slot, int char_id) {
+  const int level = slot.level(char_id).level;
+  return level != 0 && level < battle::kMaxLevel;
+}
+
 }  // namespace
 
 const char* record_set(bool dream) { return dream ? "char20" : "char"; }
@@ -88,7 +94,8 @@ void star_unlocks(const data::GameTables* tables, save::SaveSlot& slot, bool dre
   const int stars = slot.head[save::head::kStarsTotal];
   for (const int char_id : slot.character_ids()) {
     save::SaveChar& rec = slot.chars[static_cast<size_t>(char_id)];
-    if (set && tables) {
+    // A record with a level of the classic levels holds the cells of its level already; the stars open none for it.
+    if (set && tables && slot.level(char_id).level == 0) {
       const int col = growth_column(tables, slot, char_id, dream);
       for (int star = 0; star < stars && star < static_cast<int>(tables->growth.size()); ++star) {
         const int cell_code = tables->growth[static_cast<size_t>(star)][static_cast<size_t>(col & 7)];
@@ -126,6 +133,7 @@ void real_records(const data::GameTables* tables, save::SaveSlot& slot, u32 seed
   slot.head[save::head::kPreviewStars] = 0;
   derive_growth(tables, slot, false, seed);
   star_unlocks(tables, slot, false, true);
+  slot.levels.clear();
   slot.dream_records = false;
 }
 
@@ -202,7 +210,7 @@ void rde_playinit_end(const data::GameTables* tables, save::SaveSlot& slot, cons
 void pip_form_stats(const data::GameTables* tables, save::SaveSlot& slot) {
   save::SaveChar& pip = slot.chars[static_cast<size_t>(kPip)];
   const int form = pip.model_id;
-  if (!tables || slot.head[save::head::kStarsTotal] != 99 || form < 0x2B || form > 0x30) return;
+  if (!tables || slot.head[save::head::kStarsTotal] != 99 || form < 0x2B || form > 0x30 || below_top_level(slot, kPip)) return;
   auto it = tables->char_sets.find("char");
   if (it == tables->char_sets.end()) return;
   const data::Lv99& lv99 = it->second.lv99[static_cast<size_t>(form)];
@@ -216,7 +224,7 @@ void pip_form_stats(const data::GameTables* tables, save::SaveSlot& slot) {
 void pip_form_unlocks(const data::GameTables* tables, save::SaveSlot& slot) {
   save::SaveChar& pip = slot.chars[static_cast<size_t>(kPip)];
   const int form = pip.model_id;
-  if (!tables || slot.head[save::head::kStarsTotal] != 99 || form < 0x2B || form > 0x30) return;
+  if (!tables || slot.head[save::head::kStarsTotal] != 99 || form < 0x2B || form > 0x30 || below_top_level(slot, kPip)) return;
   const int column = growth_column(tables, slot, kPip, false) & 7;
   for (size_t row = 0; row < pip.unlocked.size(); ++row) pip.unlocked[row] = static_cast<u16>(pip.unlocked[row] | kInitialUnlocks[row]);
   for (const auto& star : tables->growth) {
@@ -235,6 +243,8 @@ int repair_missed_star_ups(const data::GameTables* tables, save::SaveSlot& slot)
   for (const int char_id : slot.character_ids()) {
     save::SaveChar& rec = slot.chars[static_cast<size_t>(char_id)];
     if (rec.max_hp == 0) continue;
+    // A record with a level of the classic levels grew by its levels: the save's stars say nothing about its stats.
+    if (slot.level(char_id).level != 0) continue;
     const int record = char_id == kPip && rec.model_id >= 0x2B && rec.model_id <= 0x30 ? rec.model_id : char_id;
     if (static_cast<size_t>(record) >= set->second.rec.size() || static_cast<size_t>(record) >= set->second.lv99.size()) continue;
     const data::StatRec& start = set->second.rec[static_cast<size_t>(record)];

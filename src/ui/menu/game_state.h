@@ -241,6 +241,11 @@ class GameState {
   Stats stats(int character) const { return stats_with(character, -1, 0); }
   // Status screen "STAMINA RECOVERY": the character record value plus the stamina accessories.
   int stamina_recovery(int character) const;
+  // Classic levels (an OpenCross feature): the level and experience the character holds. A character without a level of its own (a save
+  // from the game as shipped) stands at the level of the save's stars, star + 1, with that level's first experience.
+  save::CharLevel level(int character) const;
+  // The experience the character still needs for its next level, 0 at the top level.
+  int exp_to_next_level(int character) const;
   // eslot < 0: current gear.
   Stats stats_with(int character, int eslot, int item) const;
   // The candidate list of a slot. An accessory list opens with a reserved row (stock_slot -1, item 0; selectable when the slot is

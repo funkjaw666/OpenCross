@@ -88,11 +88,20 @@ constexpr std::array<Setting, 4> kDetailedDescriptionsSettings = {{
     {"SmallText", 0, 0, 1, "Smaller font, 5 rows of text"},
 }};
 
-// Party swap, the party screen tweaks, the randomizer, floating text and the detail panel tweaks work on the game as shipped (addons).
+// Classic levels (battle/rules.h): enemies pay experience and every character grows by a level of its own instead of by the stars.
+// ExpRate scales what the enemies pay, ReserveShare is the share the characters outside the party take, both in percent.
+constexpr std::array<Setting, 3> kClassicLevelsSettings = {{
+    {"Enabled", 0, 0, 1, "Classic levels"},
+    {"ExpRate", 100, 10, 1000, "Experience from enemies, in percent"},
+    {"ReserveShare", 75, 0, 100, "Experience share of characters outside the party, in percent"},
+}};
+
+// Party swap, the party screen tweaks, the randomizer, floating text, the detail panel tweaks and the classic levels work on the game as
+// shipped (addons).
 // The mod UI and model source ops have no setting: a mod's own scripts use them (and check the level first), and name them in Requires
 // (mod kits). So does the button panel: the engine's own correction of kji_b01i uses it for the story's code machine, and a mod's script
 // can use it for a code of its own.
-constexpr std::array<Feature, 9> kFeatures = {{
+constexpr std::array<Feature, 10> kFeatures = {{
     {kExtensionRange, 1, "", "Extension ops (FE C0-FE FF)", {}},
     {kPartySwap, 3, "PartySwap", "Party swap", kPartySwapSettings, true,
      "Party swapping made available almost everywhere in the game, including battles. Reserve slots set in the party select menu can "
@@ -120,6 +129,10 @@ constexpr std::array<Feature, 9> kFeatures = {{
      "exceeds the box, it becomes scrollable with the right stick or the keyboard's Page Up and Page Down. Additional toggles include: "
      "display hidden element effects, a smaller font size that allows for showing 5 lines at once, and hiding the (Consum.) tag in favor "
      "of a symbol added to the first line."},
+    {kClassicLevels, 1, "ClassicLevels", "Classic levels", kClassicLevelsSettings, true,
+     "Leveling as in a traditional RPG. Defeated enemies give experience, every character has a level of its own up to 99, and a "
+     "level-up brings the stat growth and the grid cells a star level used to bring, so fighting more makes the party stronger. Bosses "
+     "still give their stars for summons. Characters outside the party earn a share of the experience."},
 }};
 
 std::string_view trim(std::string_view text) {

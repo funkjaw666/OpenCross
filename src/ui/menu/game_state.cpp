@@ -4,6 +4,7 @@
 #include <bit>
 #include <map>
 
+#include "battle/rules.h"
 #include "ui/menu/save_layout.h"
 #include "vfs/vfs.h"
 
@@ -155,6 +156,20 @@ int GameState::stamina_recovery(int character) const {
       if (gear && (gear->flags() & data::gearflag::kStamina)) total += gear->mag();
     }
   return total;
+}
+
+save::CharLevel GameState::level(int character) const {
+  const save::CharLevel held = slot.level(character);
+  if (held.level != 0) return {static_cast<u8>(std::min<int>(held.level, battle::kMaxLevel)), held.exp};
+  const int stars = std::min<int>(slot.stars_total(), battle::kMaxLevel - 1);
+  return {static_cast<u8>(stars + 1), static_cast<u32>(battle::exp_at_level(stars + 1))};
+}
+
+int GameState::exp_to_next_level(int character) const {
+  const save::CharLevel held = level(character);
+  if (held.level >= battle::kMaxLevel) return 0;
+  const u32 next = static_cast<u32>(battle::exp_at_level(held.level + 1));
+  return held.exp < next ? static_cast<int>(next - held.exp) : 0;
 }
 
 const data::StatRec* GameState::rec(int character) const {

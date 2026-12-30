@@ -51,6 +51,8 @@ constexpr int kButtonPanel = 6;
 constexpr int kRandomizer = 7;
 constexpr int kFloatingText = 8;
 constexpr int kDetailedDescriptions = 9;
+// A number of its own, away from the running ids: the next feature of another build then never shares its id.
+constexpr int kClassicLevels = 100;
 
 std::span<const Feature> table();
 // nullptr when the build has no such feature. Sections compare case-insensitively.

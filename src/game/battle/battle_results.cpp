@@ -100,6 +100,10 @@ constexpr int kHealCursorRow[3] = {0, 2, 4};
 constexpr int kMsgDigit0 = 1, kMsgStatUp = 0x0B, kMsgHeal = 0x12, kMsgReceived = 0x1A, kMsgArrow = 0x1B, kMsgSlash = 0x1C, kMsgFriends = 0x1D,
               kMsgGrowth = 0x1E, kMsgGrowth99 = 0x20, kMsgHealed = 0x22, kMsgSpoils = 0x23, kMsgAlone = 0x24;
 
+// The Classic levels addon's words (an OpenCross addition: no game text), the same in every language.
+constexpr const char32_t* kLevelWord = U"Lv";
+constexpr const char32_t* kExpWord = U"EXP";
+
 // The nine decimal digits of a value, most significant first; the leading zeros before the last digit are -1.
 std::array<int, 9> split_digits(u32 value) {
   std::array<int, 9> digits{};
@@ -150,6 +154,8 @@ struct BattleResults::Impl {
     int gauge = -1;
     // KO (status 0x80): no gains (unless the shared-growth cheat is on), not healed.
     bool ko = false;
+    // Classic levels: the member's level after the fight (0 = the fight ran without them) and the levels it rose.
+    int level = 0, level_ups = 0;
     // The battle unit's grid (heal menu: healing elements in cells that are open now), and which cells are open
     // (unlocked and not used, flags & 0xC1 == 0).
     std::array<u16, data::kGridCells> unit_cells{};
@@ -215,6 +221,9 @@ struct BattleResults::Impl {
   int cur = 0;
   bool star_up = false, star_page = false;
   int star = 0, counter = 0, gold = 0;
+  // Classic levels: the experience the fight paid (-1 = none to show) and whether a party member rose a level.
+  int exp = -1;
+  bool level_up = false;
   std::vector<Drop> drops;
   // Star-up glyph brightness.
   int pulse = 0x40, pulse_dir = 4;
@@ -376,6 +385,7 @@ struct BattleResults::Impl {
     for (int k = 0; k < 7; ++k) prepare(stat_label(k)), prepare(label(11 + static_cast<u64>(k)));
     for (u64 key : {18ull, 21ull, 23ull, 25ull, 26ull, 27ull, 28ull, 30ull, 31ull, 32ull, 33ull, 34ull, 35ull, 0x10005ull, 0x10006ull}) prepare(label(key));
     prepare(U"Gx");
+    prepare(kLevelWord), prepare(kExpWord);
     for (const Row& row : rows) prepare(row.name);
     for (const Drop& drop : drops) prepare(drop.name);
   }
@@ -408,6 +418,8 @@ struct BattleResults::Impl {
   // Names and numbers drawn as 'osak' glyphs: kb_70 text.
   void big(const std::u32string& text_u32, float x, float y, u32 colour, int align = 0) { txt(kDigits, text_u32, x, y, colour, kBigPx, align); }
   void num(int value, float right, float y, u32 colour = kColDigit) { big(import::utf8_to_u32(std::to_string(value)), right, y, colour, 2); }
+  // Classic levels: "Lv 12".
+  static std::u32string level_text(int level) { return std::u32string(kLevelWord) + U" " + import::utf8_to_u32(std::to_string(std::clamp(level, 1, 99))); }
 
   void draw_wall() {
     if (hd_wall.ok()) quad(hd_wall, edge_x0, 0, edge_w, kScreenLines, 0xFFFFFFFFu, edge_x0 / kTileW, 0, (edge_x0 + edge_w) / kTileW, kScreenLines / kTileH);
@@ -427,6 +439,8 @@ struct BattleResults::Impl {
     // name (6 glyphs at X0 + 0xC, y0 + 8)
     txt(label_slot(), row.name, x0 + 12, y0 + 8, kColRowName, kMidPx);
     const bool after = row.shown;
+    // Classic levels: "Lv" and the level on the name's line, ending 4 before the grid thumbnail; the new level shows with the gains.
+    if (row.level > 0) txt(label_slot(), level_text(after ? row.level : row.level - row.level_ups), x0 + 98, y0 + 8, kColRowName, kMidPx, 2);
     // HP line: label part 20 at (8, 21), current HP digits at X0 + 0x20 + 8 j, "/" part 28 at (55, 21), max at X0 + 0x40 + 8 j
     txt(label_slot(), stat_label(0), x0 + 8, y0 + 21, kColText, kLabelPx);
     txt(label_slot(), U"/", x0 + 54.75f, y0 + 21, kColText, kMidPx);
@@ -489,6 +503,11 @@ struct BattleResults::Impl {
     num(std::clamp(gold, 0, 9999999), kGoldRight + gold_x, py + 144, kColDigit);
     txt(label_slot(), U"G", px + 81 + gold_x, py + 145, kColText, kMidPx);
     txt(label_slot(), received, px + 89 + gold_x, py + 145, kColText, kMidPx);
+    // Classic levels: the experience the fight paid, laid out as the gold line one line above it, on the PowerUp pages.
+    if (exp >= 0 && phase == Phase::PowerUp) {
+      num(std::min(exp, 9999999), kGoldRight + gold_x, py + 130, kColDigit);
+      txt(label_slot(), kExpWord, px + 81 + gold_x, py + 131, kColText, kMidPx);
+    }
     if (phase == Phase::Spoils) draw_spoils(px, py);
     else if (phase == Phase::Heal) draw_heal_menu(px, py);
     else if (phase == Phase::Healed) draw_healed(px, py);
@@ -504,6 +523,8 @@ struct BattleResults::Impl {
     const int slot = gain_list[static_cast<size_t>(cur)];
     const Row& row = rows[static_cast<size_t>(slot)];
     txt(label_slot(), row.name, px - 11, py + 16, kColName, kPanelPx);
+    // Classic levels: the level the member rose to, right-aligned on the name's line.
+    if (row.level_ups > 0) txt(label_slot(), level_text(row.level), px + 120, py + 16, kColName, kPanelPx, 2);
     int line = 0;
     for (int k = 0; k < 7; ++k) {
       if (row.gain[static_cast<size_t>(k)] == 0) continue;
@@ -526,6 +547,8 @@ struct BattleResults::Impl {
     txt(label_slot(), import::utf8_to_u32(std::to_string(counter)), px + 52, py + 32, kColText, kPanelPx);
     txt(label_slot(), label(28), px + 76, py + 32, kColText, kPanelPx);
     txt(label_slot(), import::utf8_to_u32(std::to_string(star)), px + 88, py + 32, kColText, kPanelPx);
+    // Classic levels: the star gives no growth, so its growth message is left out.
+    if (exp >= 0) return;
     const std::u32string msg = label(star >= 99 ? 32 : 30);
     // the EN/FR/.. message carries its own line break; JP uses two keys (30 / 31)
     size_t newline = msg.find(U'\n');
@@ -682,6 +705,13 @@ struct BattleResults::Impl {
     sheet(kSheetPanels, 2, x0, y0);
     sheet_name(row.name, x0 + 12, y0 + 8);
     const bool after = row.shown;
+    // Classic levels: "Lv" from 68 and the level's two digit slots at 84 and 92 on the name's line, before the grid map.
+    if (row.level > 0) {
+      sheet_name(kLevelWord, x0 + 68, y0 + 8);
+      const std::array<int, 9> level = split_digits(static_cast<u32>(std::clamp(after ? row.level : row.level - row.level_ups, 1, 99)));
+      if (level[7] >= 0) sheet(kSheetFont, level[7] + 101, x0 + 84, y0 + 8);
+      sheet(kSheetFont, level[8] + 101, x0 + 92, y0 + 8);
+    }
     const std::array<int, 9> hp = split_digits(static_cast<u32>(std::clamp(row.hp, 0, 999999)));
     bool started = false;
     for (int j = 0; j < 3; ++j) {
@@ -711,22 +741,33 @@ struct BattleResults::Impl {
         sheet(kSheetGrid, level <= row.gauge ? 3 : 2, x0 + 0x66 + 4.0f * static_cast<float>(level), y0 + 6 + 2.0f * static_cast<float>(cell), 0xFFFFFF, 1);
       }
   }
+  // An amount of up to seven digits in the gold line's slots on line `y`: the digits from the first that is not zero, the units always,
+  // and a separator before each full group of three.
+  void disc_amount(int amount, float y) {
+    const std::array<int, 9> digits = split_digits(static_cast<u32>(std::clamp(amount, 0, 9999999)));
+    const float x0 = by_build(0xD4, 0xB8);
+    bool started = false;
+    for (int j = 0; j < 7; ++j) {
+      const int digit = digits[static_cast<size_t>(2 + j)];
+      if (digit <= 0 && !started && j != 6) continue;
+      started = true;
+      sheet(kSheetFont, std::max(digit, 0) + 101, x0 + static_cast<float>(kGoldX[j]), y);
+    }
+    if (digits[2] >= 0) sheet(kSheetFont, 138, by_build(0xDC, 0xC0), y);
+    if (digits[5] >= 0) sheet(kSheetFont, 138, by_build(0xFC, 0xE0), y);
+  }
   // The right panel (levu frame 3 at (0xB0, 0x32), sliding in y), the gold line on every page and the page; the headline (viva frame 5
   // PowerUp / 6 Spoils at (0x134, 0x10), added at colour 0x606060) until the exit.
   void disc_panel() {
     const float panel_y = static_cast<float>(kPanelY) - slide, dy = -slide;
     sheet(kSheetPanels, 3, static_cast<float>(kPanelX), panel_y);
-    const std::array<int, 9> gold_digits = split_digits(static_cast<u32>(std::clamp(gold, 0, 9999999)));
-    const float gold_x = by_build(0xD4, 0xB8);
-    bool started = false;
-    for (int j = 0; j < 7; ++j) {
-      const int digit = gold_digits[static_cast<size_t>(2 + j)];
-      if (digit <= 0 && !started && j != 6) continue;
-      started = true;
-      sheet(kSheetFont, std::max(digit, 0) + 101, gold_x + static_cast<float>(kGoldX[j]), panel_y + 0x90);
+    disc_amount(gold, panel_y + 0x90);
+    // Classic levels: the experience the fight paid in the gold line's digit slots one line above it, on the PowerUp pages; "EXP" stands
+    // where the gold line has its word, after the digits (Japanese) or before them (USA).
+    if (exp >= 0 && phase == Phase::PowerUp) {
+      disc_amount(exp, panel_y + 0x82);
+      sheet_name(kExpWord, by_build(0xB4, 0x101), panel_y + 0x82);
     }
-    if (gold_digits[2] >= 0) sheet(kSheetFont, 138, by_build(0xDC, 0xC0), panel_y + 0x90);
-    if (gold_digits[5] >= 0) sheet(kSheetFont, 138, by_build(0xFC, 0xE0), panel_y + 0x90);
     if (phase == Phase::Spoils) disc_spoils(dy);
     else if (phase == Phase::Heal) disc_heal_menu(dy);
     else if (phase == Phase::Healed) disc_healed(dy);
@@ -740,6 +781,11 @@ struct BattleResults::Impl {
     if (cur >= static_cast<int>(gain_list.size())) return;
     const Row& row = rows[static_cast<size_t>(gain_list[static_cast<size_t>(cur)])];
     ps1_text(row.name, 0xB4, 0x42 + dy);
+    // Classic levels: "Lv" at 0x100 and the level the member rose to from 0x110 on the name's line.
+    if (row.level_ups > 0) {
+      ps1_text(kLevelWord, 0x100, 0x42 + dy);
+      ps1_digits(static_cast<u32>(std::clamp(row.level, 1, 99)), 2, 0x110, 0x42 + dy);
+    }
     float y = 0x52 + dy;
     for (int k = 0; k < 7; ++k) {
       const int gain = row.gain[static_cast<size_t>(k)];
@@ -766,6 +812,8 @@ struct BattleResults::Impl {
     ps1_text(message(kMsgDigit0 + count[8]), by_build(0xF4, count[7] >= 0 ? 0xF0 : 0xE4), line);
     if (stars[7] >= 0) ps1_text(message(kMsgDigit0 + stars[7]), 0x108, line);
     ps1_text(message(kMsgDigit0 + stars[8]), static_cast<float>(stars[7] >= 0 ? 0x114 : 0x108), line);
+    // Classic levels: the star gives no growth, so the leader's name and the growth lines are left out.
+    if (exp >= 0) return;
     const float left = by_build(0xAC, 0xB4);
     const int lead = first_present();
     const std::u32string name = lead >= 0 ? rows[static_cast<size_t>(lead)].name : std::u32string();
@@ -1007,7 +1055,7 @@ struct BattleResults::Impl {
       // settles from 0x18
       slide -= slide / 8.0f;
       if (slide < 0.5f) slide = 0;
-      if (age == kSettle && star_up) play(0x14);
+      if (age == kSettle && (star_up || level_up)) play(0x14);
     }
     // glyph brightness 0x40..0x80
     pulse += pulse_dir;
@@ -1140,6 +1188,8 @@ bool BattleResults::open(const battle::Battle& finished, int scene_id) {
     row.unit_cells = unit.cells;
     for (size_t cell = 0; cell < row.open.size(); ++cell) row.open[cell] = unit.usable[cell] && !unit.used[cell];
     for (int gain : row.gain) row.has_gain = row.has_gain || gain != 0;
+    if (finished.levels_enabled()) row.level = member.level, row.level_ups = rewards.level_ups[i];
+    row.has_gain = row.has_gain || row.level_ups > 0;
     if (row.has_gain) impl.gain_list.push_back(static_cast<int>(i));
   }
   // Debug: start the screen with every living member at this HP (heal menu tests).
@@ -1163,6 +1213,8 @@ bool BattleResults::open(const battle::Battle& finished, int scene_id) {
     }
   }
   impl.gold = rewards.gold;
+  impl.exp = rewards.levels ? rewards.exp : -1;
+  impl.level_up = std::any_of(impl.rows.begin(), impl.rows.end(), [](const Impl::Row& row) { return row.level_ups > 0; });
   impl.star_up = rewards.star_up;
   // Debug: show the star-up page as after a boss fight (the rewards are not changed).
   if (std::getenv("OC_RESULTS_STAR")) impl.star_up = true;
@@ -1211,6 +1263,9 @@ bool BattleResults::open(const battle::Battle& finished, int scene_id) {
   const auto elements = std::count_if(impl.drops.begin(), impl.drops.end(), [](const Impl::Drop& drop) { return drop.element; });
   log::info("battle results: gold {} items {} elements {} gains for {} members{}", impl.gold, impl.drops.size() - static_cast<size_t>(elements), elements, impl.gain_list.size(),
             impl.star_up ? " (star up)" : "");
+  if (impl.exp >= 0)
+    log::info("battle results: exp {}, level-ups for {} members", impl.exp,
+              std::count_if(impl.rows.begin(), impl.rows.end(), [](const Impl::Row& row) { return row.level_ups > 0; }));
   return true;
 }
 

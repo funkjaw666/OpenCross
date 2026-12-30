@@ -83,6 +83,7 @@ void carry_over(const save::SaveSlot& cleared, save::SaveSlot& dst, const data::
     rec.unk_be = src.unk_be;
     rec.atk = src.atk, rec.def = src.def, rec.hit = src.hit, rec.evd = src.evd, rec.mag = src.mag, rec.mdef = src.mdef;
     rec.bonus = src.bonus;
+    dst.set_level(char_id, cleared.level(char_id));
   }
   for (const save::ItemStack& item : cleared.items)
     if (item.qty != 0 && carries_item(item.id)) add_stack(dst.items, item.id, item.qty);

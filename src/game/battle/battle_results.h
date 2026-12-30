@@ -10,6 +10,8 @@
 // original art only swaps the font files (small_font_*) and the portrait folder (hd/battle/face/1999). Played from the PS1 discs (no hd
 // archive) the screen is the PS1's own: battle/btend.prd's sheets at the PS1's coordinates, the battle/face portraits and the messages of
 // battle/data/exdat.dat in the PS1 font.
+// With the Classic levels addon (battle::BattleOptions::levels) the rows also show each member's level, a member that rose has a
+// PowerUp page with its new level, and the fight's experience stands above the gold line (docs/rules/battle.md section 15).
 //
 //   BattleResults results;  results.init(ctx, vfs, sprites, tables, lang);  results.set_sfx(fn);
 //   if (results.open(battle, scene_id)) { per frame: results.update(dt, input); results.draw(frame, vw, vh); until results.done(); }

@@ -93,6 +93,9 @@ class MainMenu {
   void set_records_show_all(bool on);
   // Detail panel tweaks (feature kDetailedDescriptions): the equipment and Elements description boxes reflow and scroll their text.
   void set_description_options(const DescriptionOptions& options);
+  // The Classic levels addon (feature kClassicLevels): the member cards show each character's level after its name, and the Status
+  // screen its experience and what its next level still needs.
+  void set_classic_levels(bool on);
   // The Bestiary page's numbers and places; null (the default) shows the page's wait line. Must outlive the menu.
   void set_enemy_order(const data::BestiaryOrder* order);
   // [Game] GridPresets: the grid editor's Save Preset / Load Preset label pair, kept in the GRID chunk of `collection` (null = the pair

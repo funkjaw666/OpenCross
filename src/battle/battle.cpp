@@ -49,6 +49,15 @@ int armour_boost_colour(u8 armour_colour) {
 
 int stat_hp_cap(int value) { return std::min(value, 999); }
 
+// The battle-side grid unlocks of a member after a star-up: the populated cells of rows 0 and 1 and the growth table's cells of the
+// stars 0 .. `star`.
+void reopen_grid(PartyMember& member, const data::GameTables& tables, int star) {
+  member.unlocked.fill(false);
+  for (int cell = 0; cell < data::kGridCells; ++cell)
+    if (cell / data::kGridCols <= 1 && (member.cells[static_cast<size_t>(cell)] & 0x3FFF) != 0) member.unlocked[static_cast<size_t>(cell)] = true;
+  unlock_grid(member, tables, star);
+}
+
 // A party member's grid holds the Chrono Cross element (the HUD's colour history row).
 bool holds_chrono_cross(const std::vector<PartyMember>& party) {
   return std::any_of(party.begin(), party.end(), [](const PartyMember& member) {
@@ -345,6 +354,7 @@ void Battle::init_enemy(int slot, int monster_id, const BattleOptions& opt, cons
   unit.countdown = rng_.rnd(scene_ > 0x17F ? 1 : 0, ap);
   if (tables_.gear.empty()) unit.eq.wp = 22;
   unit.gold = scale_percent(rec.gold(), tuning.gold_percent);
+  if (opt.levels.on) unit.exp = enemy_exp(scale_percent(rec.max_hp(), tuning.hp_percent));
   unit.drop_row = tuning.drop_row >= 0 ? tuning.drop_row : rec.drop_row();
   unit.kind = rec.model();
   unit.drop_base = rec.drop_base();
@@ -798,6 +808,13 @@ u64 Battle::state_hash() const {
   for (const std::vector<u16>* words : {&rewards_.drops, &rewards_.stolen, &rewards_.trapped}) {
     hash.add(words->size());
     for (const u16 word : *words) hash.add(word);
+  }
+  // The classic levels enter the hash only while they are on.
+  if (opt_.levels.on) {
+    for (const int value : {opt_.levels.exp_percent, opt_.levels.reserve_percent, rewards_.exp}) hash.add(static_cast<u64>(value));
+    for (const Unit& unit : units_) hash.add(static_cast<u64>(unit.exp));
+    for (const std::vector<PartyMember>* records : {&party_, &bench_})
+      for (const PartyMember& member : *records) hash.add(static_cast<u64>(member.level) << 32 | static_cast<u32>(member.exp));
   }
   return hash.value();
 }
@@ -3450,7 +3467,7 @@ void Battle::finish(Outcome outcome, int code) {
 }
 
 void Battle::compute_rewards() {
-  int gold = 0;
+  int gold = 0, exp = 0;
   for (int i = kPcSlots; i < kUnits; ++i) {
     const Unit& unit = units_[static_cast<size_t>(i)];
     if (!unit.present) continue;
@@ -3459,6 +3476,7 @@ void Battle::compute_rewards() {
     // the standing one gives nothing.
     if (unit.alive() && !brain_.defeated(i)) continue;
     gold += unit.gold;
+    exp += unit.exp;
     // Script op 7C: no drop rolls.
     if (brain_.no_drops()) continue;
     // An enemy a summon killed skips the roll and gives that colour's shiny material; boss fights keep the roll.
@@ -3485,6 +3503,11 @@ void Battle::compute_rewards() {
     if (pu.present && pu.pc && (pu.eq.gear_flags & data::gearflag::kGold)) gold_gear = true;
   rewards_.gold = gold_reward(gold, gold_gear, cheats_.gold_percent);
 
+  // Classic levels: the enemies' experience takes the place of the star growth.
+  if (opt_.levels.on) {
+    pay_experience(exp);
+    return;
+  }
   // Growth: a normal fight grows the party members that are not knocked out (a frozen one grows), a boss fight is the star-up of the party and the bench.
   if (growth_.star >= 99 || growth_.star >= static_cast<int>(tables_.star_rows.size())) return;
   const auto& row = tables_.star_rows[static_cast<size_t>(growth_.star)];
@@ -3572,12 +3595,78 @@ void Battle::compute_rewards() {
       member.snap = member.stat;
       member.pending[0] = next_pending_hp(rng_, member.stat[0], member.lv99[0], growth_.star);
       for (size_t k = 1; k < 7; ++k) member.pending[k] = next_pending_stat(rng_, member.stat[k], member.lv99[k], growth_.star);
-      member.unlocked.fill(false);
-      for (int cell = 0; cell < data::kGridCells; ++cell)
-        if (cell / data::kGridCols <= 1 && (member.cells[static_cast<size_t>(cell)] & 0x3FFF) != 0) member.unlocked[static_cast<size_t>(cell)] = true;
-      unlock_grid(member, tables_, growth_.star);
+      reopen_grid(member, tables_, growth_.star);
     }
   }
+}
+
+// Classic levels: `exp` = what the defeated enemies pay. Every party member that is not knocked out takes it, every character outside
+// the party the reserve share of it, and each rises while its experience covers the next level. A boss fight still gives its star.
+void Battle::pay_experience(int exp) {
+  rewards_.levels = true;
+  rewards_.exp = exp_share(exp, opt_.levels.exp_percent);
+  if (boss_ && growth_.star < 99 && growth_.star < static_cast<int>(tables_.star_rows.size())) {
+    rewards_.star_up = true;
+    growth_.progress = 0;
+    ++growth_.star;
+    ++growth_.counter;
+  }
+  rewards_.bench_gains.assign(bench_.size(), {});
+  rewards_.bench_exp.assign(bench_.size(), 0);
+  rewards_.bench_level_ups.assign(bench_.size(), 0);
+  struct Earner {
+    PartyMember* member;
+    int share;
+    std::array<int, 7>* gains;
+    int* taken;
+    int* level_ups;
+    // Cheats: instant growth gives the earner a level in every victory.
+    bool instant;
+  };
+  std::vector<Earner> earners;
+  // Cheats: shared growth pays the knocked-out members and the characters outside the party in full.
+  for (size_t i = 0; i < party_.size(); ++i)
+    if (units_[i].conscious() || cheats_.shared_growth)
+      earners.push_back({&party_[i], rewards_.exp, &rewards_.gains[i], &rewards_.exp_gains[i], &rewards_.level_ups[i], cheats_.instant_growth});
+  for (size_t i = 0; i < bench_.size(); ++i)
+    earners.push_back({&bench_[i], cheats_.shared_growth ? rewards_.exp : exp_share(rewards_.exp, opt_.levels.reserve_percent), &rewards_.bench_gains[i],
+                       &rewards_.bench_exp[i], &rewards_.bench_level_ups[i], cheats_.instant_growth && cheats_.shared_growth});
+  // In character id order, as the star-up rolls.
+  std::stable_sort(earners.begin(), earners.end(), [](const Earner& lhs, const Earner& rhs) { return lhs.member->char_id < rhs.member->char_id; });
+  for (const Earner& earner : earners) {
+    PartyMember& member = *earner.member;
+    member.level = std::clamp(member.level, 1, kMaxLevel);
+    const int held = std::max(member.exp, exp_at_level(member.level));
+    const int floor = earner.instant ? exp_at_level(member.level + 1) : 0;
+    member.exp = std::min(std::max(held + earner.share, floor), exp_at_level(kMaxLevel));
+    *earner.taken = member.exp - held;
+    *earner.gains = {};
+    while (member.level < kMaxLevel && member.exp >= exp_at_level(member.level + 1)) {
+      level_up(member, *earner.gains);
+      ++*earner.level_ups;
+    }
+  }
+}
+
+// One level-up: the growth of the star below the level, its whole minor growth and then its pending deltas, each limited by the Lv 99
+// values. Below the top level the stats then become the snapshot, the next star's pending deltas are rolled and the grid cells of the
+// new level open.
+void Battle::level_up(PartyMember& member, std::array<int, 7>& gains) {
+  const size_t star = static_cast<size_t>(member.level - 1);
+  const int pending_tenths = star < tables_.star_rows.size() ? tables_.star_rows[star][1] : 0;
+  for (size_t k = 0; k < 7; ++k) {
+    const int before = member.stat[k];
+    member.stat[k] += limit_gain(full_minor_growth(member.snap[k], member.pending[k], member.stat[k], pending_tenths), member.stat[k], member.lv99[k]);
+    member.stat[k] += limit_gain(member.pending[k], member.stat[k], member.lv99[k]);
+    if (k == 0) member.stat[k] = stat_hp_cap(member.stat[k]);
+    gains[k] += member.stat[k] - before;
+  }
+  ++member.level;
+  if (member.level >= kMaxLevel) return;
+  member.snap = member.stat;
+  member.pending[0] = next_pending_hp(rng_, member.stat[0], member.lv99[0], member.level - 1);
+  for (size_t k = 1; k < 7; ++k) member.pending[k] = next_pending_stat(rng_, member.stat[k], member.lv99[k], member.level - 1);
+  reopen_grid(member, tables_, member.level - 1);
 }
 
 // ------------------------------------------------------------------------------------------------ AI

@@ -522,6 +522,7 @@ void App::init_menus() {
       menu.set_mode(art);
       menu.set_portrait_set(config.portraits);
       menu.set_description_options(description_options());
+      menu.set_classic_levels(features.enabled(features::kClassicLevels));
       menu.set_sfx(ui_sfx);
       menu.set_sfx_layer([this](int id, u32 mask) {
         if (sfx_ok) akao_sfx.play_menu(id, mask);

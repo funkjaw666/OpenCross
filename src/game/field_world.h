@@ -677,7 +677,8 @@ class FieldWorld final : public script::FieldHost {
     return progress;
   }
   const std::vector<int>& party_chars() const { return party_chars_; }
-  // Route hooks: a character's current HP (what 0), max HP (1) or status bits (2); -1 = no such character. The setter writes 0 / 2.
+  // Route hooks: a character's current HP (what 0), max HP (1), status bits (2), or its level (4) or experience (5) of the classic levels;
+  // -1 = no such character. The setter writes 0 / 2.
   int debug_char_stat(int char_id, int what) const;
   void debug_set_char_stat(int char_id, int what, int value);
   // The player-controlled entity's position (false without one).
