@@ -70,10 +70,11 @@ const char* kStatEn[7] = {"HP", "STR.", "RES.", "ACC.", "AGI.", "MAG.", "M.RES"}
 // faces are white, so the result is the multiplier itself. ABGR: R 207 G 197 B 197 / grey 165.
 constexpr u32 kColText = 0xFFC5C5CFu, kColName = kColText, kColDigit = kColText, kColRowName = 0xFFA5A5A5u;
 // Classic levels: a party row's bar of the way to the next level, over the rule the row frame draws under the name. Built as the
-// battle's bars: a black frame from the row's (7, 15) and the fill one pixel in. The part held before the fight is gold (R 255 G 214
-// B 102) and the part the fight added lighter (R 255 G 244 B 190); that part fills in over kBarFill ticks from the end of the fade-in,
-// or from the tick the member's new level is shown when that is later.
-constexpr float kBarX = 7.0f, kBarY = 15.0f, kBarW = 90.0f, kBarH = 4.0f;
+// battle's bars: a black frame from the row's (7, 16) and the fill one pixel in, so the frame's top line is the row of the name's
+// shadow and the fill covers the rule and the rule's shadow. The part held before the fight is gold (R 255 G 214 B 102) and the part
+// the fight added lighter (R 255 G 244 B 190); that part fills in over kBarFill ticks from the end of the fade-in, or from the tick
+// the member's new level is shown when that is later.
+constexpr float kBarX = 7.0f, kBarY = 16.0f, kBarW = 91.0f, kBarH = 4.0f;
 constexpr u32 kColBarFrame = 0xFF000000u, kColBar = 0xFF66D6FFu, kColBarGain = 0xFFBEF4FFu;
 constexpr int kBarFill = 36;
 // Heal menu: healing amount by tier, indexed by the element row's tier (menu_pg +A & 3).
