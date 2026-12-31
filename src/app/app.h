@@ -167,6 +167,8 @@ class App {
   // The Detail panel tweaks settings (feature kDetailedDescriptions) for the menu, the shops and the battle element window; off when
   // played from the discs (their bitmap fonts and panel layouts keep the game's rows).
   ui::DescriptionOptions description_options() const;
+  // Classic levels: what the enemies pay in percent of their experience, the mode's share scaled by the ExpRate setting.
+  int levels_exp_percent() const;
   void init_field();
   void init_battle();
   // [Debug] Battle: (re)start the standalone battle with [Debug] BattleParty / BattleField (boot and a controlled run's restart).

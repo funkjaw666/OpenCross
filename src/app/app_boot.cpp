@@ -501,6 +501,10 @@ ui::DescriptionOptions App::description_options() const {
           features.value(features::kDetailedDescriptions, "ConsumIcon") != 0, features.value(features::kDetailedDescriptions, "SmallText") != 0};
 }
 
+int App::levels_exp_percent() const {
+  return battle::exp_share(features.value(features::kClassicLevels, "ExpRate"), battle::mode_exp_percent(features.value(features::kClassicLevels, "Mode")));
+}
+
 void App::init_menus() {
   if (!flow_ready) return;
   const ui::ArtMode art = platform::art_is_hd(config.art_mode) ? ui::ArtMode::Hd : ui::ArtMode::Original;
@@ -522,7 +526,7 @@ void App::init_menus() {
       menu.set_mode(art);
       menu.set_portrait_set(config.portraits);
       menu.set_description_options(description_options());
-      menu.set_classic_levels(features.enabled(features::kClassicLevels));
+      menu.set_classic_levels(features.enabled(features::kClassicLevels), features.value(features::kClassicLevels, "Mode"), levels_exp_percent());
       menu.set_sfx(ui_sfx);
       menu.set_sfx_layer([this](int id, u32 mask) {
         if (sfx_ok) akao_sfx.play_menu(id, mask);

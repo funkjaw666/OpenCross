@@ -242,9 +242,11 @@ int level_progress(int level, int exp);
 int enemy_exp(int max_hp);
 // `percent` of an experience amount, rounded down, floor 0.
 int exp_share(int exp, int percent);
-// The modes (the `Mode` setting): what the enemies pay in each, in percent of their experience. Any other value is the normal mode.
+// The modes (the `Mode` setting): what the enemies pay in each, in percent of their experience, and the name the menu shows for it.
+// Any other value is the normal mode.
 inline constexpr int kStoryMode = 0, kNormalMode = 1, kHardMode = 2;
 int mode_exp_percent(int mode);
+const char* mode_name(int mode);
 
 // ---- victory
 // x125/100 with the gear bonus, then `percent` / 100 (the Cheats tab's gold multiplier), limited to the gold cap.

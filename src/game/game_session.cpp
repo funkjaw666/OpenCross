@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <array>
+#include <bit>
 
 #include "battle/rng.h"
 #include "battle/rules.h"
@@ -232,19 +233,28 @@ BattleSetup battle_setup(const data::GameTables& tables, const ui::GameState& gs
 
 namespace {
 
-// The grid unlocks of stars 0 .. `star` in one record: the el_mask cells that the record's grid has are opened in the save's per-row
-// masks, whatever the cells hold.
-void open_star_cells(ui::GameState& gs, const data::GameTables& tables, int char_id, int star) {
-  const bool dream = gs.slot.dream_records && tables.char_sets.count("char20") != 0;
+using RowMasks = std::array<u16, ui::GameState::kRows>;
+
+// The grid cells of stars 0 .. `star` in one record that grows by `growth_col`, as the bits of its per-row masks: the el_mask cells
+// that the record's grid has, whatever the cells hold.
+RowMasks star_cells(const ui::GameState& gs, const data::GameTables& tables, int char_id, int growth_col, int star) {
+  RowMasks masks{};
   const int last = std::min<int>(star, static_cast<int>(tables.growth.size()) - 1);
-  const int growth_col = newgame::growth_column(&tables, gs.slot, char_id, dream) & 7;
-  save::SaveChar& save_char = gs.slot.chars[static_cast<size_t>(char_id)];
   for (int level = 0; level <= last; ++level) {
-    const int cell = tables.growth[static_cast<size_t>(level)][static_cast<size_t>(growth_col)];
+    const int cell = tables.growth[static_cast<size_t>(level)][static_cast<size_t>(growth_col & 7)];
     if (cell == 0xFF || cell >= data::kGridCells) continue;
     const int row = cell / ui::GameState::kCols, col = cell % ui::GameState::kCols;
-    if (gs.cell_exists(char_id, row, col)) save_char.unlocked[static_cast<size_t>(row)] |= static_cast<u16>(1u << col);
+    if (gs.cell_exists(char_id, row, col)) masks[static_cast<size_t>(row)] |= static_cast<u16>(1u << col);
   }
+  return masks;
+}
+
+// The grid unlocks of stars 0 .. `star` in one record: its star cells are opened in the save's per-row masks.
+void open_star_cells(ui::GameState& gs, const data::GameTables& tables, int char_id, int star) {
+  const bool dream = gs.slot.dream_records && tables.char_sets.count("char20") != 0;
+  const RowMasks masks = star_cells(gs, tables, char_id, newgame::growth_column(&tables, gs.slot, char_id, dream), star);
+  save::SaveChar& save_char = gs.slot.chars[static_cast<size_t>(char_id)];
+  for (size_t row = 0; row < masks.size(); ++row) save_char.unlocked[row] |= masks[row];
 }
 
 // The star-up's grid unlocks: every record, recruited or not, opens the cells of stars 0 .. `star` (the new star).
@@ -272,6 +282,20 @@ void restock_stacks(ui::GameState& gs, const data::GameTables& tables, save::Sav
   }
 }
 }  // namespace
+
+std::array<int, battle::kPcSlots> level_up_cells(const ui::GameState& gs, const data::GameTables& tables, const battle::Battle& finished_battle) {
+  std::array<int, battle::kPcSlots> opened{};
+  const battle::Rewards& rewards = finished_battle.rewards();
+  const auto& party = finished_battle.party();
+  for (size_t i = 0; i < party.size() && i < opened.size(); ++i) {
+    const battle::PartyMember& member = party[i];
+    if (rewards.level_ups[i] <= 0 || !gs.slot.is_character(member.char_id)) continue;
+    const RowMasks masks = star_cells(gs, tables, member.char_id, member.growth_col, member.level - 1);
+    const save::SaveChar& save_char = gs.slot.chars[static_cast<size_t>(member.char_id)];
+    for (size_t row = 0; row < masks.size(); ++row) opened[i] += std::popcount(static_cast<u16>(masks[row] & ~save_char.unlocked[row]));
+  }
+  return opened;
+}
 
 BattleSummary apply_battle_result(ui::GameState& gs, const data::GameTables& tables, const battle::Battle& finished_battle, int* progress) {
   BattleSummary sum;

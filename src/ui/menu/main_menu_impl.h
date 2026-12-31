@@ -204,8 +204,9 @@ struct MainMenu::Impl {
   bool eq_list = false;
   // Detail panel tweaks (feature kDetailedDescriptions): the description boxes of the equipment and Elements screens, scrolled by line.
   DescriptionOptions desc;
-  // The Classic levels addon is on (MainMenu::set_classic_levels).
+  // The Classic levels addon is on, its mode and what the enemies pay in percent of their experience (MainMenu::set_classic_levels).
   bool classic_levels = false;
+  int levels_mode = 1, levels_exp_percent = 100;
   ScrollText eq_text, el_text;
   ScrollKeys scroll_keys;
   // key items / settings / save

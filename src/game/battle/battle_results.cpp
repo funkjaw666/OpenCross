@@ -73,10 +73,11 @@ constexpr u32 kColText = 0xFFC5C5CFu, kColName = kColText, kColDigit = kColText,
 // battle's bars: a black frame from the row's (7, 16) and the fill one pixel in, so the frame's top line is the row of the name's
 // shadow and the fill covers the rule and the rule's shadow. The part held before the fight is gold (R 255 G 214 B 102) and the part
 // the fight added lighter (R 255 G 244 B 190); that part fills in over kBarFill ticks from the end of the fade-in, or from the tick
-// the member's new level is shown when that is later.
+// the member's new level is shown when that is later. The full bar of a member whose new level waits for its page pulses between the
+// gold and white with the star glyph's beat, and the new level's bar starts under a white flash that fades over kBarFlash ticks.
 constexpr float kBarX = 7.0f, kBarY = 16.0f, kBarW = 91.0f, kBarH = 4.0f;
-constexpr u32 kColBarFrame = 0xFF000000u, kColBar = 0xFF66D6FFu, kColBarGain = 0xFFBEF4FFu;
-constexpr int kBarFill = 36;
+constexpr u32 kColBarFrame = 0xFF000000u, kColBar = 0xFF66D6FFu, kColBarGain = 0xFFBEF4FFu, kColBarPeak = 0xFFFFFFFFu;
+constexpr int kBarFill = 36, kBarFlash = 16;
 // Heal menu: healing amount by tier, indexed by the element row's tier (menu_pg +A & 3).
 constexpr int kHealAmount[4] = {80, 160, 320, 16};
 // Glyph box heights in PS1 lines = 70 px font x scale / sy: stat labels = bn_70 x 0.65 x 0.5; osak glyphs (names / digits) =
@@ -111,6 +112,7 @@ constexpr int kMsgDigit0 = 1, kMsgStatUp = 0x0B, kMsgHeal = 0x12, kMsgReceived =
 // The Classic levels addon's words (an OpenCross addition: no game text), the same in every language.
 constexpr const char32_t* kLevelWord = U"Lv";
 constexpr const char32_t* kExpWord = U"EXP";
+constexpr const char32_t* kGridWord = U"Grid";
 
 // The nine decimal digits of a value, most significant first; the leading zeros before the last digit are -1.
 std::array<int, 9> split_digits(u32 value) {
@@ -135,6 +137,15 @@ u32 tint(u32 colour, float factor) {
   const int r = static_cast<int>(static_cast<float>(colour & 0xFF) * factor), g = static_cast<int>(static_cast<float>((colour >> 8) & 0xFF) * factor),
             b = static_cast<int>(static_cast<float>((colour >> 16) & 0xFF) * factor);
   return (colour & 0xFF000000u) | static_cast<u32>(std::min(255, r)) | (static_cast<u32>(std::min(255, g)) << 8) | (static_cast<u32>(std::min(255, b)) << 16);
+}
+// The colour `part` of the way from one colour to another, channel by channel (0 = `from`, 1 = `to`).
+u32 mix(u32 from, u32 to, float part) {
+  u32 colour = 0;
+  for (int shift = 0; shift < 32; shift += 8) {
+    const float start = static_cast<float>((from >> shift) & 0xFF), end = static_cast<float>((to >> shift) & 0xFF);
+    colour |= static_cast<u32>(std::lround(start + (end - start) * std::clamp(part, 0.0f, 1.0f))) << shift;
+  }
+  return colour;
 }
 }  // namespace
 
@@ -163,9 +174,11 @@ struct BattleResults::Impl {
     // KO (status 0x80): no gains (unless the shared-growth cheat is on), not healed.
     bool ko = false;
     // Classic levels: the member's level after the fight (0 = the fight ran without them) and the levels it rose; the way to the next
-    // level before and after the fight in thousandths, each within the level held then; the tick the new level was shown.
+    // level before and after the fight in thousandths, each within the level held then; the tick the new level was shown; the grid
+    // cells the new level opens.
     int level = 0, level_ups = 0;
     int bar_before = 0, bar_after = 0, shown_age = 0;
+    int cells_opened = 0;
     // The battle unit's grid (heal menu: healing elements in cells that are open now), and which cells are open
     // (unlocked and not used, flags & 0xC1 == 0).
     std::array<u16, data::kGridCells> unit_cells{};
@@ -395,7 +408,7 @@ struct BattleResults::Impl {
     for (int k = 0; k < 7; ++k) prepare(stat_label(k)), prepare(label(11 + static_cast<u64>(k)));
     for (u64 key : {18ull, 21ull, 23ull, 25ull, 26ull, 27ull, 28ull, 30ull, 31ull, 32ull, 33ull, 34ull, 35ull, 0x10005ull, 0x10006ull}) prepare(label(key));
     prepare(U"Gx");
-    prepare(kLevelWord), prepare(kExpWord);
+    prepare(kLevelWord), prepare(kExpWord), prepare(kGridWord);
     for (const Row& row : rows) prepare(row.name);
     for (const Drop& drop : drops) prepare(drop.name);
   }
@@ -430,21 +443,36 @@ struct BattleResults::Impl {
   void num(int value, float right, float y, u32 colour = kColDigit) { big(import::utf8_to_u32(std::to_string(value)), right, y, colour, 2); }
   // Classic levels: "Lv 12".
   static std::u32string level_text(int level) { return std::u32string(kLevelWord) + U" " + import::utf8_to_u32(std::to_string(std::clamp(level, 1, 99))); }
-  // Classic levels: the bar of the row at (x0, y0). A member that rose fills the bar of its old level to the end, and once its new level
-  // is shown the bar is the new level's, all of it the fight's part.
+  // Classic levels: the bar of the row at (x0, y0). A member that rose fills the bar of its old level to the end, where the whole bar
+  // pulses until its new level is shown; then the bar is the new level's, all of it the fight's part, and starts under the flash.
   void level_bar(const Row& row, float x0, float y0) {
     if (row.level <= 0) return;
     const bool risen = row.shown && row.level_ups > 0;
     const int from = risen ? 0 : row.bar_before;
     const int to = risen || row.level_ups == 0 ? row.bar_after : 1000;
-    const int filled = std::clamp(age - std::max(risen ? row.shown_age : 0, kFadeIn), 0, kBarFill);
+    const int since = age - std::max(risen ? row.shown_age : 0, kFadeIn);
+    const int filled = std::clamp(since, 0, kBarFill);
     const float inner = kBarW - 2.0f;
     const float held = inner * static_cast<float>(from) / 1000.0f;
     const float added = inner * static_cast<float>(to - from) / 1000.0f * static_cast<float>(filled) / static_cast<float>(kBarFill);
     rect(x0 + kBarX, y0 + kBarY, kBarW, kBarH, kColBarFrame);
+    if (row.level_ups > 0 && !row.shown && filled == kBarFill) {
+      rect(x0 + kBarX + 1, y0 + kBarY + 1, inner, kBarH - 2.0f, mix(kColBar, kColBarPeak, static_cast<float>(pulse - 0x40) / 64.0f));
+      return;
+    }
     rect(x0 + kBarX + 1, y0 + kBarY + 1, held, kBarH - 2.0f, kColBar);
     rect(x0 + kBarX + 1 + held, y0 + kBarY + 1, added, kBarH - 2.0f, kColBarGain);
+    if (risen && since >= 0 && since < kBarFlash) rect(x0 + kBarX + 1, y0 + kBarY + 1, inner, kBarH - 2.0f, rgba(255, 255, 255, 255 * (kBarFlash - since) / kBarFlash));
   }
+  // The first stat that takes an UP marker: a row with the classic levels' bar leaves out the HP marker, which would lie on the bar.
+  static int first_up(const Row& row) { return row.level > 0 ? 1 : 0; }
+  // The PowerUp page's lines of a member: its grown stats and, with the classic levels, one more when its new level opened grid cells.
+  static int powerup_lines(const Row& row) {
+    return static_cast<int>(std::count_if(row.gain.begin(), row.gain.end(), [](int gain) { return gain != 0; })) + (row.cells_opened > 0 ? 1 : 0);
+  }
+  // The distance between those lines: 14, and 12 for the eight of a member whose every stat grew and whose level opened cells, so that
+  // the last one stands where a seventh does.
+  static float line_pitch(const Row& row) { return powerup_lines(row) > 7 ? 12.0f : 14.0f; }
 
   void draw_wall() {
     if (hd_wall.ok()) quad(hd_wall, edge_x0, 0, edge_w, kScreenLines, 0xFFFFFFFFu, edge_x0 / kTileW, 0, (edge_x0 + edge_w) / kTileW, kScreenLines / kTileH);
@@ -484,7 +512,7 @@ struct BattleResults::Impl {
     // once the member's page was shown:
     // sprite at X0 + kUpX[i] - 8, y0 + kUpY[i] with i = HP, ATK, DEF, HIT, EVD, MAG, MDEF
     if (after)
-      for (int i = 0; i < 7; ++i)
+      for (int i = first_up(row); i < 7; ++i)
         if (row.gain[static_cast<size_t>(i)] != 0) draw_up(x0 + static_cast<float>(kUpX[i] - 8), y0 + static_cast<float>(kUpY[i]));
     // element-grid thumbnail: gg dots at X0 + 0x66 + 4 grid_row, y0 + 6 + 2 grid_col for every occupied cell; bright up to the gauge level
     for (int grid_row = 0; grid_row < data::kGridRows; ++grid_row)
@@ -551,15 +579,22 @@ struct BattleResults::Impl {
     txt(label_slot(), row.name, px - 11, py + 16, kColName, kPanelPx);
     // Classic levels: the level the member rose to, right-aligned on the name's line.
     if (row.level_ups > 0) txt(label_slot(), level_text(row.level), px + 120, py + 16, kColName, kPanelPx, 2);
+    const float pitch = line_pitch(row);
     int line = 0;
     for (int k = 0; k < 7; ++k) {
       if (row.gain[static_cast<size_t>(k)] == 0) continue;
-      const float y = py + 32 + 14.0f * static_cast<float>(line++);
+      const float y = py + 32 + pitch * static_cast<float>(line++);
       txt(label_slot(), label(11 + static_cast<u64>(k)), px + 16, y, kColText, kPanelPx);
       // the gain digits are 7.3 lines tall = the kb font at 0.5, not the 0.35 of the row digits
       const int gain = row.gain[static_cast<size_t>(k)];
       const std::string digits = gain > 0 ? std::to_string(gain) : std::format("{:03}", static_cast<u32>(gain) % 1000u);
       txt(kDigits, import::utf8_to_u32(digits), px + 71, y, kColDigit, kPanelPx);
+    }
+    // Classic levels: the grid cells the new level opened, laid out as a stat line after the last one.
+    if (row.cells_opened > 0) {
+      const float y = py + 32 + pitch * static_cast<float>(line);
+      txt(label_slot(), kGridWord, px + 16, y, kColText, kPanelPx);
+      txt(kDigits, import::utf8_to_u32(std::to_string(row.cells_opened)), px + 71, y, kColDigit, kPanelPx);
     }
   }
   void draw_star_page(float px, float py) {
@@ -760,7 +795,7 @@ struct BattleResults::Impl {
       }
     }
     if (after)
-      for (int i = 0; i < 7; ++i)
+      for (int i = first_up(row); i < 7; ++i)
         if (row.gain[static_cast<size_t>(i)] != 0) sheet(kSheetPanels, 1, x0 + static_cast<float>(kUpX[i] - 8), y0 + static_cast<float>(kUpY[i]), 0x808080, 4);
     for (int level = 0; level < data::kGridRows; ++level)
       for (int cell = 0; cell < data::kGridCols; ++cell) {
@@ -814,13 +849,19 @@ struct BattleResults::Impl {
       ps1_text(kLevelWord, 0xFC, 0x42 + dy);
       ps1_digits(static_cast<u32>(std::clamp(row.level, 1, 99)), 2, 0x110, 0x42 + dy);
     }
+    const float pitch = line_pitch(row);
     float y = 0x52 + dy;
     for (int k = 0; k < 7; ++k) {
       const int gain = row.gain[static_cast<size_t>(k)];
       if (gain == 0) continue;
       ps1_text(message(kMsgStatUp + k), 0xC0, y);
       ps1_digits(static_cast<u32>(gain), 3, 0xF0, y);
-      y += 14;
+      y += pitch;
+    }
+    // Classic levels: the grid cells the new level opened, laid out as a stat line after the last one.
+    if (row.cells_opened > 0) {
+      ps1_text(kGridWord, 0xC0, y);
+      ps1_digits(static_cast<u32>(row.cells_opened), 3, 0xF0, y);
     }
   }
   // The pulsing star (levu frame 4, added at a quarter), Received, the arrow, the star-up counter, the slash and the star level (digits
@@ -1188,7 +1229,7 @@ void BattleResults::set_sfx(std::function<void(int)> fn) { impl_->sfx = std::mov
 void BattleResults::set_on_exit(std::function<void()> fn) { impl_->on_exit = std::move(fn); }
 void BattleResults::set_auto(bool on) { impl_->auto_on = on; }
 
-bool BattleResults::open(const battle::Battle& finished, int scene_id) {
+bool BattleResults::open(const battle::Battle& finished, int scene_id, const std::array<int, battle::kPcSlots>& opened_cells) {
   Impl& impl = *impl_;
   // Result codes 1 / 3 / 4, scene 0x1DD and monster-party fights show no screen; a flight or a scripted code 5+ shows it without rewards (they are a victory's).
   const battle::Outcome outcome = finished.outcome();
@@ -1221,6 +1262,7 @@ bool BattleResults::open(const battle::Battle& finished, int scene_id) {
       row.level = member.level, row.level_ups = rewards.level_ups[i];
       row.bar_after = battle::level_progress(member.level, member.exp);
       row.bar_before = battle::level_progress(member.level - row.level_ups, member.exp - rewards.exp_gains[i]);
+      if (row.level_ups > 0) row.cells_opened = opened_cells[i];
     }
     row.has_gain = row.has_gain || row.level_ups > 0;
     if (row.has_gain) impl.gain_list.push_back(static_cast<int>(i));

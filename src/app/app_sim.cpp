@@ -658,7 +658,11 @@ void App::advance(const platform::Input& raw, double dt, int ticks) {
     // A versus battle has no results screen and writes nothing back.
     if (battle.finished() && versus_running) finish_versus_battle();
     else if (battle.finished() && retry_offered()) open_retry();
-    else if (battle.finished() && !(results_ok && battle.battle() && results.open(*battle.battle(), battle_scene))) finish_field_battle();
+    else if (battle.finished()) {
+      // The results screen names the grid cells the new levels open: they are counted here, before the result is written back.
+      const bool shown = results_ok && battle.battle() && results.open(*battle.battle(), battle_scene, game::level_up_cells(world.game_state(), tables, *battle.battle()));
+      if (!shown) finish_field_battle();
+    }
     return;
   }
   // Some room exits want the frame shown at the exit captured.

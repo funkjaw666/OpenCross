@@ -390,6 +390,14 @@ int mode_exp_percent(int mode) {
   }
 }
 
+const char* mode_name(int mode) {
+  switch (mode) {
+    case kStoryMode: return "Story";
+    case kHardMode: return "Hard";
+    default: return "Normal";
+  }
+}
+
 // ------------------------------------------------------------------------------------------------ victory
 int gold_reward(int base_total, bool bonus, int percent) {
   const int gear = bonus ? base_total * 125 / 100 : base_total;

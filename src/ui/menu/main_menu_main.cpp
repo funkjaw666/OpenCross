@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstdio>
 
+#include "battle/rules.h"
 #include "core/element_icon.h"
 #include "data/tables.h"
 #include "platform/keymap.h"
@@ -367,11 +368,11 @@ void MainMenu::Impl::card_body(float card_x, float card_y, const CardValues& val
   const float number_scale = 0.275f;
   const int lang_idx = lang_index();
   // Classic levels: the way to the next level as a bar over the rule the frame draws under the name, built as the battle's bars: a
-  // black frame and the part reached one pixel in. The fill covers the rule's lines, the frame starts where the rule does and ends 3
-  // before the grid minimap's box. The main list's frame and the status panel's carry the rule at their own places.
+  // black frame and the part reached one pixel in. The fill covers the rule's lines and starts where the rule does, and the frame ends
+  // 3 before the grid minimap's box. The main list's frame and the status panel's carry the rule at their own places.
   if (values.level > 0 && (group_id == 7 || group_id == 0x34)) {
     const bool status = group_id == 0x34;
-    const float left = card_x + (status ? 8.85f : 8.3f), right = card_x + (status ? 124.4f : 123.8f), top = card_y + (status ? 24.3f : 23.9f);
+    const float left = card_x + (status ? 7.8f : 8.3f), right = card_x + (status ? 124.4f : 123.8f), top = card_y + (status ? 24.3f : 23.9f);
     constexpr float kHeight = 2.1f;
     rect(PX(left - 1), PY(top - 1), PX(right - left + 2), PY(kHeight + 2), rgb(0, 0, 0));
     rect(PX(left), PY(top), PX(right - left) * static_cast<float>(values.level_bar) / 1000.0f, PY(kHeight), kGold);
@@ -612,10 +613,12 @@ void MainMenu::Impl::build_status() {
   const float panel_x = 42.0f;
   group(Left);
   status_panel(character, panel_x, 42);
-  // Classic levels: the member's experience and what its next level still needs, on a line of their own above the panel.
+  // Classic levels: the member's experience, what its next level still needs, and the mode with what the enemies pay in it, on a line
+  // of their own above the panel.
   if (levels_shown()) {
     std::string line = "EXP " + std::to_string(gs->level(character).exp);
     if (const int next = gs->exp_to_next_level(character); next > 0) line += "   Next " + std::to_string(next);
+    line += std::string("   ") + battle::mode_name(levels_mode) + " " + std::to_string(levels_exp_percent) + "%";
     HL(panel_x + (ps1_text() ? 6.0f : 8.2f), ps1_text() ? 22.0f : 26.0f, utf32(line), kText, 0.29f);
   }
   if (profile) {

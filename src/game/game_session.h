@@ -69,6 +69,11 @@ BattleSetup battle_setup(const data::GameTables& tables, const ui::GameState& gs
 // `progress` (optional) receives the growth progress counter after the battle.
 BattleSummary apply_battle_result(ui::GameState& gs, const data::GameTables& tables, const battle::Battle& finished_battle, int* progress = nullptr);
 
+// Classic levels: per party slot of a finished battle, the grid cells its member's new level opens when the result is written back (0
+// for a member that did not rise): the cells of the stars below the level that the record has and the save's masks still hold closed.
+// Asked before apply_battle_result, which opens them.
+std::array<int, battle::kPcSlots> level_up_cells(const ui::GameState& gs, const data::GameTables& tables, const battle::Battle& finished_battle);
+
 // The last step of a fight, after the results screen has written its HP: when Pip's record form differs from `form_before` (his form
 // when the fight began) and both are forms 0x2B..0x30, a 99-star game gives him the new form's Lv 99 stats and its full grid
 // (newgame::pip_form_stats / pip_form_unlocks).

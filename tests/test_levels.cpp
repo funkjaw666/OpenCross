@@ -197,6 +197,10 @@ void test_curve() {
   CHECK_EQ(mode_exp_percent(kHardMode), 70);
   CHECK_EQ(mode_exp_percent(-1), 100);
   CHECK_EQ(mode_exp_percent(3), 100);
+  CHECK(std::string_view(mode_name(kStoryMode)) == "Story");
+  CHECK(std::string_view(mode_name(kNormalMode)) == "Normal");
+  CHECK(std::string_view(mode_name(kHardMode)) == "Hard");
+  CHECK(std::string_view(mode_name(3)) == "Normal");
   CHECK_EQ(exp_share(300, 75), 225);
   CHECK_EQ(exp_share(101, 75), 75);
   CHECK_EQ(exp_share(300, 0), 0);
@@ -652,7 +656,9 @@ void test_session() {
   state.slot.levels.clear();
 
   // A won fight that pays 900: the party's character rises to level 3, the one outside takes 675 and rises to level 2. Both go into the
-  // save with their stats, growth words and the grid cells of their levels; a record that never fought stays as it was.
+  // save with their stats, growth words and the grid cells of their levels; a record that never fought stays as it was. `opened` takes
+  // the cells the party's new levels open, counted before the result is written.
+  std::array<int, kPcSlots> opened{};
   const auto fight = [&](bool boss, bool on) {
     tables.scenes[0].raw[0x1A] = boss ? 0x80 : 0;
     ScriptedRng rng{ScriptedRng::Fallback::Lo};
@@ -672,9 +678,11 @@ void test_session() {
     attack.actor = 0;
     attack.chain = {2};
     CHECK(battle.apply(attack) && battle.outcome() == Outcome::Victory);
+    opened = game::level_up_cells(state, tables, battle);
     return game::apply_battle_result(state, tables, battle);
   };
   CHECK(!fight(false, true).star_up);
+  CHECK(opened == (std::array<int, kPcSlots>{2, 0, 0}));
   CHECK(state.slot.level(0) == (save::CharLevel{3, 900}));
   CHECK(state.slot.level(5) == (save::CharLevel{2, 675}));
   CHECK(state.slot.level(9) == save::CharLevel{});
@@ -698,6 +706,7 @@ void test_session() {
   CHECK(again.snap == again.stat);
   // A boss fight gives its star to the save and opens no cells by it: only the levels do.
   CHECK(fight(true, true).star_up);
+  CHECK(opened == (std::array<int, kPcSlots>{1, 0, 0}));
   CHECK_EQ(state.slot.head[save::head::kStarsTotal], 1);
   CHECK_EQ(state.slot.head[save::head::kStarsCurrent], 1);
   CHECK(state.slot.level(0) == (save::CharLevel{4, 1800}));
@@ -707,6 +716,7 @@ void test_session() {
   CHECK_EQ(state.slot.chars[9].unlocked[0], 0);
   // Off again, a fight leaves the levels as they are and the star growth runs: a star-up opens every record's cells of its stars.
   CHECK(fight(true, false).star_up);
+  CHECK(opened == (std::array<int, kPcSlots>{}));
   CHECK(state.slot.level(0) == (save::CharLevel{4, 1800}));
   CHECK(state.slot.level(5) == (save::CharLevel{3, 1350}));
   CHECK_EQ(state.slot.head[save::head::kStarsTotal], 2);

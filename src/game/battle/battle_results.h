@@ -63,7 +63,9 @@ class BattleResults {
   // [Debug] BattleAuto / route `fight`: every page confirms itself after kAutoHold ticks.
   void set_auto(bool on);
 
-  bool open(const battle::Battle& finished, int scene_id);
+  // `opened_cells`: with the classic levels, the grid cells each party slot's new level opens (game::level_up_cells); a member's
+  // PowerUp page names its number.
+  bool open(const battle::Battle& finished, int scene_id, const std::array<int, battle::kPcSlots>& opened_cells = {});
   void update(float dt, const platform::Input& in);
   // Between ctx.begin_frame() and end_frame(); runs its own sprite begin()/end() (`resume` continues an earlier pair).
   void draw(const render::Frame& frame, float vw, float vh, bool resume = false);
