@@ -418,6 +418,8 @@ struct BattleResults::Impl {
   // group's offset (the portraits and rows -layout_cols, the panel and headline +layout_cols; [Video] WideHud).
   float zoom = 1, ox = 0, oy = 0;
   float canvas_cols = 0, layout_cols = 0, edge_x0 = 0, edge_w = 320, shift = 0;
+  // One row of the picture drawn into, in the view's units.
+  float row_step = 1;
   float cx(float x) const { return ox + (x + shift) * SX * zoom; }
   float cy(float y) const { return oy + y * SY * zoom; }
   void quad(const Tex& tex, float x, float y, float w, float h, u32 colour = 0xFFFFFFFFu, float u0 = 0, float v0 = 0, float u1 = 1, float v1 = 1) {
@@ -455,14 +457,24 @@ struct BattleResults::Impl {
     const float inner = kBarW - 2.0f;
     const float held = inner * static_cast<float>(from) / 1000.0f;
     const float added = inner * static_cast<float>(to - from) / 1000.0f * static_cast<float>(filled) / static_cast<float>(kBarFill);
-    rect(x0 + kBarX, y0 + kBarY, kBarW, kBarH, kColBarFrame);
+    // The discs' screen stretches the layout's lines onto the picture's rows, where a line is one row or two by its place. The bar
+    // takes whole rows there, from the first row whose centre the frame covers: one for each of the frame's lines and the rest for
+    // the fill, so every party row's bar is as high as the others.
+    float top = y0 + kBarY, line = 1.0f, fill = kBarH - 2.0f;
+    if (disc) {
+      const float rows = SY * zoom / row_step;
+      top = (std::ceil(cy(top) / row_step - 0.5f) * row_step - oy) / (SY * zoom);
+      line = std::max(1.0f, std::round(rows)) / rows;
+      fill = std::max(1.0f, std::round(fill * rows)) / rows;
+    }
+    rect(x0 + kBarX, top, kBarW, fill + 2.0f * line, kColBarFrame);
     if (row.level_ups > 0 && !row.shown && filled == kBarFill) {
-      rect(x0 + kBarX + 1, y0 + kBarY + 1, inner, kBarH - 2.0f, mix(kColBar, kColBarPeak, static_cast<float>(pulse - 0x40) / 64.0f));
+      rect(x0 + kBarX + 1, top + line, inner, fill, mix(kColBar, kColBarPeak, static_cast<float>(pulse - 0x40) / 64.0f));
       return;
     }
-    rect(x0 + kBarX + 1, y0 + kBarY + 1, held, kBarH - 2.0f, kColBar);
-    rect(x0 + kBarX + 1 + held, y0 + kBarY + 1, added, kBarH - 2.0f, kColBarGain);
-    if (risen && since >= 0 && since < kBarFlash) rect(x0 + kBarX + 1, y0 + kBarY + 1, inner, kBarH - 2.0f, rgba(255, 255, 255, 255 * (kBarFlash - since) / kBarFlash));
+    rect(x0 + kBarX + 1, top + line, held, fill, kColBar);
+    rect(x0 + kBarX + 1 + held, top + line, added, fill, kColBarGain);
+    if (risen && since >= 0 && since < kBarFlash) rect(x0 + kBarX + 1, top + line, inner, fill, rgba(255, 255, 255, 255 * (kBarFlash - since) / kBarFlash));
   }
   // The first stat that takes an UP marker: a row with the classic levels' bar leaves out the HP marker, which would lie on the bar.
   static int first_up(const Row& row) { return row.level > 0 ? 1 : 0; }
@@ -1376,6 +1388,7 @@ void BattleResults::draw(const render::Frame& frame, float vw, float vh, bool re
     const render::Letterbox lb = render::Letterbox::wide(vw, vh, impl.canvas_cols);
     impl.zoom = lb.scale / SX, impl.ox = lb.ox, impl.oy = lb.oy;
     impl.edge_x0 = lb.x0, impl.edge_w = lb.w;
+    impl.row_step = vh / static_cast<float>(std::max<u32>(frame.extent.height, 1));
   } else {
     const render::OverlayFit of = render::overlay_fit(vw, vh);
     flat = of.sy / of.sx;
