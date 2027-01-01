@@ -1,0 +1,52 @@
+name: classic-levels-release
+
+on:
+  push:
+    branches: [classic-levels-release]
+
+permissions:
+  contents: write
+
+env:
+  TAG: classic-levels-test-1
+  TITLE: Classic Levels test build 1
+  ASSET: ClassicLevels-test-1.zip
+  BUILD_COMMIT: ccd2857a137191450ec13d123560bafa28a190bb
+  SOURCE_COMMIT: b8f47e039e59e376fa093e61bea5a7c8b23c927d
+  EXE_SHA256: d460d457521cd011fc864cde86d43c1b7ae64099e315f492d7fc1eaf4e4fbcf1
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the tested build
+        run: |
+          git init -q build
+          git -C build fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "$BUILD_COMMIT"
+          git -C build -c core.autocrlf=false checkout -q FETCH_HEAD
+          echo "$EXE_SHA256  build/opencross.exe" | sha256sum -c -
+          grep -q "$SOURCE_COMMIT" build/build.txt
+
+      - name: Pack the download
+        run: |
+          mkdir -p dist/mods
+          cp build/opencross.exe dist/
+          cp -r build/mods/ClassicLevels dist/mods/
+          cp build/build.txt dist/ClassicLevels-build.txt
+          sed 's/\r$//; s/$/\r/' README.txt > dist/ClassicLevels-README.txt
+          (cd dist && zip -q -r -X "../$ASSET" .)
+          unzip -l "$ASSET"
+          sha256sum "$ASSET"
+
+      - name: Publish the pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "::error::the release $TAG exists already"
+            exit 1
+          fi
+          gh release create "$TAG" "$ASSET" --repo "$GITHUB_REPOSITORY" --target "$SOURCE_COMMIT" --prerelease --title "$TITLE" --notes-file notes.md
