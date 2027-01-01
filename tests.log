@@ -1,0 +1,167 @@
+Test project D:/a/OpenCross/OpenCross/build/win-x64
+      Start  1: import
+ 1/81 Test  #1: import ...........................   Passed    0.02 sec
+      Start  2: room
+ 2/81 Test  #2: room .............................   Passed    0.01 sec
+      Start  3: model
+ 3/81 Test  #3: model ............................   Passed    0.02 sec
+      Start  4: save
+ 4/81 Test  #4: save .............................   Passed    1.20 sec
+      Start  5: walk
+ 5/81 Test  #5: walk .............................   Passed    0.12 sec
+      Start  6: message_width
+ 6/81 Test  #6: message_width ....................   Passed    0.02 sec
+      Start  7: scroll_smooth
+ 7/81 Test  #7: scroll_smooth ....................   Passed    0.02 sec
+      Start  8: menu_rig
+ 8/81 Test  #8: menu_rig .........................   Passed    0.02 sec
+      Start  9: chip2
+ 9/81 Test  #9: chip2 ............................   Passed    0.01 sec
+      Start 10: script
+10/81 Test #10: script ...........................   Passed    0.07 sec
+      Start 11: script_scan
+11/81 Test #11: script_scan ......................   Passed    0.02 sec
+      Start 12: text
+12/81 Test #12: text .............................   Passed    0.07 sec
+      Start 13: disc_text
+13/81 Test #13: disc_text ........................   Passed    0.02 sec
+      Start 14: ps1_font
+14/81 Test #14: ps1_font .........................   Passed    0.16 sec
+      Start 15: disc_prompt
+15/81 Test #15: disc_prompt ......................   Passed    0.03 sec
+      Start 16: title_labels
+16/81 Test #16: title_labels .....................   Passed    0.02 sec
+      Start 17: table_rows
+17/81 Test #17: table_rows .......................   Passed    0.02 sec
+      Start 18: audio
+18/81 Test #18: audio ............................   Passed    0.86 sec
+      Start 19: voice
+19/81 Test #19: voice ............................   Passed    0.03 sec
+      Start 20: lights
+20/81 Test #20: lights ...........................   Passed    0.01 sec
+      Start 21: stage_key_light
+21/81 Test #21: stage_key_light ..................   Passed    0.01 sec
+      Start 22: imgui_nav
+22/81 Test #22: imgui_nav ........................   Passed    0.02 sec
+      Start 23: settings_nav
+23/81 Test #23: settings_nav .....................   Passed    2.03 sec
+      Start 24: effects
+24/81 Test #24: effects ..........................   Passed    0.04 sec
+      Start 25: stage
+25/81 Test #25: stage ............................   Passed    0.01 sec
+      Start 26: battle
+26/81 Test #26: battle ...........................   Passed    0.11 sec
+      Start 27: battle_retry
+27/81 Test #27: battle_retry .....................   Passed    0.02 sec
+      Start 28: battle_scripts
+28/81 Test #28: battle_scripts ...................   Passed    0.02 sec
+      Start 29: levels
+29/81 Test #29: levels ...........................   Passed    0.03 sec
+      Start 30: free_cam
+30/81 Test #30: free_cam .........................   Passed    0.01 sec
+      Start 31: menu
+31/81 Test #31: menu .............................   Passed    0.03 sec
+      Start 32: shop
+32/81 Test #32: shop .............................   Passed    0.02 sec
+      Start 33: monster_pick
+33/81 Test #33: monster_pick .....................   Passed    0.01 sec
+      Start 34: flow
+34/81 Test #34: flow .............................   Passed    0.05 sec
+      Start 35: ngplus
+35/81 Test #35: ngplus ...........................   Passed    0.02 sec
+      Start 36: element_kinds
+36/81 Test #36: element_kinds ....................   Passed    0.02 sec
+      Start 37: movie
+37/81 Test #37: movie ............................   Passed    0.02 sec
+      Start 38: str
+38/81 Test #38: str ..............................   Passed    0.05 sec
+      Start 39: battle_anim
+39/81 Test #39: battle_anim ......................   Passed    0.02 sec
+      Start 40: route
+40/81 Test #40: route ............................   Passed    0.03 sec
+      Start 41: effects_bespoke
+41/81 Test #41: effects_bespoke ..................   Passed    0.13 sec
+      Start 42: room_meshes
+42/81 Test #42: room_meshes ......................   Passed    0.02 sec
+      Start 43: battle_fx
+43/81 Test #43: battle_fx ........................   Passed    0.02 sec
+      Start 44: battle_audio
+44/81 Test #44: battle_audio .....................   Passed    0.02 sec
+      Start 45: lighting
+45/81 Test #45: lighting .........................   Passed    0.01 sec
+      Start 46: model_files
+46/81 Test #46: model_files ......................   Passed    0.02 sec
+      Start 47: gltf_export
+47/81 Test #47: gltf_export ......................   Passed    0.09 sec
+      Start 48: model_all_uses
+48/81 Test #48: model_all_uses ...................   Passed    0.02 sec
+      Start 49: config
+49/81 Test #49: config ...........................   Passed    0.08 sec
+      Start 50: cheats
+50/81 Test #50: cheats ...........................   Passed    0.04 sec
+      Start 51: element_icon
+51/81 Test #51: element_icon .....................   Passed    0.01 sec
+      Start 52: autosave
+52/81 Test #52: autosave .........................   Passed    0.38 sec
+      Start 53: collection
+53/81 Test #53: collection .......................   Passed    0.01 sec
+      Start 54: randomizer
+54/81 Test #54: randomizer .......................   Passed    0.03 sec
+      Start 55: bestiary
+55/81 Test #55: bestiary .........................   Passed    0.01 sec
+      Start 56: records
+56/81 Test #56: records ..........................   Passed    0.02 sec
+      Start 57: dialogue_log
+57/81 Test #57: dialogue_log .....................   Passed    1.04 sec
+      Start 58: extras
+58/81 Test #58: extras ...........................   Passed    0.02 sec
+      Start 59: rumble
+59/81 Test #59: rumble ...........................   Passed    0.01 sec
+      Start 60: input
+60/81 Test #60: input ............................   Passed    0.02 sec
+      Start 61: texture_registry
+61/81 Test #61: texture_registry .................   Passed    0.38 sec
+      Start 62: mods
+62/81 Test #62: mods .............................   Passed    2.49 sec
+      Start 63: weapon_pick
+63/81 Test #63: weapon_pick ......................   Passed    0.02 sec
+      Start 64: vfs
+64/81 Test #64: vfs ..............................   Passed    0.02 sec
+      Start 65: disc_index
+65/81 Test #65: disc_index .......................   Passed    0.33 sec
+      Start 66: features
+66/81 Test #66: features .........................   Passed    0.01 sec
+      Start 67: achievements
+67/81 Test #67: achievements .....................   Passed    0.01 sec
+      Start 68: oc_achievements
+68/81 Test #68: oc_achievements ..................   Passed    0.05 sec
+      Start 69: steam
+69/81 Test #69: steam ............................   Passed    0.01 sec
+      Start 70: updater
+70/81 Test #70: updater ..........................   Passed    0.02 sec
+      Start 71: net_json
+71/81 Test #71: net_json .........................   Passed    0.02 sec
+      Start 72: guide
+72/81 Test #72: guide ............................   Passed    0.01 sec
+      Start 73: multiplayer_client
+73/81 Test #73: multiplayer_client ...............   Passed    0.04 sec
+      Start 74: versus_link
+74/81 Test #74: versus_link ......................   Passed    0.33 sec
+      Start 75: model_viewer
+75/81 Test #75: model_viewer .....................   Passed    0.02 sec
+      Start 76: script_fixes
+76/81 Test #76: script_fixes .....................   Passed    0.02 sec
+      Start 77: remote
+77/81 Test #77: remote ...........................   Passed    0.02 sec
+      Start 78: disc
+78/81 Test #78: disc .............................   Passed    0.13 sec
+      Start 79: disc_backend
+79/81 Test #79: disc_backend .....................   Passed    0.04 sec
+      Start 80: chd
+80/81 Test #80: chd ..............................   Passed    0.03 sec
+      Start 81: drive_source
+81/81 Test #81: drive_source .....................   Passed    0.13 sec
+
+100% tests passed out of 81
+
+Total Test time (real) =  11.60 sec

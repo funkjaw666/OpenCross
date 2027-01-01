@@ -1,0 +1,1917 @@
+Start testing: Jan 01 21:04 Coordinated Universal Time
+----------------------------------------------------------
+1/81 Testing: import
+1/81 Test: import
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_import.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"import" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+ok
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"import" end time: Jan 01 21:04 Coordinated Universal Time
+"import" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/81 Testing: room
+2/81 Test: room
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_room.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"room" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+ok
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"room" end time: Jan 01 21:04 Coordinated Universal Time
+"room" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/81 Testing: model
+3/81 Test: model
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_model.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"model" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+test_model: ok
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"model" end time: Jan 01 21:04 Coordinated Universal Time
+"model" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/81 Testing: save
+4/81 Test: save
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_save.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"save" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[W] save: 22 bytes of side data dropped (no OpenCross save folder)
+[W] save: 27 bytes of side data dropped (no OpenCross save folder)
+test_save: ok
+<end of output>
+Test time =   1.20 sec
+----------------------------------------------------------
+Test Passed.
+"save" end time: Jan 01 21:04 Coordinated Universal Time
+"save" time elapsed: 00:00:01
+----------------------------------------------------------
+
+5/81 Testing: walk
+5/81 Test: walk
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_walk.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"walk" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[I] field: disc 1 -> 2 (file index cdrom2.fnd)
+[I] field: tick 0 menu request kind 1 arg 0
+[I] field: disc 1 -> 2 (file index cdrom2.fnd)
+walk mesh checks passed
+<end of output>
+Test time =   0.12 sec
+----------------------------------------------------------
+Test Passed.
+"walk" end time: Jan 01 21:04 Coordinated Universal Time
+"walk" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/81 Testing: message_width
+6/81 Test: message_width
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_message_width.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"message_width" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+SKIP: no game install
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"message_width" end time: Jan 01 21:04 Coordinated Universal Time
+"message_width" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/81 Testing: scroll_smooth
+7/81 Test: scroll_smooth
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_scroll_smooth.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"scroll_smooth" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+scroll smooth: all passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"scroll_smooth" end time: Jan 01 21:04 Coordinated Universal Time
+"scroll_smooth" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/81 Testing: menu_rig
+8/81 Test: menu_rig
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_menu_rig.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"menu_rig" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+menu rig: all checks passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"menu_rig" end time: Jan 01 21:04 Coordinated Universal Time
+"menu_rig" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/81 Testing: chip2
+9/81 Test: chip2
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_chip2.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"chip2" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+test_chip2: ok
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"chip2" end time: Jan 01 21:04 Coordinated Universal Time
+"chip2" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/81 Testing: script
+10/81 Test: script
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_script.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"script" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[W] field script: opcode FEFE is not in the table (skipped)
+[W] field script: extension op FE C0 (GET_FEATURE_LEVEL) has a 2-byte payload, needs 4 (skipped)
+opcode table: 407 rows; ops whose first execution does not fall through to pc+len: 28
+ JUMP STOP_RESET_UPDATE KILL_ALL_SCRIPTS CALL UPDATE_CHARACTER_STOP RETURN STOP_EXEC JUMP_IF_NOT_KEY JUMP_IF_NOT_KEY_LATCH REGION_TEST_JUMP REGION_BAND_TEST_JUMP SET_CAMERA_POSITION SET_CAMERA_TO_ACTOR CAMERA_FOLLOW JUMP_IF_SCENARIO_GE JUMP_IF_SCENARIO_LE JUMP_IF_BIT_CLEAR JUMP_UNLESS_NEAR JUMP_IF_NOT_IN_PARTY JUMP_IF_NO_ITEM FACE_WALK_TARGET JUMP_UNLESS_STICK_TILTED JUMP_UNLESS_NEAR_AND_FACING SET_CHARACTER_MODEL JUMP_IF_FRAME_CLEAR PREFIX_ONLY CHANGE_DISC UI_PICK
+script tests ok
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"script" end time: Jan 01 21:04 Coordinated Universal Time
+"script" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/81 Testing: script_scan
+11/81 Test: script_scan
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_script_scan.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"script_scan" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+script_scan: all passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"script_scan" end time: Jan 01 21:04 Coordinated Universal Time
+"script_scan" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/81 Testing: text
+12/81 Test: text
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_text.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"text" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[W] text: no lang.dat and the PS1 executable is not a known build
+test_text: ok
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"text" end time: Jan 01 21:04 Coordinated Universal Time
+"text" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/81 Testing: disc_text
+13/81 Test: disc_text
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_disc_text.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"disc_text" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+SKIP: no game install
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"disc_text" end time: Jan 01 21:04 Coordinated Universal Time
+"disc_text" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/81 Testing: ps1_font
+14/81 Test: ps1_font
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_ps1_font.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"ps1_font" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+ps1_font: ok
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"ps1_font" end time: Jan 01 21:04 Coordinated Universal Time
+"ps1_font" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/81 Testing: disc_prompt
+15/81 Test: disc_prompt
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_disc_prompt.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"disc_prompt" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[I] disc prompt: disc 2 needed
+[I] disc prompt: disc 2 attempt: wrong disc
+[I] disc prompt: disc 2 attempt: mounted
+[I] disc prompt: disc 1 needed
+[I] disc prompt: disc 1 attempt: wrong build
+[I] disc prompt: disc 1 attempt: mounted
+[I] disc prompt: disc 2 needed
+[I] disc prompt: disc 1 needed
+[I] disc prompt: disc 1 attempt: no disc
+[I] disc prompt: disc 2 needed
+[I] disc prompt: disc 2 attempt: no disc
+[I] disc prompt: disc 2 attempt: wrong build
+[I] disc prompt: disc 2 attempt: wrong disc
+[I] disc prompt: disc 2 attempt: not a Chrono Cross disc
+[I] disc prompt: disc 2 attempt: wrong build
+[I] disc prompt: disc 2 attempt: mounted
+disc prompt: ok
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"disc_prompt" end time: Jan 01 21:04 Coordinated Universal Time
+"disc_prompt" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/81 Testing: title_labels
+16/81 Test: title_labels
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_title_labels.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"title_labels" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+title_labels: ok
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"title_labels" end time: Jan 01 21:04 Coordinated Universal Time
+"title_labels" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/81 Testing: table_rows
+17/81 Test: table_rows
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_table_rows.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"table_rows" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[W] tables: 'Bottom' monster.txt line 6: no record 3 (the table has 3)
+[I] tables: 'Bottom' monster: 3 field(s)
+[I] tables: monster [1] 0x16: 'Top' wins over 'Bottom'
+[I] tables: 'Top' monster: 1 field(s)
+[I] tables: pgdat adds 3 named record(s) from 4
+[I] tables: 'Second' pgdat: 3 field(s)
+[I] tables: pgdat [zap] 0x8: 'First' wins over 'Second'
+[I] tables: 'First' pgdat: 2 field(s)
+[I] tables: 'First' menu_pg: 1 field(s)
+[W] tables: 'Second' char.txt line 3: no record pgdat:missing
+[I] tables: 'Second' char: 1 field(s)
+[W] tables: 'Over' pgdat.txt line 5: base= belongs to the mod that adds the record, not to [?<name>]
+[I] tables: pgdat adds 1 named record(s) from 4
+[I] tables: 'Over' [Elements] 528=gone: no enabled mod adds it (the mod changes it with [?gone]): the id names nobody
+[I] tables: 'Adds' pgdat: 1 field(s)
+[I] tables: pgdat [zap] 0x8: 'Over' wins over 'Adds'
+[I] tables: 'Over' pgdat.txt line 3: [?gone]: no enabled mod adds it, skipped
+[I] tables: 'Over' pgdat: 1 field(s)
+[W] tables: 'Over' pgdat.txt line 5: base= belongs to the mod that adds the record, not to [?<name>]
+[I] tables: 'Over' [Elements] 527=zap: no enabled mod adds it (the mod changes it with [?zap]): the id names nobody
+[I] tables: 'Over' [Elements] 528=gone: no enabled mod adds it (the mod changes it with [?gone]): the id names nobody
+[I] tables: 'Over' pgdat.txt line 1: [?zap]: no enabled mod adds it, skipped
+[I] tables: 'Over' pgdat.txt line 3: [?gone]: no enabled mod adds it, skipped
+[I] tables: 'Over' pgdat: 0 field(s)
+[I] tables: 'Mixed' [Elements] 527=zap: no enabled mod adds it (the mod changes it with [?zap]): the id names nobody
+[W] tables: 'Mixed' [Items] 300=zap: no mod adds that record
+[I] tables: waa adds 1 named record(s) from 256
+[I] tables: 'Smithy' waa: 1 field(s)
+[I] tables: 'Smithy' menu_waa: 1 field(s)
+[I] tables: 'Smithy' waa_tbl: 2 field(s)
+[I] tables: 'Smithy' ditem: 1 field(s)
+[I] tables: trade adds 1 named record(s) from 32
+[I] tables: waa adds 1 named record(s) from 256
+[W] tables: 'Bottom' trade.txt line 21: the post already has 16 entries
+[I] tables: 'Bottom' trade: 17 entries added, changed or removed
+[W] tables: 'Top' trade.txt line 5: a new trade entry needs levels=
+[I] tables: 'Top' trade: 4 entries added, changed or removed
+[W] tables: 'Top' el_shop.txt line 2: a shop entry takes no words after it
+[I] tables: 'Top' el_shop: 0 entries added or removed
+[I] tables: keyitem adds 3 named record(s) from 65
+[I] tables: char adds 2 named record(s) from 51
+[I] tables: 'Cast' char: 1 field(s)
+[I] tables: 'Cast' menu_waa: 3 field(s)
+[W] tables: 'Lone' char.txt line 1: records cannot be added to this table
+[W] tables: 'Lone' [Elements] 700=ghost: no mod adds that record
+[I] tables: monster adds 1 named record(s) from 256
+[W] tables: 'Big' scenedat.txt line 2: monster:big is record 256, past a 1-byte field
+[I] tables: 'Big' scenedat: 0 field(s)
+[W] tables: 'Top' el_shop.txt line 7: a list row takes add=, remove= and clear=
+[I] tables: el_shop adds 1 named record(s) from 32
+[I] tables: pgdat adds 1 named record(s) from 4
+[I] tables: 'Bottom' el_shop: 2 entries added or removed
+[I] tables: 'Top' el_shop: 3 entries added or removed
+[I] tables: monster adds 1 named record(s) from 300
+[I] tables: 'Bottom' scenedat: 2 field(s)
+[I] tables: 'Top' scenedat: 1 field(s)
+[I] tables: monster adds 1 named record(s) from 255
+[W] tables: 'Edge' scenedat.txt line 2: monster:edge is record 255, the empty formation slot
+[I] tables: 'Edge' scenedat: 0 field(s)
+[W] tables: 'Many' pgdat: no id left for one_more (the last is 16383)
+[I] tables: monster adds 1 named record(s) from 16384
+[I] tables: pgdat adds 1 named record(s) from 16383
+[W] tables: 'Gear' waa: no id left for one_more (the last is 511)
+[I] tables: waa adds 1 named record(s) from 511
+table_rows: OK
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"table_rows" end time: Jan 01 21:04 Coordinated Universal Time
+"table_rows" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/81 Testing: audio
+18/81 Test: audio
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_audio.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"audio" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[D] audio: bgm cmd 0 song 6 (current -1) at frame 0
+[D] audio: bgm cmd 2 song -1 (current 6) at frame 0
+[D] audio: bgm cmd 0 song 6 (current -1) at frame 0
+[D] audio: bgm cmd 4 song -1 (current -1) at frame 0
+[D] audio: bgm cmd 5 song -1 (current -1) at frame 0
+[D] audio: bgm cmd 2 song -1 (current -1) at frame 0
+[D] audio: music context saved at tick 132: sounding channels 00000001, FE 13 00000000, keyed again on the resume 00000001
+[D] audio: music context saved at tick 43: sounding channels 00000000, FE 13 00000000, keyed again on the resume 00000000
+[D] audio: music context saved at tick 132: sounding channels 00000001, FE 13 00000001, keyed again on the resume 00000000
+[D] audio: music context saved at tick 132: sounding channels 00000001, FE 13 00000000, keyed again on the resume 00000001
+note restarts: tie bend 1000 2000 1000; vibrato delayed 1 same wave 1; released bend sfx 1580 music 1600
+gate mask: full-length key-off at next key-on 48/48, masked channel 4 updates early
+portamento: 11F5 -> 0F1A in 10 register steps, linear 1
+bgm switch: loop timing intro 0.196 loop 0.400; seek ticks 156 vs 156
+music push: held reg 1AE8, next note 16.7 ms later than the song that kept playing
+music resume: resumed at tick 132, 120 ticks later reg 155B as without the cut (a fresh start: 1AE8)
+slide same tick: volume step 63, pitch step 63
+music voice search: 25 key-ons for 26 notes, late channel took voice 0
+patch zone: note 61 after 60 gain 0.5150, after 64 gain 0.2595
+drum legato: 3 key-ons for 3 drum notes, 1 for 3 plain notes
+test_audio: all passed
+<end of output>
+Test time =   0.86 sec
+----------------------------------------------------------
+Test Passed.
+"audio" end time: Jan 01 21:04 Coordinated Universal Time
+"audio" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/81 Testing: voice
+19/81 Test: voice
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_voice.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"voice" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[D] voice: not found voices/123/99-0-npc.mp3
+OC_TEST_MP3 not set: MP3 decoder not exercised
+test_voice: OK
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"voice" end time: Jan 01 21:04 Coordinated Universal Time
+"voice" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/81 Testing: lights
+20/81 Test: lights
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_lights.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"lights" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+test_lights: ok
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lights" end time: Jan 01 21:04 Coordinated Universal Time
+"lights" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/81 Testing: stage_key_light
+21/81 Test: stage_key_light
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_stage_key_light.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"stage_key_light" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+ok
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"stage_key_light" end time: Jan 01 21:04 Coordinated Universal Time
+"stage_key_light" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/81 Testing: imgui_nav
+22/81 Test: imgui_nav
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_imgui_nav.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"imgui_nav" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+imgui_nav: all passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"imgui_nav" end time: Jan 01 21:04 Coordinated Universal Time
+"imgui_nav" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/81 Testing: settings_nav
+23/81 Test: settings_nav
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_settings_nav.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"settings_nav" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+graphics, wide: 12 steps down the left column
+graphics, wide: 7 two-control rows known, 1 checked on the way down
+graphics, wide: 12 steps down the left column
+graphics, wide: 7 two-control rows known, 5 checked on the way down
+graphics, wide: 12 steps down the left column
+graphics, wide: 7 two-control rows known, 5 checked on the way down
+graphics, wide: 14 steps down the left column
+graphics, wide: 7 two-control rows known, 5 checked on the way down
+graphics, wide: 12 steps down the left column
+graphics, wide: 7 two-control rows known, 5 checked on the way down
+graphics, wide: 12 steps down the left column
+graphics, wide: 7 two-control rows known, 5 checked on the way down
+graphics, wide: 12 steps down the left column
+graphics, wide: 7 two-control rows known, 5 checked on the way down
+graphics, wide: 14 steps down the left column
+graphics, wide: 7 two-control rows known, 5 checked on the way down
+graphics, wide: 12 steps down the left column
+graphics, wide: 7 two-control rows known, 5 checked on the way down
+graphics, narrow: 29 steps down
+settings_nav: all passed
+<end of output>
+Test time =   2.03 sec
+----------------------------------------------------------
+Test Passed.
+"settings_nav" end time: Jan 01 21:04 Coordinated Universal Time
+"settings_nav" time elapsed: 00:00:02
+----------------------------------------------------------
+
+24/81 Testing: effects
+24/81 Test: effects
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_effects.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"effects" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+ok
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"effects" end time: Jan 01 21:04 Coordinated Universal Time
+"effects" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/81 Testing: stage
+25/81 Test: stage
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_stage.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"stage" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+stage tests ok
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"stage" end time: Jan 01 21:04 Coordinated Universal Time
+"stage" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/81 Testing: battle
+26/81 Test: battle
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_battle.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"battle" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[I] session: battle result written back (gold +25, 0 items, 1 elements; star 0 progress 8)
+[I] session: battle result written back (gold +25, 0 items, 1 elements; star 0 progress 8)
+[I] session: battle result written back (gold +25, 0 items, 1 elements; star 0 progress 8)
+[I] session: battle result written back (gold +25, 0 items, 1 elements; star 0 progress 8)
+[I] session: battle result written back (gold +25, 0 items, 1 elements; star 0 progress 1)
+[I] session: battle result written back (gold +25, 0 items, 1 elements, star up; star 3 progress 0)
+[I] session: battle result written back (gold +25, 0 items, 1 elements; star 0 progress 1)
+[I] session: battle result written back (gold +25, 0 items, 1 elements; star 0 progress 1)
+[I] session: party swap keeps the lineup 9 1 2
+[I] session: party swap keeps the lineup 9 1 2
+[I] session: party swap keeps the lineup 9 1 0
+[I] session: party swap keeps the lineup 9 0 2
+battle tests ok
+<end of output>
+Test time =   0.11 sec
+----------------------------------------------------------
+Test Passed.
+"battle" end time: Jan 01 21:04 Coordinated Universal Time
+"battle" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/81 Testing: battle_retry
+27/81 Test: battle_retry
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_battle_retry.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"battle_retry" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+test_battle_retry: ok
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"battle_retry" end time: Jan 01 21:04 Coordinated Universal Time
+"battle_retry" time elapsed: 00:00:00
+----------------------------------------------------------
+
+28/81 Testing: battle_scripts
+28/81 Test: battle_scripts
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_battle_scripts.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"battle_scripts" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+SKIP: no game install
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"battle_scripts" end time: Jan 01 21:04 Coordinated Universal Time
+"battle_scripts" time elapsed: 00:00:00
+----------------------------------------------------------
+
+29/81 Testing: levels
+29/81 Test: levels
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_levels.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"levels" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[I] session: battle result written back (gold +25, 0 items, 0 elements; star 0 progress 0)
+[I] session: battle result written back (gold +25, 0 items, 0 elements, star up; star 1 progress 0)
+[I] session: battle result written back (gold +25, 0 items, 0 elements, star up; star 2 progress 0)
+levels: all checks passed
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"levels" end time: Jan 01 21:04 Coordinated Universal Time
+"levels" time elapsed: 00:00:00
+----------------------------------------------------------
+
+30/81 Testing: free_cam
+30/81 Test: free_cam
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_free_cam.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"free_cam" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+free cam tests ok
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"free_cam" end time: Jan 01 21:04 Coordinated Universal Time
+"free_cam" time elapsed: 00:00:00
+----------------------------------------------------------
+
+31/81 Testing: menu
+31/81 Test: menu
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_menu.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"menu" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+menu tests passed
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"menu" end time: Jan 01 21:04 Coordinated Universal Time
+"menu" time elapsed: 00:00:00
+----------------------------------------------------------
+
+32/81 Testing: shop
+32/81 Test: shop
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_shop.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"shop" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+shop tests ok
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"shop" end time: Jan 01 21:04 Coordinated Universal Time
+"shop" time elapsed: 00:00:00
+----------------------------------------------------------
+
+33/81 Testing: monster_pick
+33/81 Test: monster_pick
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_monster_pick.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"monster_pick" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+monster pick: all checks passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"monster_pick" end time: Jan 01 21:04 Coordinated Universal Time
+"monster_pick" time elapsed: 00:00:00
+----------------------------------------------------------
+
+34/81 Testing: flow
+34/81 Test: flow
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_flow.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"flow" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[I] flow: slot 3 room wld_a01 (252) entrance 2  scenario 0
+[I] flow: slot 3 room wld_a01 (252) entrance 2  scenario 0
+[I] flow: slot 5 room wld_a01 (252) entrance 2  scenario 0
+[I] flow: slot 3 room ? (65535) entrance 2  scenario 0
+[I] flow: slot 3 room wld_a01 (252) entrance 2  scenario 0
+[I] flow: slot 3 room wld_a01 (252) entrance 2  scenario 0
+[I] flow: slot 3 room wld_a01 (252) entrance 2  scenario 0
+[I] flow: slot 3 room wld_a01 (252) entrance 2  scenario 0
+flow tests passed
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"flow" end time: Jan 01 21:04 Coordinated Universal Time
+"flow" time elapsed: 00:00:00
+----------------------------------------------------------
+
+35/81 Testing: ngplus
+35/81 Test: ngplus
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_ngplus.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"ngplus" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[W] save: 23 bytes of side data dropped (no OpenCross save folder)
+ngplus: all passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"ngplus" end time: Jan 01 21:04 Coordinated Universal Time
+"ngplus" time elapsed: 00:00:00
+----------------------------------------------------------
+
+36/81 Testing: element_kinds
+36/81 Test: element_kinds
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_element_kinds.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"element_kinds" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+SKIP vanilla records: no game install
+element_kinds: all passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"element_kinds" end time: Jan 01 21:04 Coordinated Universal Time
+"element_kinds" time elapsed: 00:00:00
+----------------------------------------------------------
+
+37/81 Testing: movie
+37/81 Test: movie
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_movie.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"movie" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+movie: no RDE install, skipping data checks
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"movie" end time: Jan 01 21:04 Coordinated Universal Time
+"movie" time elapsed: 00:00:00
+----------------------------------------------------------
+
+38/81 Testing: str
+38/81 Test: str
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_str.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"str" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[E] movie: not a movie stream
+str: all passed
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"str" end time: Jan 01 21:04 Coordinated Universal Time
+"str" time elapsed: 00:00:00
+----------------------------------------------------------
+
+39/81 Testing: battle_anim
+39/81 Test: battle_anim
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_battle_anim.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"battle_anim" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[D] camera: select 'cam1' ref 0/0/0/0 flags 0 dur 100 mode 0 w8 1000000 keys 2 key0 eye 0 -0 1000 tgt 0 -0 0 H 512; frame 0 (0 0 0 yaw 0.00 pitch 0.00 x1.00 m1.000) -> eye 0 -0 1000 tgt 0 -0 0
+[D] camera: sequence t1   op 0x20 delay 0 name  frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence t1   op 0x23 delay 5 name cam1 frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence t1   op 0x23 delay 0 name cam2 frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence t1   op 0x23 delay 12 name cam3 frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence t1   op 0x21 delay 0 name  frames 0 mode 0 rgb 0 0 0
+[D] camera: select 'cam1' ref 0/0/0/0 flags 0 dur 100 mode 0 w8 1000000 keys 2 key0 eye 0 -0 1000 tgt 0 -0 0 H 512; frame 0 (0 0 0 yaw 0.00 pitch 0.00 x1.00 m1.000) -> eye 0 -0 1000 tgt 0 -0 0
+[D] camera: select 'cam3' ref 0/0/0/0 flags 0 dur 50 mode 4 w8 1000000 keys 2 key0 eye 0 -0 1000 tgt 0 -0 0 H 512; frame 0 (0 0 0 yaw 0.00 pitch 0.00 x1.00 m1.000) -> eye 0 -0 1000 tgt 0 -0 0
+[D] camera: select 'cam1' ref 0/0/0/0 flags 0 dur 100 mode 0 w8 1000000 keys 2 key0 eye 0 -0 1000 tgt 0 -0 0 H 512; frame 0 (0 0 0 yaw 0.00 pitch 0.00 x1.00 m1.000) -> eye 0 -0 1000 tgt 0 -0 0
+[D] camera: select 'cam2' ref 0/0/0/0 flags 0 dur 50 mode 4 w8 1000000 keys 2 key0 eye 0 -0 1000 tgt 0 -0 0 H 512; frame 0 (0 0 0 yaw 0.00 pitch 0.00 x1.00 m1.000) -> eye 0 -0 1000 tgt 0 -0 0
+[D] camera: select 'cam1' ref 0/0/0/0 flags 0 dur 100 mode 0 w8 1000000 keys 2 key0 eye 0 -0 1000 tgt 0 -0 0 H 512; frame 0 (0 0 0 yaw 0.00 pitch 0.00 x1.00 m1.000) -> eye 0 -0 1000 tgt 0 -0 0
+[D] camera: select 'cam2' ref 0/0/0/0 flags 0 dur 50 mode 4 w8 1000000 keys 2 key0 eye 0 -0 1000 tgt 0 -0 0 H 512; frame 0 (0 0 0 yaw 0.00 pitch 0.00 x1.00 m1.000) -> eye 0 -0 1000 tgt 0 -0 0
+[D] camera: select 'cam1' ref 0/0/0/0 flags 0 dur 100 mode 0 w8 1000000 keys 2 key0 eye 0 -0 1000 tgt 0 -0 0 H 512; frame 0 (0 0 0 yaw 0.00 pitch 0.00 x1.00 m1.000) -> eye 0 -0 1000 tgt 0 -0 0
+[D] camera: select 'cam1' ref 0/0/0/0 flags 0 dur 100 mode 0 w8 1000000 keys 2 key0 eye 0 -0 1000 tgt 0 -0 0 H 512; frame 0 (0 0 0 yaw 0.00 pitch 0.00 x1.00 m1.000) -> eye 0 -0 1000 tgt 0 -0 0
+[D] camera: sequence loop op 0x20 delay 0 name  frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence loop op 0x4e delay 0 name  frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence loop op 0x4c delay 1 name snd1 frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence loop op 0x4d delay 5 name  frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence loop op 0x21 delay 0 name  frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence loop op 0x20 delay 0 name  frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence loop op 0x4e delay 0 name  frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence loop op 0x4c delay 1 name snd1 frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence loop op 0x4d delay 5 name  frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence loop op 0x21 delay 0 name  frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence rest op 0x4c delay 0 name snd1 frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence rest op 0x21 delay 0 name  frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence stal op 0x50 delay 2 name  frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence stal op 0x4c delay 0 name snd1 frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence stal op 0x21 delay 0 name  frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence yiel op 0x67 delay 9 name  frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence yiel op 0x4c delay 0 name snd1 frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence yiel op 0x21 delay 0 name  frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence prnt op 0x2f delay 0 name chld frames 0 mode 0 rgb 0 0 0
+[D] camera: sequence prnt op 0x21 delay 0 name  frames 0 mode 0 rgb 0 0 0
+battle_anim: all checks passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"battle_anim" end time: Jan 01 21:04 Coordinated Universal Time
+"battle_anim" time elapsed: 00:00:00
+----------------------------------------------------------
+
+40/81 Testing: route
+40/81 Test: route
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_route.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"route" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[D] route: tick 0 walking at 0,0 -> waypoint 100,0 (#0 of 0)
+[I] route: hello there
+[I] route: settled
+[I] route: char 7 level 3 exp 900 (want 3..3)
+[I] route: char 7 level 9 exp 900 (want 2..9)
+[I] route: char 7 level 3 exp 900 (want 4..9)
+[I] route: char 7 level 3 exp 900 (want 1..2)
+[I] route: char 8 level -1 exp -1 (want 1..99)
+[I] route: sides 99 100: left 100.0 % right 99.5 % lit
+[I] route: sides 0 0: left 0.0 % right 0.0 % lit
+[I] route: sides 0 20: left 12.0 % right 0.0 % lit
+route tests passed
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"route" end time: Jan 01 21:04 Coordinated Universal Time
+"route" time elapsed: 00:00:00
+----------------------------------------------------------
+
+41/81 Testing: effects_bespoke
+41/81 Test: effects_bespoke
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_effects_bespoke.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"effects_bespoke" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+effects_bespoke: ok (89 overlays)
+<end of output>
+Test time =   0.13 sec
+----------------------------------------------------------
+Test Passed.
+"effects_bespoke" end time: Jan 01 21:04 Coordinated Universal Time
+"effects_bespoke" time elapsed: 00:00:00
+----------------------------------------------------------
+
+42/81 Testing: room_meshes
+42/81 Test: room_meshes
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_room_meshes.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"room_meshes" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+SKIP: no game install
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"room_meshes" end time: Jan 01 21:04 Coordinated Universal Time
+"room_meshes" time elapsed: 00:00:00
+----------------------------------------------------------
+
+43/81 Testing: battle_fx
+43/81 Test: battle_fx
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_battle_fx.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"battle_fx" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+SKIP: no game install
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"battle_fx" end time: Jan 01 21:04 Coordinated Universal Time
+"battle_fx" time elapsed: 00:00:00
+----------------------------------------------------------
+
+44/81 Testing: battle_audio
+44/81 Test: battle_audio
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_battle_audio.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"battle_audio" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+SKIP: no game install
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"battle_audio" end time: Jan 01 21:04 Coordinated Universal Time
+"battle_audio" time elapsed: 00:00:00
+----------------------------------------------------------
+
+45/81 Testing: lighting
+45/81 Test: lighting
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_lighting.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"lighting" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+lighting: ok
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lighting" end time: Jan 01 21:04 Coordinated Universal Time
+"lighting" time elapsed: 00:00:00
+----------------------------------------------------------
+
+46/81 Testing: model_files
+46/81 Test: model_files
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_model_files.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"model_files" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+SKIP: no game install
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"model_files" end time: Jan 01 21:04 Coordinated Universal Time
+"model_files" time elapsed: 00:00:00
+----------------------------------------------------------
+
+47/81 Testing: gltf_export
+47/81 Test: gltf_export
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_gltf_export.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"gltf_export" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[E] vfs: no such game folder does not contain data\cdrom.dat
+[I] model export: game files not found: 0 file(s), 0.0 MB, 0 item(s) skipped, 0 s
+small model: 4436 bytes, joint error 0.000024, vertex error 0.000019 / 0.000025
+gltf export: all passed
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"gltf_export" end time: Jan 01 21:04 Coordinated Universal Time
+"gltf_export" time elapsed: 00:00:00
+----------------------------------------------------------
+
+48/81 Testing: model_all_uses
+48/81 Test: model_all_uses
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_model_all_uses.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"model_all_uses" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+SKIP: no game install (priority checks)
+all-uses model checks passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"model_all_uses" end time: Jan 01 21:04 Coordinated Universal Time
+"model_all_uses" time elapsed: 00:00:00
+----------------------------------------------------------
+
+49/81 Testing: config
+49/81 Test: config
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_config.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"config" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[W] config: unknown [Video] ArtMode 'bogus', using hd
+[W] config: unknown [Disc] ArtMode 'hd', using original
+test_config: ok
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"config" end time: Jan 01 21:04 Coordinated Universal Time
+"config" time elapsed: 00:00:00
+----------------------------------------------------------
+
+50/81 Testing: cheats
+50/81 Test: cheats
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_cheats.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"cheats" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+test_cheats: ok
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"cheats" end time: Jan 01 21:04 Coordinated Universal Time
+"cheats" time elapsed: 00:00:00
+----------------------------------------------------------
+
+51/81 Testing: element_icon
+51/81 Test: element_icon
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_element_icon.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"element_icon" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+element_icon: all checks passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"element_icon" end time: Jan 01 21:04 Coordinated Universal Time
+"element_icon" time elapsed: 00:00:00
+----------------------------------------------------------
+
+52/81 Testing: autosave
+52/81 Test: autosave
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_autosave.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"autosave" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+test_autosave: OK
+<end of output>
+Test time =   0.38 sec
+----------------------------------------------------------
+Test Passed.
+"autosave" end time: Jan 01 21:04 Coordinated Universal Time
+"autosave" time elapsed: 00:00:00
+----------------------------------------------------------
+
+53/81 Testing: collection
+53/81 Test: collection
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_collection.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"collection" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[W] grid presets: short grid preset chunk; starting empty
+[W] collection D:\a\OpenCross\OpenCross\build\win-x64\tests\tmp\oc_test_collection\OpenCross\collection.dat: not a collection file; kept as D:\a\OpenCross\OpenCross\build\win-x64\tests\tmp\oc_test_collection\OpenCross\collection.dat.bad, starting empty
+collection: all passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"collection" end time: Jan 01 21:04 Coordinated Universal Time
+"collection" time elapsed: 00:00:00
+----------------------------------------------------------
+
+54/81 Testing: randomizer
+54/81 Test: randomizer
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_randomizer.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"randomizer" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+randomizer checks passed
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"randomizer" end time: Jan 01 21:04 Coordinated Universal Time
+"randomizer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+55/81 Testing: bestiary
+55/81 Test: bestiary
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_bestiary.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"bestiary" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+bestiary: all passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"bestiary" end time: Jan 01 21:04 Coordinated Universal Time
+"bestiary" time elapsed: 00:00:00
+----------------------------------------------------------
+
+56/81 Testing: records
+56/81 Test: records
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_records.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"records" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+records: all passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"records" end time: Jan 01 21:04 Coordinated Universal Time
+"records" time elapsed: 00:00:00
+----------------------------------------------------------
+
+57/81 Testing: dialogue_log
+57/81 Test: dialogue_log
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_dialogue_log.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"dialogue_log" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[W] dialogue log: D:\a\OpenCross\OpenCross\build\win-x64\tests\tmp\oc_test_dialogue_log\OpenCross\dialogue_log.txt is not a dialogue log; moved to D:\a\OpenCross\OpenCross\build\win-x64\tests\tmp\oc_test_dialogue_log\OpenCross\dialogue_log.txt.bad
+dialogue_log: all passed
+<end of output>
+Test time =   1.04 sec
+----------------------------------------------------------
+Test Passed.
+"dialogue_log" end time: Jan 01 21:04 Coordinated Universal Time
+"dialogue_log" time elapsed: 00:00:01
+----------------------------------------------------------
+
+58/81 Testing: extras
+58/81 Test: extras
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_extras.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"extras" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+extras: all passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"extras" end time: Jan 01 21:04 Coordinated Universal Time
+"extras" time elapsed: 00:00:00
+----------------------------------------------------------
+
+59/81 Testing: rumble
+59/81 Test: rumble
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_rumble.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"rumble" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[D] rumble: big 224 small 0 frames 23 (vibration switched on)
+[D] rumble: big 128 small 0 frames 4 (main op 29, from 0)
+[D] rumble: big 96 small 1 frames 3 (main op 28)
+[D] rumble: big 0 small 0 frames 2 (main op 29, from 128)
+test_rumble: all passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"rumble" end time: Jan 01 21:04 Coordinated Universal Time
+"rumble" time elapsed: 00:00:00
+----------------------------------------------------------
+
+60/81 Testing: input
+60/81 Test: input
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_input.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"input" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+input: 0 failure(s)
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"input" end time: Jan 01 21:04 Coordinated Universal Time
+"input" time elapsed: 00:00:00
+----------------------------------------------------------
+
+61/81 Testing: texture_registry
+61/81 Test: texture_registry
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_texture_registry.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"texture_registry" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[I] mods: 'm1' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 4 texture(s), 0 model(s), 2 voice(s), 0 added, 3 unmatched, 0 ambiguous
+[I] mods:     unmatched: Wrapper/Textures/unknown_cat/x.png
+[I] mods:     unmatched: Wrapper/stray.mp3
+[I] mods:     unmatched: voices/readme.txt
+[I] mods: 'voices' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 2 active mod(s), 0 file(s), 4 texture(s), 0 model(s)
+[I] textures: replaced battle_stage/bg_99/00_m1_c256x230.png (2x2) by D:/a/OpenCross/OpenCross/build/win-x64/tests/tmp/oc_test_texreg/mods/m1/Wrapper/Textures/Battle_Stage/bg_99/00_m1_c256x230.png
+[I] textures: replaced room_mesh/0123abcd.png (2x2) by D:/a/OpenCross/OpenCross/build/win-x64/tests/tmp/oc_test_texreg/mods/m1/Wrapper/Textures/room_mesh/0123abcd.png
+[I] textures: replaced battle_stage/bg_99/tile_cafef00d (2x2) by D:/a/OpenCross/OpenCross/build/win-x64/tests/tmp/oc_test_texreg/mods/m1/Wrapper/Textures/Battle_Stage/bg_99/tile_01_cafef00d.png
+[I] textures: replaced tiles/cafef00d.png (1x1) by D:/a/OpenCross/OpenCross/build/win-x64/tests/tmp/oc_test_texreg/mods/m1/Wrapper/Textures/tiles/cafef00d.png
+[I] mods: 0 active mod(s), 0 file(s), 0 texture(s), 0 model(s)
+[I] mods: 1 active mod(s), 0 file(s), 4 texture(s), 0 model(s)
+[I] mods: 0 active mod(s), 0 file(s), 0 texture(s), 0 model(s)
+[I] mods: 0 active mod(s), 0 file(s), 0 texture(s), 0 model(s)
+[I] mods: 1 active mod(s), 0 file(s), 0 texture(s), 0 model(s)
+[I] mods: 0 active mod(s), 0 file(s), 0 texture(s), 0 model(s)
+[I] mods: 'm2' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 1 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 1 active mod(s), 0 file(s), 1 texture(s), 0 model(s)
+[I] textures: replaced effect_model/tile_fba3f605.png (32x32) by D:/a/OpenCross/OpenCross/build/win-x64/tests/tmp/oc_test_texreg/mods2/m2/textures/effect_model/tile_fba3f605.png
+[D] effect_model: tile fba3f605 (page 0 at 8,8 16x16) replaced by 32x32
+morph bake scan: SKIP (no game install)
+texture_registry: ok
+<end of output>
+Test time =   0.38 sec
+----------------------------------------------------------
+Test Passed.
+"texture_registry" end time: Jan 01 21:04 Coordinated Universal Time
+"texture_registry" time elapsed: 00:00:00
+----------------------------------------------------------
+
+62/81 Testing: mods
+62/81 Test: mods
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_mods.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"mods" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[I] mods: 'Off.zip' (disabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Broken.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous, cannot read: Unrecognized archive format
+[I] mods: 'Folder Mod' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 1 model(s), 0 voice(s), 0 added, 2 unmatched, 0 ambiguous
+[I] mods:     unmatched: models/battle/nowhere.glb
+[I] mods:     unmatched: x.bin
+[I] mods: 'Hostile.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: ../outside.txt
+[I] mods: 'lang.dat' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: lang.dat
+[I] mods: 'OnlyTextures.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 1 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Rar4.rar' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Rar5.rar' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Solid.7z' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 2 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'voices.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Wrapped.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 1 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 11 active mod(s), 0 file(s), 1 texture(s), 1 model(s)
+[I] mods: 'Off.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Broken.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous, cannot read: Unrecognized archive format
+[I] mods: 'Folder Mod' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 1 model(s), 0 voice(s), 0 added, 2 unmatched, 0 ambiguous
+[I] mods:     unmatched: models/battle/nowhere.glb
+[I] mods:     unmatched: x.bin
+[I] mods: 'Hostile.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: ../outside.txt
+[I] mods: 'lang.dat' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: lang.dat
+[I] mods: 'OnlyTextures.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 1 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Rar4.rar' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Rar5.rar' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Solid.7z' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 3 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'voices.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Wrapped.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 1 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[W] mods: Big.rar is slow to read (0.5 s for one file): a large solid archive, repack it as a ZIP or unpack it to a folder
+[I] mods: 'Off.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Broken.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous, cannot read: Unrecognized archive format
+[I] mods: 'Folder Mod' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 1 model(s), 0 voice(s), 0 added, 2 unmatched, 0 ambiguous
+[I] mods:     unmatched: models/battle/nowhere.glb
+[I] mods:     unmatched: x.bin
+[I] mods: 'Hostile.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: ../outside.txt
+[I] mods: 'lang.dat' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: lang.dat
+[I] mods: 'OnlyTextures.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 1 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Rar4.rar' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Rar5.rar' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Solid.7z' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 3 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'voices.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Wrapped.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 1 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Big.rar' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 3 unmatched, 0 ambiguous
+[I] mods:     unmatched: first.bin
+[I] mods:     unmatched: big.bin
+[I] mods:     unmatched: last.bin
+[I] mods: '(draft)' (enabled, load on all): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Off.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Broken.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous, cannot read: Unrecognized archive format
+[I] mods: 'Folder Mod' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 1 model(s), 0 voice(s), 0 added, 2 unmatched, 0 ambiguous
+[I] mods:     unmatched: models/battle/nowhere.glb
+[I] mods:     unmatched: x.bin
+[I] mods: 'Hostile.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: ../outside.txt
+[I] mods: 'lang.dat' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: lang.dat
+[I] mods: 'OnlyTextures.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 1 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Rar4.rar' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Rar5.rar' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Solid.7z' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 3 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'voices.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Wrapped.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 1 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Off.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Broken.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous, cannot read: Unrecognized archive format
+[I] mods: 'Folder Mod' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 1 model(s), 0 voice(s), 0 added, 2 unmatched, 0 ambiguous
+[I] mods:     unmatched: models/battle/nowhere.glb
+[I] mods:     unmatched: x.bin
+[I] mods: 'Hostile.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: ../outside.txt
+[I] mods: 'lang.dat' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: lang.dat
+[I] mods: 'OnlyTextures.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 1 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Rar4.rar' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Rar5.rar' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Solid.7z' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 3 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'voices.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Wrapped.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 1 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Off.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Broken.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous, cannot read: Unrecognized archive format
+[I] mods: 'Folder Mod' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 1 model(s), 0 voice(s), 0 added, 2 unmatched, 0 ambiguous
+[I] mods:     unmatched: models/battle/nowhere.glb
+[I] mods:     unmatched: x.bin
+[I] mods: 'Hostile.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: ../outside.txt
+[I] mods: 'lang.dat' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: lang.dat
+[I] mods: 'OnlyTextures.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 1 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Rar4.rar' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Rar5.rar' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Solid.7z' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 3 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'voices.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Wrapped.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 1 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Nested.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: lang.dat
+[I] mods: 'Off.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Broken.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous, cannot read: Unrecognized archive format
+[I] mods: 'Folder Mod' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 1 model(s), 0 voice(s), 0 added, 2 unmatched, 0 ambiguous
+[I] mods:     unmatched: models/battle/nowhere.glb
+[I] mods:     unmatched: x.bin
+[I] mods: 'Hostile.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: ../outside.txt
+[I] mods: 'lang.dat' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: lang.dat
+[I] mods: 'OnlyTextures.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 1 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Rar4.rar' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Rar5.rar' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Solid.7z' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 3 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'voices.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Wrapped.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 1 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Nested.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: lang.dat
+[I] mods: 'Manifest Mod' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods: 'Manifest Mod' mod.ini: 'Party Swap' 1.0 by , 1 feature section(s), requires 0, 0 problem(s)
+[I] mods:     unmatched: docs/mod.ini
+[I] mods: 'Packed Manifest.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods: 'Packed Manifest.zip' mod.ini: 'Packed'  by , 0 feature section(s), requires 1, 0 problem(s)
+[I] mods:     unmatched: x.bin
+[I] mods: 'Off.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Broken.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous, cannot read: Unrecognized archive format
+[I] mods: 'Folder Mod' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 1 model(s), 0 voice(s), 0 added, 2 unmatched, 0 ambiguous
+[I] mods:     unmatched: models/battle/nowhere.glb
+[I] mods:     unmatched: x.bin
+[I] mods: 'Hostile.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: ../outside.txt
+[I] mods: 'lang.dat' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: lang.dat
+[I] mods: 'OnlyTextures.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 1 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Rar4.rar' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Rar5.rar' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Solid.7z' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 3 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'voices.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Wrapped.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 1 texture(s), 0 model(s), 1 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Nested.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 1 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: lang.dat
+[I] mods: 'Manifest Mod' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods: 'Manifest Mod' mod.ini: 'Party Swap' 1.0 by , 1 feature section(s), requires 0, 0 problem(s)
+[I] mods:     unmatched: docs/mod.ini
+[I] mods: 'Packed Manifest.zip' (disabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods: 'Packed Manifest.zip' mod.ini: 'Packed'  by , 0 feature section(s), requires 1, 0 problem(s)
+[I] mods:     unmatched: x.bin
+[I] mods: 'Looks' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: shaders/other/x.png
+[I] mods: 'Packed Looks.zip' (enabled, load on modded): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Top' (enabled, load on all): 8 matched, 0 game data, 1 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 4 added, 1 unmatched, 2 ambiguous
+[I] mods:     archive: hd.dat overlays data\hd.dat
+[I] mods:     added: Wrapper/cdrom/map/mapbin/NewRoom.bin
+[I] mods:     added: Wrapper/cdrom/player/dario/dario.obj
+[I] mods:     added: Wrapper/cdrom/third/b.bin
+[I] mods:     added: hd.dat/new.txt
+[I] mods:     unmatched: readme.txt
+[I] mods:     ambiguous: Wrapper/cdrom/b.bin
+[I] mods:     ambiguous: b.bin
+[I] mods: 'Bottom' (enabled, load on all): 3 matched, 0 game data, 1 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods:     archive: hd.dat overlays data\hd.dat
+[I] mods: 'cdrom.dat' (enabled, load on all): 2 matched, 0 game data, 1 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods:     archive: cdrom.dat overlays data\cdrom.dat
+[I] mods: 'cdrom' (enabled, load on modded): 1 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 1 added, 0 unmatched, 0 ambiguous
+[I] mods:     added: flux/ui.bin
+[I] mods: 4 active mod(s), 12 file(s), 0 texture(s), 0 model(s)
+[I] mods: 4 active mod(s), 12 file(s), 0 texture(s), 0 model(s)
+[I] mods: 0 active mod(s), 0 file(s), 0 texture(s), 0 model(s)
+[I] mods: 'Thief.7z' (enabled, load on modded): 1 matched, 1 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Other.zip' (enabled, load on modded): 0 matched, 1 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 0 active mod(s), 1 file(s), 0 texture(s), 0 model(s)
+[I] mods: 2 active mod(s), 2 file(s), 0 texture(s), 0 model(s)
+[I] mods: 1 active mod(s), 1 file(s), 0 texture(s), 0 model(s)
+[I] mods: 'Thief.7z' (disabled, load on modded): 1 matched, 1 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Other.zip' (enabled, load on modded): 0 matched, 1 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 1 active mod(s), 1 file(s), 0 texture(s), 0 model(s)
+[I] mods: 'Music.zip' (enabled, load on modded): 1 matched, 1 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 0 active mod(s), 1 file(s), 0 texture(s), 0 model(s)
+[I] mods: 1 active mod(s), 2 file(s), 0 texture(s), 0 model(s)
+[I] mods: 0 active mod(s), 1 file(s), 0 texture(s), 0 model(s)
+[I] mods: 'Thief.7z' (disabled, load on modded): 1 matched, 1 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Other.zip' (enabled, load on modded): 0 matched, 1 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 0 active mod(s), 1 file(s), 0 texture(s), 0 model(s)
+[I] mods: 'Alpha' (enabled, load on all): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] mods: 'Beta' (enabled, load on all): 0 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 0 unmatched, 0 ambiguous
+[I] text: en.csv 27 1: 'Alpha' wins over 'Beta'
+[I] mods: 'Backgrounds' (enabled, load on modded): 1 matched, 0 game data, 0 archive(s), 0 texture(s), 0 model(s), 0 voice(s), 0 added, 1 unmatched, 0 ambiguous
+[I] mods:     unmatched: nowhere.chip2
+[I] mods: 0 active mod(s), 0 file(s), 0 texture(s), 0 model(s)
+[I] mods: 1 active mod(s), 1 file(s), 0 texture(s), 0 model(s)
+mods ok
+<end of output>
+Test time =   2.49 sec
+----------------------------------------------------------
+Test Passed.
+"mods" end time: Jan 01 21:04 Coordinated Universal Time
+"mods" time elapsed: 00:00:02
+----------------------------------------------------------
+
+63/81 Testing: weapon_pick
+63/81 Test: weapon_pick
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_weapon_pick.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"weapon_pick" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[I] tables: waa adds 2 named record(s) from 256
+weapon_pick: OK
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"weapon_pick" end time: Jan 01 21:04 Coordinated Universal Time
+"weapon_pick" time elapsed: 00:00:00
+----------------------------------------------------------
+
+64/81 Testing: vfs
+64/81 Test: vfs
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_vfs.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"vfs" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[E] vfs: D:\a\OpenCross\OpenCross\build\win-x64\tests\tmp\oc_test_vfs\nowhere does not contain data\cdrom.dat
+test_vfs: ok
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"vfs" end time: Jan 01 21:04 Coordinated Universal Time
+"vfs" time elapsed: 00:00:00
+----------------------------------------------------------
+
+65/81 Testing: disc_index
+65/81 Test: disc_index
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_disc_index.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"disc_index" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[I] disc index: 6060 records (built in)
+11268 named and 852 unnamed records round-trip, 4333 members
+SKIP: no game install
+test_disc_index: ok
+<end of output>
+Test time =   0.33 sec
+----------------------------------------------------------
+Test Passed.
+"disc_index" end time: Jan 01 21:04 Coordinated Universal Time
+"disc_index" time elapsed: 00:00:00
+----------------------------------------------------------
+
+66/81 Testing: features
+66/81 Test: features
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_features.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"features" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+feature tests ok
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"features" end time: Jan 01 21:04 Coordinated Universal Time
+"features" time elapsed: 00:00:00
+----------------------------------------------------------
+
+67/81 Testing: achievements
+67/81 Test: achievements
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_achievements.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"achievements" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+achievements: all checks passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"achievements" end time: Jan 01 21:04 Coordinated Universal Time
+"achievements" time elapsed: 00:00:00
+----------------------------------------------------------
+
+68/81 Testing: oc_achievements
+68/81 Test: oc_achievements
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_oc_achievements.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"oc_achievements" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+oc achievements: ok
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"oc_achievements" end time: Jan 01 21:04 Coordinated Universal Time
+"oc_achievements" time elapsed: 00:00:00
+----------------------------------------------------------
+
+69/81 Testing: steam
+69/81 Test: steam
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_steam.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"steam" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[I] steam: stats received
+[I] steam: unlocked ach_level1_gold
+[I] steam: unlocked ach_ps41_all
+[I] steam: stats received
+[I] steam: unlocked ach_minigame3_roulette
+[I] steam: unlocked ach_level1_gold
+[I] steam: unlocked ach_ps41_all
+[I] steam: stats received
+[I] steam: unlocked ach_minigame3_roulette
+[I] steam: unlocked ach_level1_gold
+[I] steam: unlocked ach_ps41_all
+[I] steam: stats received
+[I] steam: stats received
+[I] steam: stats received
+[I] steam: stats received
+[W] steam: ach_level1_gold is not an achievement of this app
+[I] steam: stats received
+[I] steam: unlocked ach_level1_gold
+[I] steam: unlocked ach_ps41_all
+[I] steam: stats received
+[I] steam: unlocked ach_level1_gold
+steam tests passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"steam" end time: Jan 01 21:04 Coordinated Universal Time
+"steam" time elapsed: 00:00:00
+----------------------------------------------------------
+
+70/81 Testing: updater
+70/81 Test: updater
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_updater.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"updater" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+updater: all checks passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"updater" end time: Jan 01 21:04 Coordinated Universal Time
+"updater" time elapsed: 00:00:00
+----------------------------------------------------------
+
+71/81 Testing: net_json
+71/81 Test: net_json
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_net_json.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"net_json" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+net json: all passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"net_json" end time: Jan 01 21:04 Coordinated Universal Time
+"net_json" time elapsed: 00:00:00
+----------------------------------------------------------
+
+72/81 Testing: guide
+72/81 Test: guide
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_guide.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"guide" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+guide: all checks passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"guide" end time: Jan 01 21:04 Coordinated Universal Time
+"guide" time elapsed: 00:00:00
+----------------------------------------------------------
+
+73/81 Testing: multiplayer_client
+73/81 Test: multiplayer_client
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_multiplayer_client.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"multiplayer_client" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as abcd
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as abcd
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me00000000000000
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me00000000000000
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me00000000000000
+[I] multiplayer: disconnected (The server stopped answering); retrying in 2 s
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me00000000000000
+[I] multiplayer: disconnected (Connection lost); retrying in 2 s
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me00000000000000
+[I] multiplayer: disconnected (Connection lost); retrying in 2 s
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: disconnected (Could not reach the server); retrying in 4 s
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: disconnected (Could not reach the server); retrying in 8 s
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: disconnected (Could not reach the server); retrying in 16 s
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: disconnected (Could not reach the server); retrying in 30 s
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: disconnected (Could not reach the server); retrying in 30 s
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: disconnected (Could not reach the server); retrying in 30 s
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: disconnected (Could not reach the server); retrying in 30 s
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me
+[I] multiplayer: disconnected (The server closed the connection); retrying in 2 s
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me00000000000000
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me00000000000000
+[I] multiplayer: disconnected (Connection lost); retrying in 2 s
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me00000000000000
+[W] multiplayer: banned by the server (bye)
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me00000000000000
+[W] multiplayer: the server needs a newer version (Please update OpenCross)
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me00000000000000
+[W] multiplayer: server error bad what
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me00000000000000
+[I] multiplayer: connecting to wss://example.invalid/ws
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me00000000000000
+[W] multiplayer: ws://example.invalid/ws is not used: a ws:// address must be this machine
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me00000000000000
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me00000000000000
+[I] multiplayer: challenge to p1 ended: declined
+[I] multiplayer: challenge to p1 ended: busy
+[I] multiplayer: challenge to p1 ended: timeout
+[I] multiplayer: challenge to p1 ended: off
+[I] multiplayer: challenge to p1 ended: left
+[I] multiplayer: challenge to p1 ended: version
+[I] multiplayer: challenge to p1 ended: data
+[I] multiplayer: challenge to p1 ended: cooldown
+[I] multiplayer: challenge to p1 ended: pending
+[I] multiplayer: challenge to p1 ended: timeout
+[I] multiplayer: battle 00ff00ff00ff00ff with p1 starts, me00000000000000 first
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me00000000000000
+[I] multiplayer: challenge from p1
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as me00000000000000
+[I] multiplayer: challenge from p1
+[I] multiplayer: challenge from p1
+[I] multiplayer: challenge from p1 ended: version
+[I] multiplayer: challenge from p1
+[I] multiplayer: battle 1234567890abcdef with p1 starts, p1 first
+[I] multiplayer: challenge from p1
+[I] multiplayer: challenge from p1 ended: cancelled
+[I] multiplayer: challenge from p1
+[I] multiplayer: challenge from p1 ended: timeout
+[I] multiplayer: challenge from p1
+[I] multiplayer: challenge from p1 ended: timeout
+[I] multiplayer: challenge from p1
+[I] multiplayer: disconnected (Connection lost); retrying in 2 s
+multiplayer client: all passed
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"multiplayer_client" end time: Jan 01 21:04 Coordinated Universal Time
+"multiplayer_client" time elapsed: 00:00:00
+----------------------------------------------------------
+
+74/81 Testing: versus_link
+74/81 Test: versus_link
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_versus_link.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"versus_link" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pb00000000000000 starts, pa00000000000000 first
+[W] multiplayer: battle message 4 after 2: messages are missing
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pb00000000000000 starts, pa00000000000000 first
+[I] multiplayer: disconnected (gone); retrying in 2 s
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff resumed at seq 2
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pb00000000000000 starts, pa00000000000000 first
+[I] multiplayer: disconnected (gone); retrying in 2 s
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff resumed at seq 1
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pb00000000000000 starts, pa00000000000000 first
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pb00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pa00000000000000 starts, pa00000000000000 first
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pb00000000000000 starts, pa00000000000000 first
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pb00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pa00000000000000 starts, pa00000000000000 first
+[W] battle: versus state check failed after command 1: this game 744d8ae64f1f0f00, the other 744d8ae64f1f0f01
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pb00000000000000 starts, pb00000000000000 first
+[W] battle: versus command 2 of the other game arrived after command 0
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pb00000000000000 starts, pa00000000000000 first
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pb00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pa00000000000000 starts, pa00000000000000 first
+[I] multiplayer: disconnected (gone); retrying in 2 s
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff resumed at seq 32
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pb00000000000000 starts, pa00000000000000 first
+[I] multiplayer: battle 00ff00ff00ff00ff gone (left)
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pb00000000000000 starts, pa00000000000000 first
+[I] multiplayer: battle 00ff00ff00ff00ff gone (forfeit)
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pb00000000000000 starts, pa00000000000000 first
+[I] multiplayer: battle 00ff00ff00ff00ff gone (aborted)
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pb00000000000000 starts, pa00000000000000 first
+[I] multiplayer: disconnected (gone); retrying in 2 s
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pb00000000000000 starts, pb00000000000000 first
+[W] battle: versus: the other game sent nothing for 90 s while its side acts
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pb00000000000000 starts, pa00000000000000 first
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pb00000000000000 starts, pb00000000000000 first
+[W] battle: versus: the other game sent nothing for 90 s while its side acts
+[I] multiplayer: connecting to ws://127.0.0.1:8787/ws
+[I] multiplayer: connected as pa00000000000000
+[I] multiplayer: battle 00ff00ff00ff00ff with pb00000000000000 starts, pa00000000000000 first
+[W] battle: versus: the other game sent more than 1024 commands ahead
+versus link: all passed
+<end of output>
+Test time =   0.33 sec
+----------------------------------------------------------
+Test Passed.
+"versus_link" end time: Jan 01 21:04 Coordinated Universal Time
+"versus_link" time elapsed: 00:00:00
+----------------------------------------------------------
+
+75/81 Testing: model_viewer
+75/81 Test: model_viewer
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_model_viewer.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"model_viewer" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+model viewer: 0 failure(s)
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"model_viewer" end time: Jan 01 21:04 Coordinated Universal Time
+"model_viewer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+76/81 Testing: script_fixes
+76/81 Test: script_fixes
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_script_fixes.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"script_fixes" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+SKIP shipped rooms: no game install
+script fixes: ok
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"script_fixes" end time: Jan 01 21:04 Coordinated Universal Time
+"script_fixes" time elapsed: 00:00:00
+----------------------------------------------------------
+
+77/81 Testing: remote
+77/81 Test: remote
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_remote.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"remote" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+remote: all checks passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"remote" end time: Jan 01 21:04 Coordinated Universal Time
+"remote" time elapsed: 00:00:00
+----------------------------------------------------------
+
+78/81 Testing: disc
+78/81 Test: disc
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_disc.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"disc" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+disc: ok
+<end of output>
+Test time =   0.13 sec
+----------------------------------------------------------
+Test Passed.
+"disc" end time: Jan 01 21:04 Coordinated Universal Time
+"disc" time elapsed: 00:00:00
+----------------------------------------------------------
+
+79/81 Testing: disc_backend
+79/81 Test: disc_backend
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_disc_backend.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"disc_backend" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+disc backend: all passed
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"disc_backend" end time: Jan 01 21:04 Coordinated Universal Time
+"disc_backend" time elapsed: 00:00:00
+----------------------------------------------------------
+
+80/81 Testing: chd
+80/81 Test: chd
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_chd.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"chd" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+chd: ok
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"chd" end time: Jan 01 21:04 Coordinated Universal Time
+"chd" time elapsed: 00:00:00
+----------------------------------------------------------
+
+81/81 Testing: drive_source
+81/81 Test: drive_source
+Command: "D:/a/OpenCross/OpenCross/build/win-x64/tests/Debug/test_drive_source.exe"
+Directory: D:/a/OpenCross/OpenCross/build/win-x64/tests
+"drive_source" start time: Jan 01 21:04 Coordinated Universal Time
+Output:
+----------------------------------------------------------
+drive source: all passed
+<end of output>
+Test time =   0.13 sec
+----------------------------------------------------------
+Test Passed.
+"drive_source" end time: Jan 01 21:04 Coordinated Universal Time
+"drive_source" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Jan 01 21:04 Coordinated Universal Time

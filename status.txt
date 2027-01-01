@@ -1,0 +1,4 @@
+release build: exit code 0
+debug build: exit code 0
+tests: exit code 0
+commit b8f47e039e59e376fa093e61bea5a7c8b23c927d, run 53196252375 attempt 1, job success

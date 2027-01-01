@@ -1,0 +1,653 @@
+[1/572] Building CXX object src\import\CMakeFiles\oc_import.dir\Debug\lzss.cpp.obj
+[2/572] Building CXX object src\import\CMakeFiles\oc_import.dir\Debug\container.cpp.obj
+[3/572] Building CXX object src\core\CMakeFiles\oc_core.dir\Debug\song_titles.cpp.obj
+[4/572] Building CXX object src\core\CMakeFiles\oc_core.dir\Debug\element_icon.cpp.obj
+[5/572] Building CXX object src\core\CMakeFiles\oc_core.dir\Debug\log.cpp.obj
+[6/572] Building CXX object src\import\CMakeFiles\oc_import.dir\Debug\tim.cpp.obj
+[7/572] Building CXX object src\core\CMakeFiles\oc_core.dir\Debug\features.cpp.obj
+[8/572] Building CXX object src\import\CMakeFiles\oc_import.dir\Debug\room_cards.cpp.obj
+[9/572] Linking CXX static library src\core\Debug\oc_core.lib
+[10/572] Building CXX object src\import\CMakeFiles\oc_import.dir\Debug\room_fixes.cpp.obj
+[11/572] Building CXX object src\import\CMakeFiles\oc_import.dir\Debug\room_effects.cpp.obj
+[12/572] Building CXX object src\import\CMakeFiles\oc_import.dir\Debug\room.cpp.obj
+[13/572] Building CXX object src\import\CMakeFiles\oc_import.dir\Debug\chip2.cpp.obj
+[14/572] Building CXX object src\import\CMakeFiles\oc_import.dir\Debug\script_fixes.cpp.obj
+[15/572] Building CXX object src\import\CMakeFiles\oc_import.dir\Debug\gltf.cpp.obj
+[16/572] Building CXX object src\import\CMakeFiles\oc_import.dir\Debug\str_stream.cpp.obj
+[17/572] Building CXX object src\import\CMakeFiles\oc_import.dir\Debug\gltf_model.cpp.obj
+[18/572] Building CXX object src\import\CMakeFiles\oc_import.dir\Debug\model.cpp.obj
+[19/572] Building CXX object src\import\CMakeFiles\oc_import.dir\Debug\mdec.cpp.obj
+[20/572] Building CXX object src\vfs\CMakeFiles\oc_vfs.dir\Debug\vfs.cpp.obj
+[21/572] Linking CXX static library src\import\Debug\oc_import.lib
+[22/572] Building CXX object src\vfs\CMakeFiles\oc_vfs.dir\Debug\archive.cpp.obj
+[23/572] Building CXX object src\vfs\CMakeFiles\oc_vfs.dir\Debug\rde_backend.cpp.obj
+[24/572] Building CXX object src\vfs\CMakeFiles\oc_vfs.dir\Debug\mods.cpp.obj
+[25/572] Building CXX object src\vfs\CMakeFiles\oc_vfs.dir\Debug\mod_archive.cpp.obj
+[26/572] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Debug\keymap.cpp.obj
+[27/572] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Debug\pad_remap.cpp.obj
+[28/572] Building CXX object src\import\CMakeFiles\oc_stage.dir\Debug\battle_stage.cpp.obj
+[29/572] Building CXX object src\vfs\CMakeFiles\oc_vfs.dir\Debug\disc_names.cpp.obj
+[30/572] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Debug\config.cpp.obj
+[31/572] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Debug\rumble.cpp.obj
+[32/572] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Debug\process_exit.cpp.obj
+[33/572] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Debug\paths.cpp.obj
+[34/572] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Debug\window.cpp.obj
+[35/572] Building CXX object src\net\CMakeFiles\oc_net.dir\Debug\json.cpp.obj
+[36/572] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Debug\updater.cpp.obj
+[37/572] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Debug\steam.cpp.obj
+[38/572] Linking CXX static library src\vfs\Debug\oc_vfs.lib
+[39/572] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Debug\steam_browser.cpp.obj
+[40/572] Building CXX object src\net\CMakeFiles\oc_net.dir\Debug\websocket_transport.cpp.obj
+[41/572] Building CXX object src\net\CMakeFiles\oc_net.dir\Debug\guide.cpp.obj
+[42/572] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Debug\web_page.cpp.obj
+[43/572] Building CXX object src\net\CMakeFiles\oc_net.dir\Debug\multiplayer_client.cpp.obj
+[44/572] Building CXX object src\import\CMakeFiles\oc_text.dir\Debug\ps1_font.cpp.obj
+[45/572] Building CXX object src\import\CMakeFiles\oc_text.dir\Debug\battle_hud.cpp.obj
+[46/572] Building CXX object src\import\CMakeFiles\oc_text.dir\Debug\ps1_text.cpp.obj
+[47/572] Building CXX object src\import\CMakeFiles\oc_text.dir\Debug\console_font.cpp.obj
+[48/572] Building CXX object src\import\CMakeFiles\oc_text.dir\Debug\menu_art.cpp.obj
+[49/572] Linking CXX static library src\import\Debug\oc_stage.lib
+[50/572] Linking CXX static library src\platform\Debug\oc_platform.lib
+[51/572] Linking CXX static library src\net\Debug\oc_net.lib
+[52/572] Building C object src\audio\CMakeFiles\oc_audio.dir\Debug\clhca_unit.c.obj
+[53/572] Building CXX object src\import\CMakeFiles\oc_text.dir\Debug\text.cpp.obj
+[54/572] Building CXX object src\import\CMakeFiles\oc_text.dir\Debug\party_menu.cpp.obj
+[55/572] Building CXX object src\import\CMakeFiles\oc_text.dir\Debug\spritefont.cpp.obj
+[56/572] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Debug\sab.cpp.obj
+[57/572] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Debug\bgm_table.cpp.obj
+[58/572] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Debug\hca_stream.cpp.obj
+[59/572] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Debug\stream_resampler.cpp.obj
+[60/572] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Debug\adpcm.cpp.obj
+[61/572] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Debug\akao_tables.cpp.obj
+[62/572] Building CXX object src\import\CMakeFiles\oc_text.dir\Debug\name_menu.cpp.obj
+[63/572] Linking CXX static library src\import\Debug\oc_text.lib
+[64/572] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Debug\akao_seq.cpp.obj
+[65/572] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Debug\akao_bank.cpp.obj
+[66/572] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Debug\spu_reverb.cpp.obj
+[67/572] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Debug\mixer.cpp.obj
+[68/572] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Debug\akao_player.cpp.obj
+[69/572] Building CXX object src\data\CMakeFiles\oc_data.dir\Debug\char_name.cpp.obj
+[70/572] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Debug\sfx.cpp.obj
+[71/572] Building CXX object src\save\CMakeFiles\oc_save.dir\Debug\crypto.cpp.obj
+[72/572] Building CXX object src\data\CMakeFiles\oc_data.dir\Debug\tables.cpp.obj
+[73/572] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Debug\voice.cpp.obj
+[74/572] Building CXX object src\data\CMakeFiles\oc_data.dir\Debug\bestiary.cpp.obj
+[75/572] Building CXX object src\data\CMakeFiles\oc_data.dir\Debug\table_rows.cpp.obj
+[76/572] Building CXX object src\save\CMakeFiles\oc_save.dir\Debug\memcard.cpp.obj
+[77/572] Building CXX object src\save\CMakeFiles\oc_save.dir\Debug\ext_save.cpp.obj
+[78/572] Building CXX object src\save\CMakeFiles\oc_save.dir\Debug\encrypted_zip.cpp.obj
+[79/572] Building CXX object src\save\CMakeFiles\oc_save.dir\Debug\cc_save.cpp.obj
+[80/572] Building CXX object src\save\CMakeFiles\oc_save.dir\Debug\collection.cpp.obj
+[81/572] Building CXX object src\save\CMakeFiles\oc_save.dir\Debug\oc_saves.cpp.obj
+[82/572] Building CXX object src\save\CMakeFiles\oc_save.dir\Debug\dialogue_log.cpp.obj
+[83/572] Building CXX object src\save\CMakeFiles\oc_save.dir\Debug\extras_unlocks.cpp.obj
+[84/572] Building CXX object src\save\CMakeFiles\oc_save.dir\Debug\grid_preset.cpp.obj
+[85/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\gpu_context.cpp.obj
+[86/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\shaders.cpp.obj
+[87/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\buffer.cpp.obj
+[88/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\pipeline.cpp.obj
+[89/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\texture.cpp.obj
+[90/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\texture_registry.cpp.obj
+[91/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\character_texture.cpp.obj
+[92/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\render_target.cpp.obj
+[93/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\model_tiles.cpp.obj
+[94/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\sprite_batch.cpp.obj
+[95/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\stage_tiles.cpp.obj
+[96/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\text_batch.cpp.obj
+[97/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\shadow_pipeline.cpp.obj
+[98/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\particles.cpp.obj
+[99/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\mesh_pipeline.cpp.obj
+[100/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\screen_pass.cpp.obj
+[101/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\stage_pipeline.cpp.obj
+[102/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\imgui_nav.cpp.obj
+[103/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\post_fx.cpp.obj
+[104/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\imgui_data_screen.cpp.obj
+[105/572] Linking CXX static library src\audio\Debug\oc_audio.lib
+[106/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\imgui_update_tab.cpp.obj
+[107/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\imgui_layer.cpp.obj
+[108/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\fx_math.cpp.obj
+[109/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\imgui_mods_tab.cpp.obj
+[110/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\imgui_multiplayer.cpp.obj
+[111/572] Building CXX object src\render\CMakeFiles\oc_render.dir\Debug\imgui_guide.cpp.obj
+[112/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\strip_smooth.cpp.obj
+[113/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\light_extract.cpp.obj
+[114/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\emitter_spawn.cpp.obj
+[115/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\emitter_system.cpp.obj
+[116/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\object_heap.cpp.obj
+[117/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\emitter_tick.cpp.obj
+[118/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\emitter_collect.cpp.obj
+[119/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\emitter_api.cpp.obj
+[120/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\effect_slots.cpp.obj
+[121/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\soft_raster.cpp.obj
+[122/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\band_wipe.cpp.obj
+[123/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\bespoke.cpp.obj
+[124/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\sequence_player.cpp.obj
+[125/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\line_ring.cpp.obj
+[126/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\actor_script.cpp.obj
+[127/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\mesh_warp.cpp.obj
+[128/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\mesh_water.cpp.obj
+[129/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\model_steer.cpp.obj
+[130/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\scene_remap.cpp.obj
+[131/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\emitter_patch.cpp.obj
+[132/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\model_deform.cpp.obj
+[133/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\mesh_techs.cpp.obj
+[134/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\env_mesh.cpp.obj
+[135/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\death_ports.cpp.obj
+[136/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\screen_ports.cpp.obj
+[137/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\kamei_port.cpp.obj
+[138/572] Linking CXX static library src\data\Debug\oc_data.lib
+[139/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\summon_ports.cpp.obj
+[140/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\ground_ports.cpp.obj
+[141/572] Building CXX object src\battle\CMakeFiles\oc_battle.dir\Debug\rng.cpp.obj
+[142/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\ground_ports_c.cpp.obj
+[143/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\ground_ports_b.cpp.obj
+[144/572] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Debug\bespoke\tech_ports.cpp.obj
+[145/572] Building CXX object src\battle\CMakeFiles\oc_battle.dir\Debug\rules.cpp.obj
+[146/572] Linking CXX static library src\save\Debug\oc_save.lib
+[147/572] Building CXX object src\battle\CMakeFiles\oc_battle.dir\Debug\opponents.cpp.obj
+[148/572] Building CXX object src\battle\CMakeFiles\oc_battle.dir\Debug\versus.cpp.obj
+[149/572] Building CXX object src\script\CMakeFiles\oc_script.dir\Debug\field_host.cpp.obj
+[150/572] Building CXX object src\battle\CMakeFiles\oc_battle.dir\Debug\pac_vm.cpp.obj
+[151/572] Building CXX object src\script\CMakeFiles\oc_script.dir\Debug\field_script.cpp.obj
+[152/572] Building CXX object src\battle\CMakeFiles\oc_battle.dir\Debug\battle.cpp.obj
+[153/572] Building CXX object src\script\CMakeFiles\oc_script.dir\Debug\field_vm_ops_core.cpp.obj
+[154/572] Building CXX object src\script\CMakeFiles\oc_script.dir\Debug\field_vm.cpp.obj
+[155/572] Building CXX object src\script\CMakeFiles\oc_script.dir\Debug\field_vm_ext.cpp.obj
+[156/572] Building CXX object src\script\CMakeFiles\oc_script.dir\Debug\field_vm_ops_scene.cpp.obj
+[157/572] Building CXX object src\script\CMakeFiles\oc_script.dir\Debug\field_vm_ops_game.cpp.obj
+[158/572] Linking CXX static library src\render\Debug\oc_render.lib
+[159/572] Building CXX object src\script\CMakeFiles\oc_script.dir\Debug\field_vm_extension.cpp.obj
+[160/572] Building CXX object src\script\CMakeFiles\oc_script.dir\Debug\mod_ui.cpp.obj
+[161/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\typewriter.cpp.obj
+[162/572] Building CXX object src\script\CMakeFiles\oc_script.dir\Debug\script_scan.cpp.obj
+[163/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\lowres.cpp.obj
+[164/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\dialogue_log_view.cpp.obj
+[165/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\keyitem_popup.cpp.obj
+[166/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\window_frame.cpp.obj
+[167/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\dialogue_box.cpp.obj
+[168/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\ps1_window.cpp.obj
+[169/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\monster_pick.cpp.obj
+[170/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\ps1_font.cpp.obj
+[171/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\pause_screen.cpp.obj
+[172/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\feature_icons.cpp.obj
+[173/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\monster_pick_screen.cpp.obj
+[174/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\party_screen.cpp.obj
+[175/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\world_name.cpp.obj
+[176/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\description_text.cpp.obj
+[177/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\use_flow.cpp.obj
+[178/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\disc_prompt.cpp.obj
+[179/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\retry_prompt.cpp.obj
+[180/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\game_state.cpp.obj
+[181/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\scroll_text.cpp.obj
+[182/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\main_menu.cpp.obj
+[183/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\main_menu_main.cpp.obj
+[184/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\main_menu_draw.cpp.obj
+[185/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\main_menu_equip.cpp.obj
+[186/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\main_menu_elements.cpp.obj
+D:\a\OpenCross\OpenCross\src\ui\menu\main_menu_elements.cpp(67): warning C4458: declaration of 'reach' hides class member
+D:\a\OpenCross\OpenCross\src\ui/menu/main_menu_impl.h(430): note: see declaration of 'oc::ui::MainMenu::Impl::reach'
+D:\a\OpenCross\OpenCross\src\ui\menu\main_menu_elements.cpp(333): warning C4458: declaration of 'reach' hides class member
+D:\a\OpenCross\OpenCross\src\ui/menu/main_menu_impl.h(430): note: see declaration of 'oc::ui::MainMenu::Impl::reach'
+D:\a\OpenCross\OpenCross\src\ui\menu\main_menu_elements.cpp(603): warning C4458: declaration of 'text' hides class member
+D:\a\OpenCross\OpenCross\src\ui/menu/main_menu_impl.h(124): note: see declaration of 'oc::ui::MainMenu::Impl::text'
+[187/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\main_menu_settings.cpp.obj
+[188/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\records_info.cpp.obj
+[189/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\extras.cpp.obj
+[190/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\main_menu_save.cpp.obj
+[191/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\main_menu_records.cpp.obj
+[192/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\main_menu_opencross.cpp.obj
+[193/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\main_menu_extras.cpp.obj
+[194/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\hand.cpp.obj
+[195/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\main_menu_presets.cpp.obj
+D:\a\OpenCross\OpenCross\src\ui\menu\main_menu_presets.cpp(40): warning C4458: declaration of 'text' hides class member
+D:\a\OpenCross\OpenCross\src\ui/menu/main_menu_impl.h(124): note: see declaration of 'oc::ui::MainMenu::Impl::text'
+[196/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\main_menu_achievements.cpp.obj
+[197/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\main_menu_options.cpp.obj
+[198/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\ps1_art.cpp.obj
+[199/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\menu\menu_demo.cpp.obj
+[200/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\shop\shop_logic.cpp.obj
+[201/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_anim.dir\Debug\battle_seq.cpp.obj
+[202/572] Linking CXX static library src\game\effects\Debug\oc_effects.lib
+[203/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_anim.dir\Debug\battle_numbers.cpp.obj
+[204/572] Linking CXX static library src\battle\Debug\oc_battle.lib
+[205/572] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Debug\src\libchdr_bitstream.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[206/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_anim.dir\Debug\battle_camera.cpp.obj
+[207/572] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Debug\src\libchdr_cdrom.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[208/572] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Debug\src\libchdr_chd.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[209/572] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Debug\src\libchdr_codec_avhuff.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[210/572] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Debug\src\libchdr_codec_cdfl.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[211/572] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Debug\src\libchdr_codec_cdlz.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[212/572] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Debug\src\libchdr_codec_cdzl.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[213/572] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Debug\src\libchdr_codec_cdzs.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[214/572] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Debug\src\libchdr_codec_flac.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[215/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\shop\shop_demo.cpp.obj
+[216/572] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Debug\src\libchdr_codec_huff.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[217/572] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Debug\src\libchdr_codec_lzma.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[218/572] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Debug\src\libchdr_codec_zlib.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[219/572] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Debug\src\libchdr_codec_zstd.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[220/572] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Debug\shop\shop_screen.cpp.obj
+D:\a\OpenCross\OpenCross\src\ui\shop\shop_screen.cpp(1481): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+D:\a\OpenCross\OpenCross\src\ui\shop\shop_screen.cpp(1521): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+D:\a\OpenCross\OpenCross\src\ui\shop\shop_screen.cpp(1552): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+D:\a\OpenCross\OpenCross\src\ui\shop\shop_screen.cpp(1840): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+D:\a\OpenCross\OpenCross\src\ui\shop\shop_screen.cpp(1912): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+[221/572] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Debug\src\libchdr_flac.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[222/572] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Debug\src\libchdr_huffman.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[223/572] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Debug\deps\lzma-26.02\src\LzmaDec.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[224/572] Linking CXX static library src\script\Debug\oc_script.lib
+[225/572] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Debug\deps\zstd-1.5.7\zstddeclib.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[226/572] Building CXX object src\game\effects\CMakeFiles\oc_effects_gpu.dir\Debug\gpu_effects.cpp.obj
+[227/572] Building CXX object src\game\effects\CMakeFiles\oc_effects_gpu.dir\Debug\room_meshes.cpp.obj
+[228/572] Linking CXX static library src\ui\Debug\oc_ui.lib
+[229/572] Building CXX object src\platform\CMakeFiles\oc_optical.dir\Debug\optical.cpp.obj
+[230/572] Building CXX object src\ui\title\CMakeFiles\oc_title.dir\Debug\name_codec.cpp.obj
+[231/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\room_lighting.cpp.obj
+[232/572] Building CXX object src\ui\title\CMakeFiles\oc_title.dir\Debug\canvas.cpp.obj
+[233/572] Building CXX object src\ui\title\CMakeFiles\oc_title.dir\Debug\name_entry.cpp.obj
+[234/572] Building CXX object src\ui\title\CMakeFiles\oc_title.dir\Debug\title_screen.cpp.obj
+[235/572] Building CXX object src\ui\title\CMakeFiles\oc_title.dir\Debug\slot_list.cpp.obj
+D:\a\OpenCross\OpenCross\src\ui\title\slot_list.cpp(568): warning C4456: declaration of 'number' hides previous local declaration
+D:\a\OpenCross\OpenCross\src\ui\title\slot_list.cpp(216): note: see declaration of 'number'
+[236/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\walk_mesh.cpp.obj
+[237/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\room_models.cpp.obj
+[238/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\room_view.cpp.obj
+[239/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\model_files.cpp.obj
+[240/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\model_mods.cpp.obj
+[241/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\model_export.cpp.obj
+[242/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\mod_rooms.cpp.obj
+[243/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\menu_rig.cpp.obj
+[244/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\mod_vars.cpp.obj
+[245/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\disc_index.cpp.obj
+[246/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\actor.cpp.obj
+[247/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\field_model_source.cpp.obj
+[248/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\button_panel.cpp.obj
+[249/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\field_input.cpp.obj
+[250/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\field_watchdog.cpp.obj
+[251/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\field_camera.cpp.obj
+[252/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\field_battle_handoff.cpp.obj
+[253/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\field_world_entity.cpp.obj
+[254/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\field_world_sim.cpp.obj
+[255/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\field_world.cpp.obj
+[256/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\field_world_collide.cpp.obj
+[257/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\field_world_dialogue.cpp.obj
+[258/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\field_world_transition.cpp.obj
+[259/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\field_world_party.cpp.obj
+[260/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\field_world_audio.cpp.obj
+[261/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\field_world_tick.cpp.obj
+[262/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\field_world_draw.cpp.obj
+D:\a\OpenCross\OpenCross\src\game\field_world_draw.cpp(638): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+D:\a\OpenCross\OpenCross\src\game\field_world_draw.cpp(638): warning C4244: 'initializing': conversion from 'int' to 'const float', possible loss of data
+D:\a\OpenCross\OpenCross\src\game\field_world_draw.cpp(638): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+D:\a\OpenCross\OpenCross\src\game\field_world_draw.cpp(638): warning C4244: 'initializing': conversion from 'int' to 'const float', possible loss of data
+[263/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\achievements.cpp.obj
+[264/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\field_world_remote.cpp.obj
+[265/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\field_world_effects.cpp.obj
+[266/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\remote_parties.cpp.obj
+[267/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\oc_achievements_ui.cpp.obj
+[268/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\route_script.cpp.obj
+[269/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\autosave.cpp.obj
+[270/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\oc_achievements.cpp.obj
+[271/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\cheats.cpp.obj
+[272/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\new_game_plus.cpp.obj
+[273/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\new_game.cpp.obj
+[274/572] Linking CXX static library src\game\battle\Debug\oc_battle_anim.lib
+[275/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\randomizer.cpp.obj
+[276/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\randomizer_gather.cpp.obj
+[277/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\room_scan.cpp.obj
+[278/572] Linking CXX static library src\game\effects\Debug\oc_effects_gpu.lib
+[279/572] Linking C static library third_party\libchdr\Debug\chdr.lib
+[280/572] Linking CXX static library src\platform\Debug\oc_optical.lib
+[281/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\scan_service.cpp.obj
+[282/572] Building CXX object src\game\battle\CMakeFiles\oc_versus_link.dir\Debug\versus_link.cpp.obj
+[283/572] Building CXX object src\game\CMakeFiles\oc_game.dir\Debug\records_info.cpp.obj
+[284/572] Building CXX object src\import\CMakeFiles\oc_disc.dir\Debug\disc\sector_source.cpp.obj
+[285/572] Building CXX object src\game\battle\CMakeFiles\oc_versus_link.dir\Debug\versus_net_link.cpp.obj
+[286/572] Building CXX object src\import\CMakeFiles\oc_disc.dir\Debug\disc\disc_table.cpp.obj
+[287/572] Building CXX object src\import\CMakeFiles\oc_disc.dir\Debug\disc\disc_ident.cpp.obj
+[288/572] Building CXX object src\import\CMakeFiles\oc_disc.dir\Debug\disc\pbp.cpp.obj
+[289/572] Building CXX object src\import\CMakeFiles\oc_disc.dir\Debug\disc\disc_image.cpp.obj
+[290/572] Building CXX object src\import\CMakeFiles\oc_disc.dir\Debug\disc\chd_source.cpp.obj
+[291/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_fx.dir\Debug\battle_fx.cpp.obj
+[292/572] Linking CXX static library src\ui\title\Debug\oc_title.lib
+[293/572] Building CXX object src\import\CMakeFiles\oc_disc.dir\Debug\disc\sha256.cpp.obj
+[294/572] Building CXX object src\import\CMakeFiles\oc_disc.dir\Debug\disc\drive_source.cpp.obj
+[295/572] Linking CXX static library src\game\battle\Debug\oc_battle_fx.lib
+[296/572] Linking CXX static library src\game\Debug\oc_game.lib
+[297/572] Building CXX object src\import\CMakeFiles\oc_disc.dir\Debug\disc\disc_backend.cpp.obj
+[298/572] Building CXX object src\import\CMakeFiles\oc_disc.dir\Debug\disc\disc_search.cpp.obj
+[299/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\stage_key_light.cpp.obj
+[300/572] Building CXX object src\ui\CMakeFiles\oc_keymap.dir\Debug\keymap_screen.cpp.obj
+[301/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_spell_lights.cpp.obj
+[302/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_fx_textures.cpp.obj
+[303/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_model_cache.cpp.obj
+[304/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\fx_mesh_tiles.cpp.obj
+[305/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_fx.cpp.obj
+[306/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_fx_cast.cpp.obj
+[307/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_fx_lights.cpp.obj
+[308/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_fx_state.cpp.obj
+[309/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_fx_skin.cpp.obj
+[310/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_fx_draw.cpp.obj
+[311/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_transition.cpp.obj
+[312/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_script.cpp.obj
+[313/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_action.cpp.obj
+[314/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view.cpp.obj
+[315/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_units.cpp.obj
+[316/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_sequence.cpp.obj
+[317/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\hud_sheets.cpp.obj
+[318/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_anchor.cpp.obj
+[319/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_camera.cpp.obj
+[320/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_anm.cpp.obj
+[321/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_hud.cpp.obj
+[322/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_ps1hud.cpp.obj
+[323/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_draw.cpp.obj
+[324/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_shadows.cpp.obj
+[325/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_trail.cpp.obj
+[326/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_showcase.cpp.obj
+[327/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_pseudo.cpp.obj
+[328/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_preview.cpp.obj
+[329/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_pose.cpp.obj
+[330/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\spell_preview.cpp.obj
+[331/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_ui.cpp.obj
+[332/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\texture_dump.cpp.obj
+[333/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_audio.cpp.obj
+[334/572] Linking CXX static library src\game\battle\Debug\oc_versus_link.lib
+[335/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_meter.cpp.obj
+[336/572] Linking CXX static library src\import\Debug\oc_disc.lib
+[337/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_view_versus.cpp.obj
+[338/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\stage_scene.cpp.obj
+[339/572] Building CXX object src\CMakeFiles\oc_source.dir\Debug\app\data_source.cpp.obj
+[340/572] Building CXX object src\movie\CMakeFiles\oc_movie.dir\Debug\decoder.cpp.obj
+[341/572] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Debug\battle_results.cpp.obj
+[342/572] Linking CXX static library src\ui\Debug\oc_keymap.lib
+[343/572] Building CXX object src\movie\CMakeFiles\oc_movie.dir\Debug\player.cpp.obj
+[344/572] Building CXX object src\ui\CMakeFiles\oc_menu_model.dir\Debug\menu\status_model.cpp.obj
+[345/572] Building CXX object src\game\CMakeFiles\oc_flow.dir\Debug\party_editor.cpp.obj
+[346/572] Building CXX object src\ui\CMakeFiles\oc_menu_model.dir\Debug\menu\picker_model.cpp.obj
+[347/572] Linking CXX static library src\game\battle\Debug\oc_battle_view.lib
+[348/572] Building CXX object src\game\CMakeFiles\oc_flow.dir\Debug\game_session.cpp.obj
+[349/572] Building CXX object src\ui\CMakeFiles\oc_menu_model.dir\Debug\menu\enemy_model.cpp.obj
+[350/572] Linking CXX static library src\Debug\oc_source.lib
+[351/572] Linking CXX static library src\movie\Debug\oc_movie.lib
+[352/572] Linking CXX static library src\ui\Debug\oc_menu_model.lib
+[353/572] Building CXX object src\game\CMakeFiles\oc_flow.dir\Debug\game_flow.cpp.obj
+[354/572] Building CXX object src\game\CMakeFiles\oc_flow.dir\Debug\title_backdrop.cpp.obj
+[355/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\occ_save.cpp.obj
+[356/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\occ_dump_textures.cpp.obj
+[357/572] Building CXX object src\game\CMakeFiles\oc_flow.dir\Debug\debug_tools.cpp.obj
+[358/572] Linking CXX static library src\game\Debug\oc_flow.lib
+[359/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\occ_export_models.cpp.obj
+[360/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\octext.cpp.obj
+[361/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\occ_scan.cpp.obj
+D:\a\OpenCross\OpenCross\tools\occ_scan.cpp(315): warning C4456: declaration of 'areas' hides previous local declaration
+D:\a\OpenCross\OpenCross\tools\occ_scan.cpp(299): note: see declaration of 'areas'
+[362/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\occ_randomize.cpp.obj
+[363/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\occ.cpp.obj
+[364/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\ochd.cpp.obj
+[365/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\ocaudio.cpp.obj
+[366/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\ocstage.cpp.obj
+[367/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\ocprd.cpp.obj
+[368/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\ocbattle.cpp.obj
+[369/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\ocbattle_fx.cpp.obj
+[370/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\ocbattle_versus_net.cpp.obj
+[371/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\ocbattle_reg.cpp.obj
+[372/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\ocbattle_versus.cpp.obj
+[373/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\ocmovie.cpp.obj
+[374/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\ocdisc.cpp.obj
+[375/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\ocsteam.cpp.obj
+[376/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\ocguide.cpp.obj
+[377/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\model_view.cpp.obj
+[378/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\ocmodelview.cpp.obj
+[379/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\oclevels.cpp.obj
+D:\a\OpenCross\OpenCross\tools\oclevels.cpp(191): warning C4456: declaration of 'stars' hides previous local declaration
+D:\a\OpenCross\OpenCross\tools\oclevels.cpp(150): note: see declaration of 'stars'
+[380/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\tool_util.cpp.obj
+[381/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\ocdisc_audit.cpp.obj
+[382/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\__\src\game\battle\seq_tool.cpp.obj
+[383/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\tool_main.cpp.obj
+[384/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\__\src\game\flow_demo_main.cpp.obj
+[385/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\__\src\ui\shop\demo_main.cpp.obj
+[386/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\__\src\game\battle\demo_main.cpp.obj
+[387/572] Building CXX object tools\CMakeFiles\oc_tools.dir\Debug\__\src\ui\menu\demo_main.cpp.obj
+[388/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\main.cpp.obj
+[389/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\app\app_battle.cpp.obj
+[390/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\app\app_debug.cpp.obj
+[391/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\app\app_draw.cpp.obj
+[392/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\app\app_boot.cpp.obj
+[393/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\app\app_control.cpp.obj
+[394/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\app\app_feedback.cpp.obj
+[395/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\app\app_multiplayer.cpp.obj
+[396/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\app\app_run.cpp.obj
+[397/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\app\app_route.cpp.obj
+[398/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\app\app_sim.cpp.obj
+D:\a\OpenCross\OpenCross\src\app\app_sim.cpp(885): warning C4458: declaration of 'results' hides class member
+D:\a\OpenCross\OpenCross\src\app/app.h(788): note: see declaration of 'oc::app::App::results'
+[399/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\app\app_achievements.cpp.obj
+[400/572] Building RC object src\CMakeFiles\opencross.dir\Debug\opencross.rc.res
+[401/572] Linking CXX static library tools\Debug\oc_tools.lib
+[402/572] Building CXX object tests\CMakeFiles\test_import.dir\Debug\test_import.cpp.obj
+[403/572] Building CXX object tests\CMakeFiles\test_room.dir\Debug\test_room.cpp.obj
+[404/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\app\app_collection.cpp.obj
+[405/572] Building CXX object tests\CMakeFiles\test_model.dir\Debug\test_model.cpp.obj
+[406/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\app\app_randomizer.cpp.obj
+[407/572] Building CXX object tests\CMakeFiles\test_save.dir\Debug\test_save.cpp.obj
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277): warning C4244: 'initializing': conversion from '_Ty' to '_Ty2', possible loss of data
+        with
+        [
+            _Ty=int
+        ]
+        and
+        [
+            _Ty2=oc::u16
+        ]
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\utility(277): note: the template instantiation context (the oldest one first) is
+D:\a\OpenCross\OpenCross\tests\test_save.cpp(291): note: see reference to function template instantiation or specialization 'std::pair<const std::string,oc::u16>::pair<const char(&)[10],int,0>(_Other1,_Other2 &&) noexcept(false)' being compiled
+        with
+        [
+            _Other1=const char (&)[10],
+            _Other2=int
+        ]
+D:\a\OpenCross\OpenCross\tests\test_save.cpp(291): note: see the first reference to 'std::pair<const std::string,oc::u16>::pair' in '`anonymous-namespace'::test_slot'
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\optional(105): warning C4244: 'initializing': conversion from '_Ty' to 'unsigned short', possible loss of data
+        with
+        [
+            _Ty=int
+        ]
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\optional(105): note: the template instantiation context (the oldest one first) is
+D:\a\OpenCross\OpenCross\tests\test_save.cpp(247): note: see reference to function template instantiation or specialization 'std::optional<oc::u16>::optional<int,0>(_Ty2 &&) noexcept' being compiled
+        with
+        [
+            _Ty2=int
+        ]
+D:\a\OpenCross\OpenCross\tests\test_save.cpp(247): note: see the first reference to 'std::optional<oc::u16>::optional' in '`anonymous-namespace'::test_slot::<lambda_2>::operator ()'
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\optional(329): note: see reference to function template instantiation or specialization 'std::_Optional_construct_base<_Ty>::_Optional_construct_base<int>(std::in_place_t,int &&)' being compiled
+        with
+        [
+            _Ty=oc::u16
+        ]
+D:\a\OpenCross\OpenCross\tests\test_save.cpp(704): note: see reference to function template instantiation or specialization 'std::_Optional_destruct_base<_Ty,true>::_Optional_destruct_base<int>(std::in_place_t,int &&) noexcept' being compiled
+        with
+        [
+            _Ty=oc::u16
+        ]
+[408/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\app\app_dialogue_log.cpp.obj
+[409/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\app\app_extras.cpp.obj
+[410/572] Building CXX object src\CMakeFiles\opencross.dir\Debug\app\app_source.cpp.obj
+[411/572] Building CXX object tests\CMakeFiles\test_chip2.dir\Debug\test_chip2.cpp.obj
+[412/572] Building CXX object tests\CMakeFiles\test_menu_rig.dir\Debug\test_menu_rig.cpp.obj
+[413/572] Building CXX object tests\CMakeFiles\test_script_scan.dir\Debug\test_script_scan.cpp.obj
+[414/572] Building CXX object tests\CMakeFiles\test_script.dir\Debug\test_script.cpp.obj
+[415/572] Building CXX object tests\CMakeFiles\test_scroll_smooth.dir\Debug\test_scroll_smooth.cpp.obj
+[416/572] Building CXX object tests\CMakeFiles\test_walk.dir\Debug\test_walk.cpp.obj
+[417/572] Building CXX object tests\CMakeFiles\test_message_width.dir\Debug\test_message_width.cpp.obj
+[418/572] Building CXX object tests\CMakeFiles\test_ps1_font.dir\Debug\test_ps1_font.cpp.obj
+[419/572] Building CXX object tests\CMakeFiles\test_disc_text.dir\Debug\test_disc_text.cpp.obj
+[420/572] Building CXX object tests\CMakeFiles\test_disc_prompt.dir\Debug\test_disc_prompt.cpp.obj
+[421/572] Building CXX object tests\CMakeFiles\test_text.dir\Debug\test_text.cpp.obj
+[422/572] Building CXX object tests\CMakeFiles\test_title_labels.dir\Debug\test_title_labels.cpp.obj
+[423/572] Building CXX object tests\CMakeFiles\test_table_rows.dir\Debug\test_table_rows.cpp.obj
+[424/572] Building CXX object tests\CMakeFiles\test_lights.dir\Debug\test_lights.cpp.obj
+[425/572] Building CXX object tests\CMakeFiles\test_audio.dir\Debug\test_audio.cpp.obj
+[426/572] Building CXX object tests\CMakeFiles\test_stage_key_light.dir\Debug\test_stage_key_light.cpp.obj
+[427/572] Building CXX object tests\CMakeFiles\test_imgui_nav.dir\Debug\__\src\render\imgui_nav.cpp.obj
+[428/572] Building CXX object tests\CMakeFiles\test_stage_key_light.dir\Debug\__\src\game\battle\stage_key_light.cpp.obj
+[429/572] Building CXX object tests\CMakeFiles\test_voice.dir\Debug\test_voice.cpp.obj
+[430/572] Building CXX object tests\CMakeFiles\test_imgui_nav.dir\Debug\test_imgui_nav.cpp.obj
+[431/572] Building CXX object tests\CMakeFiles\test_stage.dir\Debug\test_stage.cpp.obj
+[432/572] Building CXX object tests\CMakeFiles\test_settings_nav.dir\Debug\test_settings_nav.cpp.obj
+[433/572] Building CXX object tests\CMakeFiles\test_effects.dir\Debug\test_effects.cpp.obj
+[434/572] Building CXX object tests\CMakeFiles\test_battle_scripts.dir\Debug\test_battle_scripts.cpp.obj
+[435/572] Building CXX object tests\CMakeFiles\test_free_cam.dir\Debug\test_free_cam.cpp.obj
+[436/572] Building CXX object tests\CMakeFiles\test_battle_retry.dir\Debug\test_battle_retry.cpp.obj
+[437/572] Building CXX object tests\CMakeFiles\test_battle.dir\Debug\test_battle.cpp.obj
+[438/572] Building CXX object tests\CMakeFiles\test_monster_pick.dir\Debug\test_monster_pick.cpp.obj
+[439/572] Building CXX object tests\CMakeFiles\test_levels.dir\Debug\test_levels.cpp.obj
+[440/572] Building CXX object tests\CMakeFiles\test_shop.dir\Debug\test_shop.cpp.obj
+[441/572] Building CXX object tests\CMakeFiles\test_ngplus.dir\Debug\test_ngplus.cpp.obj
+[442/572] Building CXX object tests\CMakeFiles\test_menu.dir\Debug\test_menu.cpp.obj
+[443/572] Building CXX object tests\CMakeFiles\test_element_kinds.dir\Debug\test_element_kinds.cpp.obj
+[444/572] Building CXX object tests\CMakeFiles\test_movie.dir\Debug\test_movie.cpp.obj
+[445/572] Building CXX object tests\CMakeFiles\test_flow.dir\Debug\test_flow.cpp.obj
+[446/572] Building CXX object tests\CMakeFiles\test_str.dir\Debug\test_str.cpp.obj
+[447/572] Building CXX object tests\CMakeFiles\test_battle_anim.dir\Debug\test_battle_anim.cpp.obj
+[448/572] Building CXX object tests\CMakeFiles\test_effects_bespoke.dir\Debug\test_effects_bespoke.cpp.obj
+[449/572] Building CXX object tests\CMakeFiles\test_route.dir\Debug\test_route.cpp.obj
+[450/572] Building CXX object tests\CMakeFiles\test_lighting.dir\Debug\test_lighting.cpp.obj
+[451/572] Building CXX object tests\CMakeFiles\test_room_meshes.dir\Debug\test_room_meshes.cpp.obj
+[452/572] Building CXX object tests\CMakeFiles\test_battle_audio.dir\Debug\test_battle_audio.cpp.obj
+[453/572] Building CXX object tests\CMakeFiles\test_model_files.dir\Debug\test_model_files.cpp.obj
+[454/572] Building CXX object tests\CMakeFiles\test_gltf_export.dir\Debug\test_gltf_export.cpp.obj
+[455/572] Building CXX object tests\CMakeFiles\test_model_all_uses.dir\Debug\test_model_all_uses.cpp.obj
+[456/572] Building CXX object tests\CMakeFiles\test_config.dir\Debug\test_config.cpp.obj
+[457/572] Building CXX object tests\CMakeFiles\test_element_icon.dir\Debug\test_element_icon.cpp.obj
+[458/572] Building CXX object tests\CMakeFiles\test_battle_fx.dir\Debug\test_battle_fx.cpp.obj
+[459/572] Building CXX object tests\CMakeFiles\test_bestiary.dir\Debug\test_bestiary.cpp.obj
+[460/572] Building CXX object tests\CMakeFiles\test_cheats.dir\Debug\test_cheats.cpp.obj
+[461/572] Building CXX object tests\CMakeFiles\test_autosave.dir\Debug\test_autosave.cpp.obj
+[462/572] Building CXX object tests\CMakeFiles\test_randomizer.dir\Debug\test_randomizer.cpp.obj
+[463/572] Building CXX object tests\CMakeFiles\test_collection.dir\Debug\test_collection.cpp.obj
+[464/572] Building CXX object tests\CMakeFiles\test_records.dir\Debug\test_records.cpp.obj
+[465/572] Building CXX object tests\CMakeFiles\test_input.dir\Debug\test_input.cpp.obj
+[466/572] Building CXX object tests\CMakeFiles\test_dialogue_log.dir\Debug\test_dialogue_log.cpp.obj
+[467/572] Building CXX object tests\CMakeFiles\test_rumble.dir\Debug\test_rumble.cpp.obj
+[468/572] Building CXX object tests\CMakeFiles\test_extras.dir\Debug\test_extras.cpp.obj
+[469/572] Building CXX object tests\CMakeFiles\test_features.dir\Debug\test_features.cpp.obj
+[470/572] Building CXX object tests\CMakeFiles\test_weapon_pick.dir\Debug\test_weapon_pick.cpp.obj
+[471/572] Building CXX object tests\CMakeFiles\test_vfs.dir\Debug\test_vfs.cpp.obj
+[472/572] Building CXX object tests\CMakeFiles\test_disc_index.dir\Debug\test_disc_index.cpp.obj
+[473/572] Building CXX object tests\CMakeFiles\test_mods.dir\Debug\test_mods.cpp.obj
+[474/572] Building CXX object tests\CMakeFiles\test_achievements.dir\Debug\test_achievements.cpp.obj
+[475/572] Building CXX object tests\CMakeFiles\test_texture_registry.dir\Debug\test_texture_registry.cpp.obj
+[476/572] Building CXX object tests\CMakeFiles\test_net_json.dir\Debug\test_net_json.cpp.obj
+[477/572] Building CXX object tests\CMakeFiles\test_oc_achievements.dir\Debug\test_oc_achievements.cpp.obj
+[478/572] Building CXX object tests\CMakeFiles\test_guide.dir\Debug\test_guide.cpp.obj
+[479/572] Building CXX object tests\CMakeFiles\test_steam.dir\Debug\test_steam.cpp.obj
+[480/572] Building CXX object tests\CMakeFiles\test_updater.dir\Debug\test_updater.cpp.obj
+[481/572] Building CXX object tests\CMakeFiles\test_multiplayer_client.dir\Debug\test_multiplayer_client.cpp.obj
+[482/572] Building CXX object tests\CMakeFiles\test_model_viewer.dir\Debug\test_model_viewer.cpp.obj
+[483/572] Building CXX object tests\CMakeFiles\test_versus_link.dir\Debug\test_versus_link.cpp.obj
+[484/572] Building CXX object tests\CMakeFiles\test_script_fixes.dir\Debug\test_script_fixes.cpp.obj
+[485/572] Building CXX object tests\CMakeFiles\test_disc.dir\Debug\test_disc.cpp.obj
+[486/572] Building CXX object tests\CMakeFiles\test_remote.dir\Debug\test_remote.cpp.obj
+[487/572] Building CXX object tests\CMakeFiles\test_drive_source.dir\Debug\test_drive_source.cpp.obj
+[488/572] Building CXX object tests\CMakeFiles\oc_test_quiet.dir\Debug\quiet_failures.cpp.obj
+[489/572] Building CXX object tests\CMakeFiles\test_chd.dir\Debug\test_chd.cpp.obj
+[490/572] Building CXX object tests\CMakeFiles\test_disc_backend.dir\Debug\test_disc_backend.cpp.obj
+[491/572] Linking CXX executable tests\Debug\test_import.exe
+[492/572] Linking CXX executable tests\Debug\test_room.exe
+[493/572] Linking CXX executable tests\Debug\test_model.exe
+[494/572] Linking CXX executable tests\Debug\test_save.exe
+[495/572] Linking CXX executable tests\Debug\test_menu_rig.exe
+[496/572] Linking CXX executable tests\Debug\test_chip2.exe
+[497/572] Linking CXX executable tests\Debug\test_scroll_smooth.exe
+[498/572] Linking CXX executable tests\Debug\test_script.exe
+[499/572] Linking CXX executable tests\Debug\test_script_scan.exe
+[500/572] Linking CXX executable tests\Debug\test_walk.exe
+[501/572] Linking CXX executable tests\Debug\test_ps1_font.exe
+[502/572] Linking CXX executable tests\Debug\test_text.exe
+[503/572] Linking CXX executable tests\Debug\test_message_width.exe
+[504/572] Linking CXX executable tests\Debug\test_disc_text.exe
+[505/572] Linking CXX executable tests\Debug\test_disc_prompt.exe
+[506/572] Linking CXX executable tests\Debug\test_table_rows.exe
+[507/572] Linking CXX executable tests\Debug\test_lights.exe
+[508/572] Linking CXX executable tests\Debug\test_audio.exe
+[509/572] Linking CXX executable tests\Debug\test_stage_key_light.exe
+[510/572] Linking CXX executable tests\Debug\test_title_labels.exe
+[511/572] Linking CXX executable bin\Debug\opencross.exe
+[512/572] Linking CXX executable tests\Debug\test_imgui_nav.exe
+[513/572] Linking CXX executable tests\Debug\test_voice.exe
+[514/572] Linking CXX executable tests\Debug\test_stage.exe
+[515/572] Linking CXX executable tests\Debug\test_settings_nav.exe
+[516/572] Linking CXX executable tests\Debug\test_effects.exe
+[517/572] Linking CXX executable tests\Debug\test_battle.exe
+[518/572] Linking CXX executable tests\Debug\test_free_cam.exe
+[519/572] Linking CXX executable tests\Debug\test_levels.exe
+[520/572] Linking CXX executable tests\Debug\test_monster_pick.exe
+[521/572] Linking CXX executable tests\Debug\test_battle_scripts.exe
+[522/572] Linking CXX executable tests\Debug\test_menu.exe
+[523/572] Linking CXX executable tests\Debug\test_battle_retry.exe
+[524/572] Linking CXX executable tests\Debug\test_shop.exe
+[525/572] Linking CXX executable tests\Debug\test_ngplus.exe
+[526/572] Linking CXX executable tests\Debug\test_battle_anim.exe
+[527/572] Linking CXX executable tests\Debug\test_flow.exe
+[528/572] Linking CXX executable tests\Debug\test_element_kinds.exe
+[529/572] Linking CXX executable tests\Debug\test_route.exe
+[530/572] Linking CXX executable tests\Debug\test_str.exe
+[531/572] Linking CXX executable tests\Debug\test_movie.exe
+[532/572] Linking CXX executable tests\Debug\test_effects_bespoke.exe
+[533/572] Linking CXX executable tests\Debug\test_lighting.exe
+[534/572] Linking CXX executable tests\Debug\test_room_meshes.exe
+[535/572] Linking CXX executable tests\Debug\test_battle_audio.exe
+[536/572] Linking CXX executable tests\Debug\test_gltf_export.exe
+[537/572] Linking CXX executable tests\Debug\test_model_files.exe
+[538/572] Linking CXX executable tests\Debug\test_model_all_uses.exe
+[539/572] Linking CXX executable tests\Debug\test_battle_fx.exe
+[540/572] Linking CXX executable tests\Debug\test_config.exe
+[541/572] Linking CXX executable tests\Debug\test_element_icon.exe
+[542/572] Linking CXX executable tests\Debug\test_collection.exe
+[543/572] Linking CXX executable tests\Debug\test_autosave.exe
+[544/572] Linking CXX executable tests\Debug\test_cheats.exe
+[545/572] Linking CXX executable tests\Debug\test_bestiary.exe
+[546/572] Linking CXX executable tests\Debug\test_dialogue_log.exe
+[547/572] Linking CXX executable tests\Debug\test_randomizer.exe
+[548/572] Linking CXX executable tests\Debug\test_records.exe
+[549/572] Linking CXX executable tests\Debug\test_rumble.exe
+[550/572] Linking CXX executable tests\Debug\test_mods.exe
+[551/572] Linking CXX executable tests\Debug\test_input.exe
+[552/572] Linking CXX executable tests\Debug\test_extras.exe
+[553/572] Linking CXX executable tests\Debug\test_vfs.exe
+[554/572] Linking CXX executable tests\Debug\test_achievements.exe
+[555/572] Linking CXX executable tests\Debug\test_features.exe
+[556/572] Linking CXX executable tests\Debug\test_weapon_pick.exe
+[557/572] Linking CXX executable tests\Debug\test_steam.exe
+[558/572] Linking CXX executable tests\Debug\test_disc_index.exe
+[559/572] Linking CXX executable tests\Debug\test_net_json.exe
+[560/572] Linking CXX executable tests\Debug\test_texture_registry.exe
+[561/572] Linking CXX executable tests\Debug\test_guide.exe
+[562/572] Linking CXX executable tests\Debug\test_multiplayer_client.exe
+[563/572] Linking CXX executable tests\Debug\test_updater.exe
+[564/572] Linking CXX executable tests\Debug\test_versus_link.exe
+[565/572] Linking CXX executable tests\Debug\test_disc.exe
+[566/572] Linking CXX executable tests\Debug\test_oc_achievements.exe
+[567/572] Linking CXX executable tests\Debug\test_model_viewer.exe
+[568/572] Linking CXX executable tests\Debug\test_script_fixes.exe
+[569/572] Linking CXX executable tests\Debug\test_remote.exe
+[570/572] Linking CXX executable tests\Debug\test_chd.exe
+[571/572] Linking CXX executable tests\Debug\test_drive_source.exe
+[572/572] Linking CXX executable tests\Debug\test_disc_backend.exe

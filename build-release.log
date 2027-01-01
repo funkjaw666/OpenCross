@@ -1,0 +1,655 @@
+-- Running vcpkg install
+Detecting compiler hash for triplet x64-windows...
+Compiler found: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe
+Detecting compiler hash for triplet x64-windows-static...
+Compiler found: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe
+The following packages will be built and installed:
+  * bzip2[core,tool]:x64-windows-static@1.0.8#6
+  * directx-dxc:x64-windows-static@2025-10-10
+  * glslang:x64-windows-static@16.1.0
+    imgui[core,sdl3-binding,sdlgpu3-binding]:x64-windows-static@1.91.9
+    libarchive[bzip2,core,lzma]:x64-windows-static@3.8.5
+  * liblzma:x64-windows-static@5.8.2
+    libspng:x64-windows-static@0.7.4
+    miniz:x64-windows-static@3.1.0
+    sdl3[core,vulkan]:x64-windows-static@3.4.0
+    sdl3-shadercross:x64-windows-static@3.0.0-preview1
+    shaderc:x64-windows-static@2026.1
+  * spirv-cross:x64-windows-static@1.4.335.0
+  * spirv-headers:x64-windows-static@1.4.335.0
+  * spirv-tools:x64-windows-static@1.4.335.0
+    stb:x64-windows-static@2024-07-29#1
+  * vcpkg-cmake:x64-windows@2024-04-23
+  * vcpkg-cmake-config:x64-windows@2024-05-23
+    webview2:x64-windows-static@1.0.3719.77
+  * wil:x64-windows-static@1.0.260126.7
+  * zlib:x64-windows-static@1.3.1
+Additional packages (*) will be modified to complete this operation.
+Restored 20 package(s) from D:\a\_temp\vcpkg-cache in 10 s. Use --debug to see more details.
+Installing 1/20 vcpkg-cmake-config:x64-windows@2024-05-23...
+Elapsed time to handle vcpkg-cmake-config:x64-windows: 3.33 ms
+vcpkg-cmake-config:x64-windows package ABI: 0c1ed05732300802d404eb99c558c09ec11029b7a0a3b1934599efcdfbffbec6
+Installing 2/20 vcpkg-cmake:x64-windows@2024-04-23...
+Elapsed time to handle vcpkg-cmake:x64-windows: 6.16 ms
+vcpkg-cmake:x64-windows package ABI: b964eee8f10027184f0054c2f6036718faa80c19de0acddb2803974b6bbd6480
+Installing 3/20 sdl3[core,vulkan]:x64-windows-static@3.4.0...
+Elapsed time to handle sdl3:x64-windows-static: 24.2 ms
+sdl3:x64-windows-static package ABI: d82e01c9235c92d1e4c4094dd0251e7ce88785d32ad45089d5912db9defb4f66
+Installing 4/20 imgui[core,sdl3-binding,sdlgpu3-binding]:x64-windows-static@1.91.9...
+Elapsed time to handle imgui:x64-windows-static: 9.64 ms
+imgui:x64-windows-static package ABI: 4a09431abd77a1e2bd588966e0ee2e61ab696f65da7bc8d3b2e9dd793280bd76
+Installing 5/20 liblzma:x64-windows-static@5.8.2...
+Elapsed time to handle liblzma:x64-windows-static: 12.3 ms
+liblzma:x64-windows-static package ABI: 79d49b71ed5bad6e4a6053ea01262f0be9edd1c69e8c9d87460239d05cf542fa
+Installing 6/20 zlib:x64-windows-static@1.3.1...
+Elapsed time to handle zlib:x64-windows-static: 9.97 ms
+zlib:x64-windows-static package ABI: e6d4ab8eced613787a1b429f539b875871cf5c4313f29a2860011f02579cfe3b
+Installing 7/20 bzip2[core,tool]:x64-windows-static@1.0.8#6...
+Elapsed time to handle bzip2:x64-windows-static: 5.88 ms
+bzip2:x64-windows-static package ABI: 36c1aee721a478bb5eb5ec5c658288030268cfe6c7f1ea204f989fd0b0b19200
+Installing 8/20 libarchive[bzip2,core,lzma]:x64-windows-static@3.8.5...
+Elapsed time to handle libarchive:x64-windows-static: 10.4 ms
+libarchive:x64-windows-static package ABI: 094817a9c164ac91bce73cfb71c399e8ecc026ba906743831030fb994c2df4d1
+Installing 9/20 libspng:x64-windows-static@0.7.4...
+Elapsed time to handle libspng:x64-windows-static: 8.73 ms
+libspng:x64-windows-static package ABI: 188c2f71d25a1be92cdea7901ca84f484a60ccaa0ea139b2cd7630a0f9f4851e
+Installing 10/20 miniz:x64-windows-static@3.1.0...
+Elapsed time to handle miniz:x64-windows-static: 7.62 ms
+miniz:x64-windows-static package ABI: 1a5f3b7c18d6cb6f186c1ac51b7122bdfedf363028754139b4d0e86af201b53f
+Installing 11/20 spirv-headers:x64-windows-static@1.4.335.0...
+Elapsed time to handle spirv-headers:x64-windows-static: 21.4 ms
+spirv-headers:x64-windows-static package ABI: 8391a62c1cefc7bac6805394aab8a906b6fa2c665c76f9065630940fa4d820ca
+Installing 12/20 spirv-cross:x64-windows-static@1.4.335.0...
+Elapsed time to handle spirv-cross:x64-windows-static: 19.3 ms
+spirv-cross:x64-windows-static package ABI: 637bea08ae836585caf89cd4d66150ec38a5bdaef2889d231ee987fd47d0d453
+Installing 13/20 directx-dxc:x64-windows-static@2025-10-10...
+Elapsed time to handle directx-dxc:x64-windows-static: 8.92 ms
+directx-dxc:x64-windows-static package ABI: 60ba45289ee4d9deb0d9c20e95aaebf86fffde0379a67201c5bdd9ba3c01c3d0
+Installing 14/20 sdl3-shadercross:x64-windows-static@3.0.0-preview1...
+Elapsed time to handle sdl3-shadercross:x64-windows-static: 8.54 ms
+sdl3-shadercross:x64-windows-static package ABI: e25f913009507d692fa10aa4a12f6341331e2c15c4148652ae5c938ded11bf5a
+Installing 15/20 spirv-tools:x64-windows-static@1.4.335.0...
+Elapsed time to handle spirv-tools:x64-windows-static: 24.3 ms
+spirv-tools:x64-windows-static package ABI: 74abc95c799c8d75ae102d74d38f57f3300bfd2d1e97b89f4cecf1e840fa2317
+Installing 16/20 glslang:x64-windows-static@16.1.0...
+Elapsed time to handle glslang:x64-windows-static: 11.8 ms
+glslang:x64-windows-static package ABI: 3ff1c0d9ba3a37e586176762ad929e91abd45588b883079757a00915b4d985b4
+Installing 17/20 shaderc:x64-windows-static@2026.1...
+Elapsed time to handle shaderc:x64-windows-static: 9.18 ms
+shaderc:x64-windows-static package ABI: 4bc89967ece558a89d852597bf3f5ff3531e0a248d57790d31ee64019e378c37
+Installing 18/20 stb:x64-windows-static@2024-07-29#1...
+Elapsed time to handle stb:x64-windows-static: 7.92 ms
+stb:x64-windows-static package ABI: 5250db4da39986c4e3f0b55884f68d1db8082f941051c30d83ee380accde72e5
+Installing 19/20 wil:x64-windows-static@1.0.260126.7...
+Elapsed time to handle wil:x64-windows-static: 8.19 ms
+wil:x64-windows-static package ABI: 4a792ad2fdbd165dea33b100cbcb757bdc7427b63e4f80107be74ea0e342cd07
+Installing 20/20 webview2:x64-windows-static@1.0.3719.77...
+Elapsed time to handle webview2:x64-windows-static: 5.93 ms
+webview2:x64-windows-static package ABI: ed832a04297e85287c19cd51333a9c6f628063f019ac53de0acec0929d2f0347
+Installed contents are licensed to you by owners. Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Some packages did not declare an SPDX license. Check the `copyright` file for each package for more information about their licensing.
+Packages installed in this vcpkg installation declare the following licenses:
+(MIT OR CC-PDDC)
+Apache-2.0
+BSD-2-Clause
+BSD-3-Clause
+GPL-3.0-or-later
+MIT
+Zlib
+bzip2-1.0.6
+sdl3 provides CMake targets:
+
+  find_package(SDL3 CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE SDL3::SDL3)
+
+imgui provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(imgui CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE imgui::imgui)
+
+libarchive is compatible with the CMake Find Module:
+
+  find_package(LibArchive REQUIRED)
+  target_link_libraries(main PRIVATE LibArchive::LibArchive) # since CMake 3.17
+
+libarchive provides pkg-config modules:
+
+  # library that can create and read several streaming archive formats
+  libarchive
+
+libspng provides CMake targets:
+
+    find_package(SPNG CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE $<IF:$<TARGET_EXISTS:spng::spng>,spng::spng,spng::spng_static>) 
+miniz provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(miniz CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE miniz::miniz)
+
+miniz provides pkg-config modules:
+
+  # 
+  miniz
+
+sdl3-shadercross provides CMake targets:
+
+  find_package(SDL3_shadercross CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE SDL3_shadercross::SDL3_shadercross)
+
+shaderc provides CMake targets:
+
+    find_package(unofficial-shaderc CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE unofficial::shaderc::shaderc)
+
+The package stb provides CMake targets:
+
+    find_package(Stb REQUIRED)
+    target_include_directories(main PRIVATE ${Stb_INCLUDE_DIR})
+webview2 provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(unofficial-webview2 CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE unofficial::webview2::webview2)
+
+All requested installations completed successfully in: 236 ms
+-- Running vcpkg install - done
+-- The C compiler identification is MSVC 19.52.37032.0
+-- The CXX compiler identification is MSVC 19.52.37032.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found LibArchive: D:/a/OpenCross/OpenCross/build/vcpkg_installed/x64-windows-static/debug/lib/archive.lib (found version "3.8.5")
+-- Found ZLIB: optimized;D:/a/OpenCross/OpenCross/build/vcpkg_installed/x64-windows-static/lib/zlib.lib;debug;D:/a/OpenCross/OpenCross/build/vcpkg_installed/x64-windows-static/debug/lib/zlibd.lib (found version "1.3.1")
+-- Found BZip2: optimized;D:/a/OpenCross/OpenCross/build/vcpkg_installed/x64-windows-static/lib/bz2.lib;debug;D:/a/OpenCross/OpenCross/build/vcpkg_installed/x64-windows-static/debug/lib/bz2d.lib (found version "1.0.8")
+-- Looking for BZ2_bzCompressInit
+-- Looking for BZ2_bzCompressInit - found
+-- Found LibLZMA: optimized;D:/a/OpenCross/OpenCross/build/vcpkg_installed/x64-windows-static/lib/lzma.lib;debug;D:/a/OpenCross/OpenCross/build/vcpkg_installed/x64-windows-static/debug/lib/lzma.lib (found version "5.8.2")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - not found
+-- Found Threads: TRUE
+-- Found Stb: D:/a/OpenCross/OpenCross/build/vcpkg_installed/x64-windows-static/include
+-- Configuring done (39.2s)
+-- Generating done (0.9s)
+-- Build files have been written to: D:/a/OpenCross/OpenCross/build/win-x64
+[1/427] Building CXX object src\import\CMakeFiles\oc_import.dir\Release\lzss.cpp.obj
+[2/427] Building CXX object src\import\CMakeFiles\oc_import.dir\Release\container.cpp.obj
+[3/427] Building CXX object src\core\CMakeFiles\oc_core.dir\Release\song_titles.cpp.obj
+[4/427] Building CXX object src\core\CMakeFiles\oc_core.dir\Release\element_icon.cpp.obj
+[5/427] Building CXX object src\core\CMakeFiles\oc_core.dir\Release\log.cpp.obj
+[6/427] Building CXX object src\core\CMakeFiles\oc_core.dir\Release\features.cpp.obj
+[7/427] Building CXX object src\import\CMakeFiles\oc_import.dir\Release\tim.cpp.obj
+[8/427] Linking CXX static library src\core\Release\oc_core.lib
+[9/427] Building CXX object src\import\CMakeFiles\oc_import.dir\Release\room_fixes.cpp.obj
+[10/427] Building CXX object src\import\CMakeFiles\oc_import.dir\Release\room_cards.cpp.obj
+[11/427] Building CXX object src\import\CMakeFiles\oc_import.dir\Release\room_effects.cpp.obj
+[12/427] Building CXX object src\import\CMakeFiles\oc_import.dir\Release\room.cpp.obj
+[13/427] Building CXX object src\import\CMakeFiles\oc_import.dir\Release\script_fixes.cpp.obj
+[14/427] Building CXX object src\import\CMakeFiles\oc_import.dir\Release\chip2.cpp.obj
+[15/427] Building CXX object src\import\CMakeFiles\oc_import.dir\Release\gltf.cpp.obj
+[16/427] Building CXX object src\import\CMakeFiles\oc_import.dir\Release\str_stream.cpp.obj
+[17/427] Building CXX object src\import\CMakeFiles\oc_import.dir\Release\gltf_model.cpp.obj
+[18/427] Building CXX object src\import\CMakeFiles\oc_import.dir\Release\model.cpp.obj
+[19/427] Building CXX object src\vfs\CMakeFiles\oc_vfs.dir\Release\vfs.cpp.obj
+[20/427] Building CXX object src\import\CMakeFiles\oc_import.dir\Release\mdec.cpp.obj
+[21/427] Building CXX object src\vfs\CMakeFiles\oc_vfs.dir\Release\archive.cpp.obj
+[22/427] Linking CXX static library src\import\Release\oc_import.lib
+[23/427] Building CXX object src\vfs\CMakeFiles\oc_vfs.dir\Release\rde_backend.cpp.obj
+[24/427] Building CXX object src\vfs\CMakeFiles\oc_vfs.dir\Release\mods.cpp.obj
+[25/427] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Release\keymap.cpp.obj
+[26/427] Building CXX object src\vfs\CMakeFiles\oc_vfs.dir\Release\mod_archive.cpp.obj
+[27/427] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Release\pad_remap.cpp.obj
+[28/427] Building CXX object src\import\CMakeFiles\oc_stage.dir\Release\battle_stage.cpp.obj
+[29/427] Building CXX object src\vfs\CMakeFiles\oc_vfs.dir\Release\disc_names.cpp.obj
+[30/427] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Release\config.cpp.obj
+[31/427] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Release\rumble.cpp.obj
+[32/427] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Release\paths.cpp.obj
+[33/427] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Release\process_exit.cpp.obj
+[34/427] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Release\window.cpp.obj
+[35/427] Building CXX object src\net\CMakeFiles\oc_net.dir\Release\json.cpp.obj
+[36/427] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Release\steam.cpp.obj
+[37/427] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Release\updater.cpp.obj
+[38/427] Linking CXX static library src\vfs\Release\oc_vfs.lib
+[39/427] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Release\steam_browser.cpp.obj
+[40/427] Building CXX object src\net\CMakeFiles\oc_net.dir\Release\websocket_transport.cpp.obj
+[41/427] Building CXX object src\net\CMakeFiles\oc_net.dir\Release\guide.cpp.obj
+[42/427] Building CXX object src\net\CMakeFiles\oc_net.dir\Release\multiplayer_client.cpp.obj
+[43/427] Building CXX object src\platform\CMakeFiles\oc_platform.dir\Release\web_page.cpp.obj
+[44/427] Building CXX object src\import\CMakeFiles\oc_text.dir\Release\battle_hud.cpp.obj
+[45/427] Building CXX object src\import\CMakeFiles\oc_text.dir\Release\ps1_text.cpp.obj
+[46/427] Building CXX object src\import\CMakeFiles\oc_text.dir\Release\menu_art.cpp.obj
+[47/427] Building CXX object src\import\CMakeFiles\oc_text.dir\Release\console_font.cpp.obj
+[48/427] Building CXX object src\import\CMakeFiles\oc_text.dir\Release\ps1_font.cpp.obj
+[49/427] Linking CXX static library src\import\Release\oc_stage.lib
+[50/427] Building CXX object src\import\CMakeFiles\oc_text.dir\Release\text.cpp.obj
+[51/427] Linking CXX static library src\net\Release\oc_net.lib
+[52/427] Linking CXX static library src\platform\Release\oc_platform.lib
+[53/427] Building C object src\audio\CMakeFiles\oc_audio.dir\Release\clhca_unit.c.obj
+[54/427] Building CXX object src\import\CMakeFiles\oc_text.dir\Release\party_menu.cpp.obj
+[55/427] Building CXX object src\import\CMakeFiles\oc_text.dir\Release\spritefont.cpp.obj
+[56/427] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Release\sab.cpp.obj
+[57/427] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Release\hca_stream.cpp.obj
+[58/427] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Release\bgm_table.cpp.obj
+[59/427] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Release\stream_resampler.cpp.obj
+[60/427] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Release\adpcm.cpp.obj
+[61/427] Building CXX object src\import\CMakeFiles\oc_text.dir\Release\name_menu.cpp.obj
+[62/427] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Release\akao_tables.cpp.obj
+[63/427] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Release\akao_bank.cpp.obj
+[64/427] Linking CXX static library src\import\Release\oc_text.lib
+[65/427] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Release\akao_seq.cpp.obj
+[66/427] shader sprite.vert -> sprite.vert.inc
+[67/427] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Release\spu_reverb.cpp.obj
+[68/427] shader sprite.frag -> sprite.frag.inc
+[69/427] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Release\mixer.cpp.obj
+[70/427] shader mesh.frag -> mesh.frag.inc
+[71/427] shader particle.vert -> particle.vert.inc
+[72/427] shader mesh.vert -> mesh.vert.inc
+[73/427] shader particle.frag -> particle.frag.inc
+[74/427] shader screen.vert -> screen.vert.inc
+[75/427] shader screen.frag -> screen.frag.inc
+[76/427] shader stage.frag -> stage.frag.inc
+[77/427] shader stage.vert -> stage.vert.inc
+[78/427] shader shadow_cast.vert -> shadow_cast.vert.inc
+[79/427] shader shadow_cast.frag -> shadow_cast.frag.inc
+[80/427] shader shadow_floor.vert -> shadow_floor.vert.inc
+[81/427] shader shadow_floor.frag -> shadow_floor.frag.inc
+[82/427] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Release\akao_player.cpp.obj
+[83/427] shader shadow_blur.vert -> shadow_blur.vert.inc
+[84/427] shader depth_pack.frag -> depth_pack.frag.inc
+[85/427] shader shadow_blur.frag -> shadow_blur.frag.inc
+[86/427] shader stage.vert -> stage_affine.vert.inc
+[87/427] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Release\sfx.cpp.obj
+[88/427] shader post_fx.frag -> post_fx.frag.inc
+[89/427] shader stage.frag -> stage_affine.frag.inc
+[90/427] Building CXX object src\data\CMakeFiles\oc_data.dir\Release\char_name.cpp.obj
+[91/427] Building CXX object src\save\CMakeFiles\oc_save.dir\Release\crypto.cpp.obj
+[92/427] Building CXX object src\data\CMakeFiles\oc_data.dir\Release\bestiary.cpp.obj
+[93/427] Building CXX object src\save\CMakeFiles\oc_save.dir\Release\memcard.cpp.obj
+[94/427] Building CXX object src\data\CMakeFiles\oc_data.dir\Release\tables.cpp.obj
+[95/427] Building CXX object src\data\CMakeFiles\oc_data.dir\Release\table_rows.cpp.obj
+[96/427] Building CXX object src\audio\CMakeFiles\oc_audio.dir\Release\voice.cpp.obj
+[97/427] Building CXX object src\save\CMakeFiles\oc_save.dir\Release\encrypted_zip.cpp.obj
+[98/427] Building CXX object src\save\CMakeFiles\oc_save.dir\Release\ext_save.cpp.obj
+[99/427] Building CXX object src\save\CMakeFiles\oc_save.dir\Release\cc_save.cpp.obj
+[100/427] Building CXX object src\save\CMakeFiles\oc_save.dir\Release\extras_unlocks.cpp.obj
+[101/427] Building CXX object src\save\CMakeFiles\oc_save.dir\Release\oc_saves.cpp.obj
+[102/427] Building CXX object src\save\CMakeFiles\oc_save.dir\Release\dialogue_log.cpp.obj
+[103/427] Building CXX object src\save\CMakeFiles\oc_save.dir\Release\collection.cpp.obj
+[104/427] Building CXX object src\save\CMakeFiles\oc_save.dir\Release\grid_preset.cpp.obj
+[105/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\gpu_context.cpp.obj
+[106/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\shaders.cpp.obj
+[107/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\pipeline.cpp.obj
+[108/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\buffer.cpp.obj
+[109/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\texture.cpp.obj
+[110/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\texture_registry.cpp.obj
+[111/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\character_texture.cpp.obj
+[112/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\model_tiles.cpp.obj
+[113/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\render_target.cpp.obj
+[114/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\sprite_batch.cpp.obj
+[115/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\stage_tiles.cpp.obj
+[116/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\text_batch.cpp.obj
+[117/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\mesh_pipeline.cpp.obj
+[118/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\shadow_pipeline.cpp.obj
+[119/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\particles.cpp.obj
+[120/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\screen_pass.cpp.obj
+[121/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\imgui_nav.cpp.obj
+[122/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\stage_pipeline.cpp.obj
+[123/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\post_fx.cpp.obj
+[124/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\imgui_data_screen.cpp.obj
+[125/427] Linking CXX static library src\audio\Release\oc_audio.lib
+[126/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\imgui_layer.cpp.obj
+[127/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\imgui_update_tab.cpp.obj
+[128/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\imgui_mods_tab.cpp.obj
+[129/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\fx_math.cpp.obj
+[130/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\imgui_guide.cpp.obj
+[131/427] Building CXX object src\render\CMakeFiles\oc_render.dir\Release\imgui_multiplayer.cpp.obj
+[132/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\strip_smooth.cpp.obj
+[133/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\light_extract.cpp.obj
+[134/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\emitter_system.cpp.obj
+[135/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\emitter_spawn.cpp.obj
+[136/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\object_heap.cpp.obj
+[137/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\emitter_tick.cpp.obj
+[138/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\emitter_collect.cpp.obj
+[139/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\emitter_api.cpp.obj
+[140/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\effect_slots.cpp.obj
+[141/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\soft_raster.cpp.obj
+[142/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\band_wipe.cpp.obj
+[143/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\bespoke.cpp.obj
+[144/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\sequence_player.cpp.obj
+[145/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\line_ring.cpp.obj
+[146/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\actor_script.cpp.obj
+[147/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\mesh_warp.cpp.obj
+[148/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\mesh_water.cpp.obj
+[149/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\scene_remap.cpp.obj
+[150/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\model_steer.cpp.obj
+[151/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\emitter_patch.cpp.obj
+[152/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\model_deform.cpp.obj
+[153/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\mesh_techs.cpp.obj
+[154/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\env_mesh.cpp.obj
+[155/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\death_ports.cpp.obj
+[156/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\screen_ports.cpp.obj
+[157/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\kamei_port.cpp.obj
+[158/427] Linking CXX static library src\data\Release\oc_data.lib
+[159/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\summon_ports.cpp.obj
+[160/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\ground_ports_b.cpp.obj
+[161/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\ground_ports_c.cpp.obj
+[162/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\ground_ports.cpp.obj
+[163/427] Building CXX object src\battle\CMakeFiles\oc_battle.dir\Release\rng.cpp.obj
+[164/427] Building CXX object src\battle\CMakeFiles\oc_battle.dir\Release\rules.cpp.obj
+[165/427] Building CXX object src\game\effects\CMakeFiles\oc_effects.dir\Release\bespoke\tech_ports.cpp.obj
+[166/427] Linking CXX static library src\save\Release\oc_save.lib
+[167/427] Building CXX object src\battle\CMakeFiles\oc_battle.dir\Release\opponents.cpp.obj
+[168/427] Building CXX object src\battle\CMakeFiles\oc_battle.dir\Release\versus.cpp.obj
+[169/427] Building CXX object src\battle\CMakeFiles\oc_battle.dir\Release\pac_vm.cpp.obj
+[170/427] Building CXX object src\script\CMakeFiles\oc_script.dir\Release\field_host.cpp.obj
+[171/427] Building CXX object src\battle\CMakeFiles\oc_battle.dir\Release\battle.cpp.obj
+[172/427] Building CXX object src\script\CMakeFiles\oc_script.dir\Release\field_script.cpp.obj
+[173/427] Building CXX object src\script\CMakeFiles\oc_script.dir\Release\field_vm_ops_core.cpp.obj
+[174/427] Building CXX object src\script\CMakeFiles\oc_script.dir\Release\field_vm_ext.cpp.obj
+[175/427] Building CXX object src\script\CMakeFiles\oc_script.dir\Release\field_vm_ops_scene.cpp.obj
+[176/427] Building CXX object src\script\CMakeFiles\oc_script.dir\Release\field_vm_ops_game.cpp.obj
+[177/427] Building CXX object src\script\CMakeFiles\oc_script.dir\Release\field_vm.cpp.obj
+[178/427] Building CXX object src\script\CMakeFiles\oc_script.dir\Release\field_vm_extension.cpp.obj
+[179/427] Linking CXX static library src\render\Release\oc_render.lib
+[180/427] Building CXX object src\script\CMakeFiles\oc_script.dir\Release\mod_ui.cpp.obj
+[181/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\typewriter.cpp.obj
+[182/427] Building CXX object src\script\CMakeFiles\oc_script.dir\Release\script_scan.cpp.obj
+[183/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\lowres.cpp.obj
+[184/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\window_frame.cpp.obj
+[185/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\dialogue_box.cpp.obj
+[186/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\dialogue_log_view.cpp.obj
+[187/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\keyitem_popup.cpp.obj
+[188/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\ps1_window.cpp.obj
+[189/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\monster_pick.cpp.obj
+[190/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\ps1_font.cpp.obj
+[191/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\monster_pick_screen.cpp.obj
+[192/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\feature_icons.cpp.obj
+[193/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\pause_screen.cpp.obj
+[194/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\party_screen.cpp.obj
+[195/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\world_name.cpp.obj
+[196/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\description_text.cpp.obj
+[197/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\disc_prompt.cpp.obj
+[198/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\retry_prompt.cpp.obj
+[199/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\use_flow.cpp.obj
+[200/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\scroll_text.cpp.obj
+[201/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\game_state.cpp.obj
+[202/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\main_menu.cpp.obj
+[203/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\main_menu_draw.cpp.obj
+[204/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\main_menu_main.cpp.obj
+[205/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\main_menu_equip.cpp.obj
+[206/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\main_menu_elements.cpp.obj
+D:\a\OpenCross\OpenCross\src\ui\menu\main_menu_elements.cpp(67): warning C4458: declaration of 'reach' hides class member
+D:\a\OpenCross\OpenCross\src\ui/menu/main_menu_impl.h(430): note: see declaration of 'oc::ui::MainMenu::Impl::reach'
+D:\a\OpenCross\OpenCross\src\ui\menu\main_menu_elements.cpp(333): warning C4458: declaration of 'reach' hides class member
+D:\a\OpenCross\OpenCross\src\ui/menu/main_menu_impl.h(430): note: see declaration of 'oc::ui::MainMenu::Impl::reach'
+D:\a\OpenCross\OpenCross\src\ui\menu\main_menu_elements.cpp(603): warning C4458: declaration of 'text' hides class member
+D:\a\OpenCross\OpenCross\src\ui/menu/main_menu_impl.h(124): note: see declaration of 'oc::ui::MainMenu::Impl::text'
+[207/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\main_menu_settings.cpp.obj
+[208/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\records_info.cpp.obj
+[209/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\main_menu_save.cpp.obj
+[210/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\extras.cpp.obj
+[211/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\main_menu_opencross.cpp.obj
+[212/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\main_menu_records.cpp.obj
+[213/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\main_menu_extras.cpp.obj
+[214/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\hand.cpp.obj
+[215/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\main_menu_presets.cpp.obj
+D:\a\OpenCross\OpenCross\src\ui\menu\main_menu_presets.cpp(40): warning C4458: declaration of 'text' hides class member
+D:\a\OpenCross\OpenCross\src\ui/menu/main_menu_impl.h(124): note: see declaration of 'oc::ui::MainMenu::Impl::text'
+[216/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\main_menu_options.cpp.obj
+[217/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\ps1_art.cpp.obj
+[218/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\main_menu_achievements.cpp.obj
+[219/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\menu\menu_demo.cpp.obj
+[220/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\shop\shop_logic.cpp.obj
+[221/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_anim.dir\Release\battle_seq.cpp.obj
+[222/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_anim.dir\Release\battle_numbers.cpp.obj
+[223/427] Linking CXX static library src\game\effects\Release\oc_effects.lib
+[224/427] Linking CXX static library src\battle\Release\oc_battle.lib
+[225/427] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Release\src\libchdr_bitstream.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[226/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_anim.dir\Release\battle_camera.cpp.obj
+[227/427] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Release\src\libchdr_cdrom.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[228/427] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Release\src\libchdr_chd.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[229/427] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Release\src\libchdr_codec_avhuff.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[230/427] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Release\src\libchdr_codec_cdfl.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[231/427] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Release\src\libchdr_codec_cdlz.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[232/427] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Release\src\libchdr_codec_cdzl.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[233/427] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Release\src\libchdr_codec_cdzs.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[234/427] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Release\src\libchdr_codec_flac.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[235/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\shop\shop_demo.cpp.obj
+[236/427] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Release\src\libchdr_codec_huff.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[237/427] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Release\src\libchdr_codec_lzma.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[238/427] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Release\src\libchdr_codec_zlib.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[239/427] Building CXX object src\ui\CMakeFiles\oc_ui.dir\Release\shop\shop_screen.cpp.obj
+D:\a\OpenCross\OpenCross\src\ui\shop\shop_screen.cpp(1481): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+D:\a\OpenCross\OpenCross\src\ui\shop\shop_screen.cpp(1521): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+D:\a\OpenCross\OpenCross\src\ui\shop\shop_screen.cpp(1552): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+D:\a\OpenCross\OpenCross\src\ui\shop\shop_screen.cpp(1840): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+D:\a\OpenCross\OpenCross\src\ui\shop\shop_screen.cpp(1912): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+[240/427] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Release\src\libchdr_codec_zstd.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[241/427] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Release\src\libchdr_huffman.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[242/427] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Release\src\libchdr_flac.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[243/427] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Release\deps\lzma-26.02\src\LzmaDec.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[244/427] Linking CXX static library src\script\Release\oc_script.lib
+[245/427] Building C object third_party\libchdr\CMakeFiles\chdr.dir\Release\deps\zstd-1.5.7\zstddeclib.c.obj
+cl : Command line warning D9025 : overriding '/W4' with '/w'
+[246/427] Building CXX object src\game\effects\CMakeFiles\oc_effects_gpu.dir\Release\gpu_effects.cpp.obj
+[247/427] Building CXX object src\game\effects\CMakeFiles\oc_effects_gpu.dir\Release\room_meshes.cpp.obj
+[248/427] Linking CXX static library src\ui\Release\oc_ui.lib
+[249/427] Building CXX object src\ui\title\CMakeFiles\oc_title.dir\Release\name_codec.cpp.obj
+[250/427] Building CXX object src\platform\CMakeFiles\oc_optical.dir\Release\optical.cpp.obj
+[251/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\room_lighting.cpp.obj
+[252/427] Building CXX object src\ui\title\CMakeFiles\oc_title.dir\Release\canvas.cpp.obj
+[253/427] Building CXX object src\ui\title\CMakeFiles\oc_title.dir\Release\name_entry.cpp.obj
+[254/427] Building CXX object src\ui\title\CMakeFiles\oc_title.dir\Release\title_screen.cpp.obj
+[255/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\walk_mesh.cpp.obj
+[256/427] Building CXX object src\ui\title\CMakeFiles\oc_title.dir\Release\slot_list.cpp.obj
+D:\a\OpenCross\OpenCross\src\ui\title\slot_list.cpp(568): warning C4456: declaration of 'number' hides previous local declaration
+D:\a\OpenCross\OpenCross\src\ui\title\slot_list.cpp(216): note: see declaration of 'number'
+[257/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\room_models.cpp.obj
+[258/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\room_view.cpp.obj
+[259/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\model_files.cpp.obj
+[260/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\model_mods.cpp.obj
+[261/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\model_export.cpp.obj
+[262/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\menu_rig.cpp.obj
+[263/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\actor.cpp.obj
+[264/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\mod_rooms.cpp.obj
+[265/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\disc_index.cpp.obj
+[266/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\mod_vars.cpp.obj
+[267/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\field_model_source.cpp.obj
+[268/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\button_panel.cpp.obj
+[269/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\field_input.cpp.obj
+[270/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\field_watchdog.cpp.obj
+[271/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\field_camera.cpp.obj
+[272/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\field_battle_handoff.cpp.obj
+[273/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\field_world_entity.cpp.obj
+[274/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\field_world_sim.cpp.obj
+[275/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\field_world.cpp.obj
+[276/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\field_world_collide.cpp.obj
+[277/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\field_world_dialogue.cpp.obj
+[278/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\field_world_transition.cpp.obj
+[279/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\field_world_party.cpp.obj
+[280/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\field_world_audio.cpp.obj
+[281/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\field_world_tick.cpp.obj
+[282/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\field_world_draw.cpp.obj
+D:\a\OpenCross\OpenCross\src\game\field_world_draw.cpp(638): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+D:\a\OpenCross\OpenCross\src\game\field_world_draw.cpp(638): warning C4244: 'initializing': conversion from 'int' to 'const float', possible loss of data
+D:\a\OpenCross\OpenCross\src\game\field_world_draw.cpp(638): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+D:\a\OpenCross\OpenCross\src\game\field_world_draw.cpp(638): warning C4244: 'initializing': conversion from 'int' to 'const float', possible loss of data
+[283/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\field_world_remote.cpp.obj
+[284/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\achievements.cpp.obj
+[285/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\field_world_effects.cpp.obj
+[286/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\remote_parties.cpp.obj
+[287/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\oc_achievements_ui.cpp.obj
+[288/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\route_script.cpp.obj
+[289/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\oc_achievements.cpp.obj
+[290/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\autosave.cpp.obj
+[291/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\cheats.cpp.obj
+[292/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\new_game_plus.cpp.obj
+[293/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\new_game.cpp.obj
+[294/427] Linking CXX static library src\game\battle\Release\oc_battle_anim.lib
+[295/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\randomizer.cpp.obj
+[296/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\randomizer_gather.cpp.obj
+[297/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\room_scan.cpp.obj
+[298/427] Linking CXX static library src\game\effects\Release\oc_effects_gpu.lib
+[299/427] Linking C static library third_party\libchdr\Release\chdr.lib
+[300/427] Linking CXX static library src\platform\Release\oc_optical.lib
+[301/427] Building CXX object src\game\battle\CMakeFiles\oc_versus_link.dir\Release\versus_link.cpp.obj
+[302/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\scan_service.cpp.obj
+[303/427] Building CXX object src\game\CMakeFiles\oc_game.dir\Release\records_info.cpp.obj
+[304/427] Building CXX object src\import\CMakeFiles\oc_disc.dir\Release\disc\sector_source.cpp.obj
+[305/427] Building CXX object src\game\battle\CMakeFiles\oc_versus_link.dir\Release\versus_net_link.cpp.obj
+[306/427] Building CXX object src\import\CMakeFiles\oc_disc.dir\Release\disc\disc_table.cpp.obj
+[307/427] Building CXX object src\import\CMakeFiles\oc_disc.dir\Release\disc\disc_ident.cpp.obj
+[308/427] Building CXX object src\import\CMakeFiles\oc_disc.dir\Release\disc\disc_image.cpp.obj
+[309/427] Building CXX object src\import\CMakeFiles\oc_disc.dir\Release\disc\pbp.cpp.obj
+[310/427] Building CXX object src\import\CMakeFiles\oc_disc.dir\Release\disc\chd_source.cpp.obj
+[311/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_fx.dir\Release\battle_fx.cpp.obj
+[312/427] Linking CXX static library src\ui\title\Release\oc_title.lib
+[313/427] Building CXX object src\import\CMakeFiles\oc_disc.dir\Release\disc\drive_source.cpp.obj
+[314/427] Building CXX object src\import\CMakeFiles\oc_disc.dir\Release\disc\sha256.cpp.obj
+[315/427] Building CXX object src\import\CMakeFiles\oc_disc.dir\Release\disc\disc_backend.cpp.obj
+[316/427] Linking CXX static library src\game\battle\Release\oc_battle_fx.lib
+[317/427] Building CXX object src\import\CMakeFiles\oc_disc.dir\Release\disc\disc_search.cpp.obj
+[318/427] Linking CXX static library src\game\Release\oc_game.lib
+[319/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\stage_key_light.cpp.obj
+[320/427] Building CXX object src\ui\CMakeFiles\oc_keymap.dir\Release\keymap_screen.cpp.obj
+[321/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_spell_lights.cpp.obj
+[322/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_model_cache.cpp.obj
+[323/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_fx_textures.cpp.obj
+[324/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\fx_mesh_tiles.cpp.obj
+[325/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_fx.cpp.obj
+[326/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_fx_cast.cpp.obj
+[327/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_fx_state.cpp.obj
+[328/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_fx_lights.cpp.obj
+[329/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_fx_skin.cpp.obj
+[330/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_fx_draw.cpp.obj
+[331/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_transition.cpp.obj
+[332/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_action.cpp.obj
+[333/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view.cpp.obj
+[334/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_script.cpp.obj
+[335/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_units.cpp.obj
+[336/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_sequence.cpp.obj
+[337/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\hud_sheets.cpp.obj
+[338/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_anchor.cpp.obj
+[339/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_camera.cpp.obj
+[340/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_hud.cpp.obj
+[341/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_anm.cpp.obj
+[342/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_ps1hud.cpp.obj
+[343/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_draw.cpp.obj
+[344/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_shadows.cpp.obj
+[345/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_trail.cpp.obj
+[346/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_pseudo.cpp.obj
+[347/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_showcase.cpp.obj
+[348/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_preview.cpp.obj
+[349/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\spell_preview.cpp.obj
+[350/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_pose.cpp.obj
+[351/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_ui.cpp.obj
+[352/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\texture_dump.cpp.obj
+[353/427] Linking CXX static library src\game\battle\Release\oc_versus_link.lib
+[354/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_meter.cpp.obj
+[355/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_view_versus.cpp.obj
+[356/427] Linking CXX static library src\import\Release\oc_disc.lib
+[357/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_audio.cpp.obj
+[358/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\stage_scene.cpp.obj
+[359/427] Building CXX object src\CMakeFiles\oc_source.dir\Release\app\data_source.cpp.obj
+[360/427] Building CXX object src\game\battle\CMakeFiles\oc_battle_view.dir\Release\battle_results.cpp.obj
+[361/427] Building CXX object src\movie\CMakeFiles\oc_movie.dir\Release\decoder.cpp.obj
+[362/427] Linking CXX static library src\ui\Release\oc_keymap.lib
+[363/427] Building CXX object src\movie\CMakeFiles\oc_movie.dir\Release\player.cpp.obj
+[364/427] Building CXX object src\ui\CMakeFiles\oc_menu_model.dir\Release\menu\status_model.cpp.obj
+[365/427] Building CXX object src\game\CMakeFiles\oc_flow.dir\Release\party_editor.cpp.obj
+[366/427] Building CXX object src\ui\CMakeFiles\oc_menu_model.dir\Release\menu\picker_model.cpp.obj
+[367/427] Building CXX object src\game\CMakeFiles\oc_flow.dir\Release\game_session.cpp.obj
+[368/427] Building CXX object src\ui\CMakeFiles\oc_menu_model.dir\Release\menu\enemy_model.cpp.obj
+[369/427] Linking CXX static library src\Release\oc_source.lib
+[370/427] Linking CXX static library src\movie\Release\oc_movie.lib
+[371/427] Building CXX object src\game\CMakeFiles\oc_flow.dir\Release\game_flow.cpp.obj
+[372/427] Linking CXX static library src\game\battle\Release\oc_battle_view.lib
+[373/427] Linking CXX static library src\ui\Release\oc_menu_model.lib
+[374/427] Building CXX object src\game\CMakeFiles\oc_flow.dir\Release\title_backdrop.cpp.obj
+[375/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\occ_save.cpp.obj
+[376/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\occ_dump_textures.cpp.obj
+[377/427] Building CXX object src\game\CMakeFiles\oc_flow.dir\Release\debug_tools.cpp.obj
+[378/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\occ_export_models.cpp.obj
+[379/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\occ_scan.cpp.obj
+D:\a\OpenCross\OpenCross\tools\occ_scan.cpp(315): warning C4456: declaration of 'areas' hides previous local declaration
+D:\a\OpenCross\OpenCross\tools\occ_scan.cpp(299): note: see declaration of 'areas'
+[380/427] Linking CXX static library src\game\Release\oc_flow.lib
+[381/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\occ_randomize.cpp.obj
+[382/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\occ.cpp.obj
+[383/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\octext.cpp.obj
+[384/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\ochd.cpp.obj
+[385/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\ocaudio.cpp.obj
+[386/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\ocstage.cpp.obj
+[387/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\ocprd.cpp.obj
+[388/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\ocbattle.cpp.obj
+[389/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\ocbattle_fx.cpp.obj
+[390/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\ocbattle_versus_net.cpp.obj
+[391/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\ocbattle_versus.cpp.obj
+[392/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\ocbattle_reg.cpp.obj
+[393/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\ocmovie.cpp.obj
+[394/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\ocdisc.cpp.obj
+[395/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\ocsteam.cpp.obj
+[396/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\ocguide.cpp.obj
+[397/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\ocmodelview.cpp.obj
+[398/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\model_view.cpp.obj
+[399/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\oclevels.cpp.obj
+D:\a\OpenCross\OpenCross\tools\oclevels.cpp(191): warning C4456: declaration of 'stars' hides previous local declaration
+D:\a\OpenCross\OpenCross\tools\oclevels.cpp(150): note: see declaration of 'stars'
+[400/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\tool_util.cpp.obj
+[401/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\ocdisc_audit.cpp.obj
+[402/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\__\src\game\battle\seq_tool.cpp.obj
+[403/427] Building CXX object src\CMakeFiles\opencross.dir\Release\tool_main.cpp.obj
+[404/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\__\src\game\flow_demo_main.cpp.obj
+[405/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\__\src\ui\menu\demo_main.cpp.obj
+[406/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\__\src\ui\shop\demo_main.cpp.obj
+[407/427] Building CXX object tools\CMakeFiles\oc_tools.dir\Release\__\src\game\battle\demo_main.cpp.obj
+[408/427] Building CXX object src\CMakeFiles\opencross.dir\Release\main.cpp.obj
+[409/427] Building CXX object src\CMakeFiles\opencross.dir\Release\app\app_battle.cpp.obj
+[410/427] Building CXX object src\CMakeFiles\opencross.dir\Release\app\app_debug.cpp.obj
+[411/427] Building CXX object src\CMakeFiles\opencross.dir\Release\app\app_draw.cpp.obj
+[412/427] Building CXX object src\CMakeFiles\opencross.dir\Release\app\app_boot.cpp.obj
+[413/427] Building CXX object src\CMakeFiles\opencross.dir\Release\app\app_control.cpp.obj
+[414/427] Building CXX object src\CMakeFiles\opencross.dir\Release\app\app_feedback.cpp.obj
+[415/427] Building CXX object src\CMakeFiles\opencross.dir\Release\app\app_multiplayer.cpp.obj
+[416/427] Building CXX object src\CMakeFiles\opencross.dir\Release\app\app_run.cpp.obj
+[417/427] Building CXX object src\CMakeFiles\opencross.dir\Release\app\app_route.cpp.obj
+[418/427] Building CXX object src\CMakeFiles\opencross.dir\Release\app\app_achievements.cpp.obj
+[419/427] Building CXX object src\CMakeFiles\opencross.dir\Release\app\app_sim.cpp.obj
+D:\a\OpenCross\OpenCross\src\app\app_sim.cpp(885): warning C4458: declaration of 'results' hides class member
+D:\a\OpenCross\OpenCross\src\app/app.h(788): note: see declaration of 'oc::app::App::results'
+[420/427] Building RC object src\CMakeFiles\opencross.dir\Release\opencross.rc.res
+[421/427] Linking CXX static library tools\Release\oc_tools.lib
+[422/427] Building CXX object src\CMakeFiles\opencross.dir\Release\app\app_collection.cpp.obj
+[423/427] Building CXX object src\CMakeFiles\opencross.dir\Release\app\app_randomizer.cpp.obj
+[424/427] Building CXX object src\CMakeFiles\opencross.dir\Release\app\app_dialogue_log.cpp.obj
+[425/427] Building CXX object src\CMakeFiles\opencross.dir\Release\app\app_extras.cpp.obj
+[426/427] Building CXX object src\CMakeFiles\opencross.dir\Release\app\app_source.cpp.obj
+[427/427] Linking CXX executable bin\Release\opencross.exe
