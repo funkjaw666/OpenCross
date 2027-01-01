@@ -462,10 +462,10 @@ struct BattleResults::Impl {
     // the fill, so every party row's bar is as high as the others.
     float top = y0 + kBarY, line = 1.0f, fill = kBarH - 2.0f;
     if (disc) {
-      const float rows = SY * zoom / row_step;
+      const float line_rows = SY * zoom / row_step;
       top = (std::ceil(cy(top) / row_step - 0.5f) * row_step - oy) / (SY * zoom);
-      line = std::max(1.0f, std::round(rows)) / rows;
-      fill = std::max(1.0f, std::round(fill * rows)) / rows;
+      line = std::max(1.0f, std::round(line_rows)) / line_rows;
+      fill = std::max(1.0f, std::round(fill * line_rows)) / line_rows;
     }
     rect(x0 + kBarX, top, kBarW, fill + 2.0f * line, kColBarFrame);
     if (row.level_ups > 0 && !row.shown && filled == kBarFill) {

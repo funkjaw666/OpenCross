@@ -157,17 +157,17 @@ void test_feature() {
 
 // ------------------------------------------------------------------------------------------------ the curve
 void test_curve() {
-  CHECK_EQ(exp_to_next(1), 300);
-  CHECK_EQ(exp_to_next(2), 600);
-  CHECK_EQ(exp_to_next(98), 29400);
+  CHECK_EQ(exp_to_next(1), 430);
+  CHECK_EQ(exp_to_next(2), 860);
+  CHECK_EQ(exp_to_next(98), 42140);
   CHECK_EQ(exp_to_next(99), 0);
   CHECK_EQ(exp_to_next(0), 0);
   CHECK_EQ(exp_at_level(1), 0);
-  CHECK_EQ(exp_at_level(2), 300);
-  CHECK_EQ(exp_at_level(3), 900);
-  CHECK_EQ(exp_at_level(49), 352800);
-  CHECK_EQ(exp_at_level(99), 1455300);
-  CHECK_EQ(exp_at_level(150), 1455300);
+  CHECK_EQ(exp_at_level(2), 430);
+  CHECK_EQ(exp_at_level(3), 1290);
+  CHECK_EQ(exp_at_level(49), 505680);
+  CHECK_EQ(exp_at_level(99), 2085930);
+  CHECK_EQ(exp_at_level(150), 2085930);
   CHECK_EQ(exp_at_level(-3), 0);
   // Every step is the difference of its two totals, and a total is the first experience of its level.
   for (int level = 1; level < kMaxLevel; ++level) {
@@ -179,14 +179,14 @@ void test_curve() {
   CHECK_EQ(level_of_exp(-50), 1);
   CHECK_EQ(level_of_exp(2000000000), 99);
   CHECK_EQ(level_progress(1, 0), 0);
-  CHECK_EQ(level_progress(1, 150), 500);
-  CHECK_EQ(level_progress(1, 299), 996);
-  CHECK_EQ(level_progress(2, 300), 0);
+  CHECK_EQ(level_progress(1, 215), 500);
+  CHECK_EQ(level_progress(1, 429), 997);
+  CHECK_EQ(level_progress(2, 430), 0);
   CHECK_EQ(level_progress(2, 0), 0);
   CHECK_EQ(level_progress(2, 5000), 1000);
-  CHECK_EQ(level_progress(98, exp_at_level(98) + 14700), 500);
+  CHECK_EQ(level_progress(98, exp_at_level(98) + 21070), 500);
   CHECK_EQ(level_progress(99, 0), 1000);
-  CHECK_EQ(level_progress(0, 150), 500);
+  CHECK_EQ(level_progress(0, 215), 500);
   CHECK_EQ(enemy_exp(32), 32);
   CHECK_EQ(enemy_exp(-5), 0);
   CHECK_EQ(enemy_exp(32767), 32767);
@@ -227,24 +227,24 @@ void test_off() {
 }
 
 void test_level_up() {
-  // The enemy's record max HP is its experience (its own max HP is 5 % higher, a male's): 300 is the whole step from level 1.
-  Fight fight(300);
+  // The enemy's record max HP is its experience (its own max HP is 5 % higher, a male's): 430 is the whole step from level 1.
+  Fight fight(430);
   CHECK(fight.win({make_member(0)}, levels_on()));
-  CHECK_EQ(fight.battle.unit(3).max_hp, 315);
-  CHECK_EQ(fight.battle.unit(3).exp, 300);
+  CHECK_EQ(fight.battle.unit(3).max_hp, 451);
+  CHECK_EQ(fight.battle.unit(3).exp, 430);
   const Rewards& rewards = fight.battle.rewards();
   CHECK(rewards.levels);
   CHECK(!rewards.star_up);
   CHECK_EQ(rewards.gold, 25);
-  CHECK_EQ(rewards.exp, 300);
-  CHECK_EQ(rewards.exp_gains[0], 300);
+  CHECK_EQ(rewards.exp, 430);
+  CHECK_EQ(rewards.exp_gains[0], 430);
   CHECK_EQ(rewards.level_ups[0], 1);
   // The level-up is star 0's growth: the minor growth's whole aim and then the pending delta. HP 11 + 16, ATK 13 + 20, DEF 8 + 12,
   // EVD 5 + 8, MAG 1 + 1.
   CHECK(rewards.gains[0] == (Stats{27, 33, 20, 0, 13, 2, 0}));
   const PartyMember& member = fight.battle.party()[0];
   CHECK_EQ(member.level, 2);
-  CHECK_EQ(member.exp, 300);
+  CHECK_EQ(member.exp, 430);
   CHECK(member.stat == (Stats{77, 42, 25, 85, 21, 9, 7}));
   // The new level starts as a star does: the stats are the snapshot and the next pending deltas are rolled, at star 1 (lowest rolls: 0,
   // and the 2 of max HP).
@@ -258,38 +258,38 @@ void test_level_up() {
 }
 
 void test_short_of_a_level() {
-  Fight fight(299);
+  Fight fight(429);
   CHECK(fight.win({make_member(0)}, levels_on()));
   const Rewards& rewards = fight.battle.rewards();
-  CHECK_EQ(rewards.exp, 299);
-  CHECK_EQ(rewards.exp_gains[0], 299);
+  CHECK_EQ(rewards.exp, 429);
+  CHECK_EQ(rewards.exp_gains[0], 429);
   CHECK_EQ(rewards.level_ups[0], 0);
   CHECK(rewards.gains[0] == Stats{});
   const PartyMember& member = fight.battle.party()[0];
   CHECK_EQ(member.level, 1);
-  CHECK_EQ(member.exp, 299);
+  CHECK_EQ(member.exp, 429);
   CHECK(member.stat == (Stats{50, 9, 5, 85, 8, 7, 7}));
   CHECK(member.pending == (Stats{16, 20, 12, 0, 8, 1, 0}));
 }
 
 void test_two_levels() {
-  // 900 experience are the steps from level 1 and from level 2. The second level-up grows from what the first rolled: max HP pending 2,
+  // 1290 experience are the steps from level 1 and from level 2. The second level-up grows from what the first rolled: max HP pending 2,
   // whose aim at 7 tenths is 1, so 1 + 2 more max HP.
-  Fight fight(900);
+  Fight fight(1290);
   CHECK(fight.win({make_member(0)}, levels_on()));
   const Rewards& rewards = fight.battle.rewards();
   CHECK_EQ(rewards.level_ups[0], 2);
   CHECK(rewards.gains[0] == (Stats{30, 33, 20, 0, 13, 2, 0}));
   const PartyMember& member = fight.battle.party()[0];
   CHECK_EQ(member.level, 3);
-  CHECK_EQ(member.exp, 900);
+  CHECK_EQ(member.exp, 1290);
   CHECK_EQ(member.stat[0], 80);
   CHECK(member.unlocked[12] && member.unlocked[23]);
 }
 
 void test_lv99_limit() {
   // ATK 9 with Lv 99 ATK 30: the minor growth's 13 fit, the pending 20 are cut to the 8 left. A stat at its Lv 99 value gains nothing.
-  Fight fight(300);
+  Fight fight(430);
   PartyMember member = make_member(0);
   member.lv99 = {850, 30, 5, 95, 25, 52, 43};
   CHECK(fight.win({member}, levels_on()));
@@ -298,7 +298,7 @@ void test_lv99_limit() {
   CHECK_EQ(fight.battle.rewards().gains[0][2], 0);
   CHECK_EQ(fight.battle.party()[0].pending[1], 0);
   // Max HP stops at 999 whatever the Lv 99 value.
-  Fight high(300);
+  Fight high(430);
   PartyMember tall = make_member(0);
   tall.stat[0] = tall.snap[0] = tall.hp = 990;
   tall.lv99[0] = 1200;
@@ -308,52 +308,52 @@ void test_lv99_limit() {
 }
 
 void test_shares() {
-  // The party's knocked-out member and the characters outside the party take the reserve share, 75 % of 400.
-  Fight fight(400);
+  // The party's knocked-out member and the characters outside the party take the reserve share, 75 % of 600.
+  Fight fight(600);
   BattleOptions opt = levels_on();
   opt.bench = {make_member(7), make_member(5)};
   CHECK(fight.start({make_member(0), make_member(1)}, opt));
   fight.knock_out(1);
   CHECK(fight.finish());
   const Rewards& rewards = fight.battle.rewards();
-  CHECK_EQ(rewards.exp, 400);
-  CHECK_EQ(rewards.exp_gains[0], 400);
+  CHECK_EQ(rewards.exp, 600);
+  CHECK_EQ(rewards.exp_gains[0], 600);
   CHECK_EQ(rewards.level_ups[0], 1);
-  CHECK_EQ(rewards.exp_gains[1], 300);
+  CHECK_EQ(rewards.exp_gains[1], 450);
   CHECK_EQ(rewards.level_ups[1], 1);
   CHECK_EQ(fight.battle.party()[1].level, 2);
-  CHECK_EQ(fight.battle.party()[1].exp, 300);
+  CHECK_EQ(fight.battle.party()[1].exp, 450);
   CHECK(rewards.gains[1] == (Stats{27, 33, 20, 0, 13, 2, 0}));
   CHECK(fight.battle.party()[1].stat == (Stats{77, 42, 25, 85, 21, 9, 7}));
   CHECK_EQ(rewards.bench_exp.size(), 2);
-  CHECK_EQ(rewards.bench_exp[0], 300);
-  CHECK_EQ(rewards.bench_exp[1], 300);
+  CHECK_EQ(rewards.bench_exp[0], 450);
+  CHECK_EQ(rewards.bench_exp[1], 450);
   CHECK_EQ(rewards.bench_level_ups[0], 1);
   CHECK(rewards.bench_gains[1] == (Stats{27, 33, 20, 0, 13, 2, 0}));
   CHECK_EQ(fight.battle.bench()[0].level, 2);
-  CHECK_EQ(fight.battle.bench()[1].exp, 300);
+  CHECK_EQ(fight.battle.bench()[1].exp, 450);
   CHECK(fight.battle.bench()[1].stat == (Stats{77, 42, 25, 85, 21, 9, 7}));
   // A reserve share of 0 pays them nothing, one of 100 as much as the party.
   for (const int percent : {0, 100}) {
-    Fight other(400);
+    Fight other(600);
     BattleOptions share = levels_on(100, percent);
     share.bench = {make_member(7)};
     CHECK(other.start({make_member(0), make_member(1)}, share));
     other.knock_out(1);
     CHECK(other.finish());
-    CHECK_EQ(other.battle.rewards().exp_gains[1], percent * 4);
+    CHECK_EQ(other.battle.rewards().exp_gains[1], percent * 6);
     CHECK_EQ(other.battle.party()[1].level, percent ? 2 : 1);
-    CHECK_EQ(other.battle.rewards().bench_exp[0], percent * 4);
+    CHECK_EQ(other.battle.rewards().bench_exp[0], percent * 6);
     CHECK_EQ(other.battle.bench()[0].level, percent ? 2 : 1);
   }
-  // The experience setting scales what the enemies pay before the shares: 200 % of 150 is a level for the party, 225 for the others.
-  Fight doubled(150);
+  // The experience setting scales what the enemies pay before the shares: 200 % of 215 is a level for the party, 322 for the others.
+  Fight doubled(215);
   BattleOptions rich = levels_on(200);
   rich.bench = {make_member(7)};
   CHECK(doubled.win({make_member(0)}, rich));
-  CHECK_EQ(doubled.battle.rewards().exp, 300);
+  CHECK_EQ(doubled.battle.rewards().exp, 430);
   CHECK_EQ(doubled.battle.rewards().level_ups[0], 1);
-  CHECK_EQ(doubled.battle.rewards().bench_exp[0], 225);
+  CHECK_EQ(doubled.battle.rewards().bench_exp[0], 322);
   CHECK_EQ(doubled.battle.rewards().bench_level_ups[0], 0);
 }
 
@@ -361,7 +361,7 @@ void test_roll_order() {
   // The level-ups roll in character id order whatever the party slots: characters 0 and 2 get the same pending deltas in either order.
   std::array<Stats, 2> first{}, second{};
   for (int pass = 0; pass < 2; ++pass) {
-    data::GameTables tables = make_tables(300);
+    data::GameTables tables = make_tables(430);
     GameRng rng(1234);
     NullBrain brain;
     Battle battle(tables, rng, brain);
@@ -403,7 +403,7 @@ void test_boss() {
   CHECK(fight.battle.bench()[0].stat == (Stats{50, 9, 5, 85, 8, 7, 7}));
   CHECK(fight.battle.bench()[0].pending == (Stats{16, 20, 12, 0, 8, 1, 0}));
   // At 99 stars a boss gives no star, and still pays its experience.
-  Fight last(300);
+  Fight last(430);
   last.tables.scenes[0].raw[0x1A] = 0x80;
   BattleOptions full = levels_on();
   full.growth = {99, 0, 5};
@@ -415,18 +415,18 @@ void test_boss() {
 }
 
 void test_top_level() {
-  // The step from level 98 is 29400. The level-up that reaches the top takes its growth and ends there: no new snapshot, no roll, and
-  // the experience stops at the top level's.
+  // The step from level 98 is 42140, of which the member holds 20000. The level-up that reaches the top takes its growth and ends
+  // there: no new snapshot, no roll, and the experience stops at the top level's.
   Fight fight(30000);
   PartyMember member = make_member(0);
   member.level = 98;
-  member.exp = exp_at_level(98);
+  member.exp = exp_at_level(98) + 20000;
   CHECK(fight.win({member}, levels_on()));
   const PartyMember& top = fight.battle.party()[0];
   CHECK_EQ(top.level, 99);
-  CHECK_EQ(top.exp, 1455300);
+  CHECK_EQ(top.exp, 2085930);
   CHECK_EQ(fight.battle.rewards().exp, 30000);
-  CHECK_EQ(fight.battle.rewards().exp_gains[0], 29400);
+  CHECK_EQ(fight.battle.rewards().exp_gains[0], 22140);
   CHECK_EQ(fight.battle.rewards().level_ups[0], 1);
   CHECK_EQ(top.stat[1], 42);
   CHECK(top.snap == (Stats{50, 9, 5, 85, 8, 7, 7}));
@@ -437,14 +437,14 @@ void test_top_level() {
   CHECK_EQ(again.battle.rewards().exp_gains[0], 0);
   CHECK_EQ(again.battle.rewards().level_ups[0], 0);
   CHECK(again.battle.rewards().gains[0] == Stats{});
-  CHECK_EQ(again.battle.party()[0].exp, 1455300);
-  // A level that comes without its experience counts from the level's start: level 10 begins at 13500.
+  CHECK_EQ(again.battle.party()[0].exp, 2085930);
+  // A level that comes without its experience counts from the level's start: level 10 begins at 19350.
   Fight bare(300);
   PartyMember tenth = make_member(0);
   tenth.level = 10;
   CHECK(bare.win({tenth}, levels_on()));
   CHECK_EQ(bare.battle.party()[0].level, 10);
-  CHECK_EQ(bare.battle.party()[0].exp, 13800);
+  CHECK_EQ(bare.battle.party()[0].exp, 19650);
   CHECK_EQ(bare.battle.rewards().exp_gains[0], 300);
 }
 
@@ -460,24 +460,24 @@ void test_cheats() {
   fight.knock_out(1);
   CHECK(fight.finish());
   CHECK_EQ(fight.battle.rewards().exp, 10);
-  CHECK_EQ(fight.battle.rewards().exp_gains[0], 300);
+  CHECK_EQ(fight.battle.rewards().exp_gains[0], 430);
   CHECK_EQ(fight.battle.rewards().level_ups[0], 1);
   CHECK_EQ(fight.battle.party()[0].level, 2);
-  CHECK_EQ(fight.battle.party()[0].exp, 300);
+  CHECK_EQ(fight.battle.party()[0].exp, 430);
   CHECK_EQ(fight.battle.rewards().exp_gains[1], 7);
   CHECK_EQ(fight.battle.party()[1].level, 1);
   CHECK_EQ(fight.battle.rewards().bench_exp[0], 7);
   CHECK_EQ(fight.battle.bench()[0].level, 1);
   // Growth for everyone: the knocked-out member and the characters outside the party take the whole experience.
-  Fight shared(300);
+  Fight shared(430);
   Battle::Cheats everyone;
   everyone.shared_growth = true;
   CHECK(shared.start({make_member(0), make_member(1)}, opt, everyone));
   shared.knock_out(1);
   CHECK(shared.finish());
-  CHECK_EQ(shared.battle.rewards().exp_gains[1], 300);
+  CHECK_EQ(shared.battle.rewards().exp_gains[1], 430);
   CHECK_EQ(shared.battle.party()[1].level, 2);
-  CHECK_EQ(shared.battle.rewards().bench_exp[0], 300);
+  CHECK_EQ(shared.battle.rewards().bench_exp[0], 430);
   CHECK_EQ(shared.battle.bench()[0].level, 2);
   // Both: a level for everyone in every victory.
   Fight both(10);
@@ -487,7 +487,7 @@ void test_cheats() {
   CHECK(both.finish());
   CHECK_EQ(both.battle.party()[1].level, 2);
   CHECK_EQ(both.battle.bench()[0].level, 2);
-  CHECK_EQ(both.battle.rewards().bench_exp[0], 300);
+  CHECK_EQ(both.battle.rewards().bench_exp[0], 430);
 }
 
 void test_tuning() {
@@ -545,8 +545,8 @@ void test_save() {
   SaveSlot slot;
   // Nobody has a level: the block names no side file.
   CHECK(decode_block(encode_block(slot)).tail_entry(tail_tag::kSideFile).empty());
-  slot.set_level(0, {12, 20000});
-  slot.set_level(43, {99, 1455300});
+  slot.set_level(0, {12, 30000});
+  slot.set_level(43, {99, 2085930});
   // An id that is not a character holds no level.
   slot.set_level(44, {5, 5});
   slot.set_level(-1, {5, 5});
@@ -554,8 +554,8 @@ void test_save() {
   const Bytes block = encode_block(slot);
   const SaveSlot back = decode_block(block);
   CHECK(back.tail_entry(tail_tag::kSideFile).size() == 8);
-  CHECK(back.level(0) == (CharLevel{12, 20000}));
-  CHECK(back.level(43) == (CharLevel{99, 1455300}));
+  CHECK(back.level(0) == (CharLevel{12, 30000}));
+  CHECK(back.level(43) == (CharLevel{99, 2085930}));
   CHECK(back.level(1) == CharLevel{});
   // The side file as it is written, byte for byte (saves depend on it): "OCXD", version 1, then its one section: tag 0x4C56 ("LV"), 16
   // bytes, 2 entries of {u16 id, u8 level, u32 experience}.
@@ -568,7 +568,7 @@ void test_save() {
     std::ifstream stream(store / name, std::ios::binary);
     const Bytes file((std::istreambuf_iterator<char>(stream)), std::istreambuf_iterator<char>());
     const Bytes want = {0x4F, 0x43, 0x58, 0x44, 1, 0, 0, 0, 0x56, 0x4C, 16, 0, 0, 0, 2, 0,
-                        0, 0, 12, 0x20, 0x4E, 0, 0, 43, 0, 99, 0xC4, 0x34, 0x16, 0};
+                        0, 0, 12, 0x30, 0x75, 0, 0, 43, 0, 99, 0x2A, 0xD4, 0x1F, 0};
     CHECK(file == want);
   }
   // The block alone (RDE, the PS1 game, no save folder) is a plain save: nobody has a level, and the records are the same.
@@ -588,16 +588,16 @@ void test_save() {
   set_character_names(names(51, 52), 53);
   SaveSlot added;
   added.chars[51].max_hp = 100;
-  added.set_level(51, {7, 7000});
-  added.set_level(3, {4, 2000});
+  added.set_level(51, {7, 10000});
+  added.set_level(3, {4, 3000});
   const Bytes added_block = encode_block(added);
-  CHECK(decode_block(added_block).level(51) == (CharLevel{7, 7000}));
+  CHECK(decode_block(added_block).level(51) == (CharLevel{7, 10000}));
   set_character_names(names(52, 51), 53);
   const SaveSlot swapped = decode_block(added_block);
-  CHECK(swapped.level(52) == (CharLevel{7, 7000}) && swapped.level(51) == CharLevel{} && swapped.level(3) == (CharLevel{4, 2000}));
+  CHECK(swapped.level(52) == (CharLevel{7, 10000}) && swapped.level(51) == CharLevel{} && swapped.level(3) == (CharLevel{4, 3000}));
   set_character_names(names(0, 51), 52);
   const SaveSlot gone = decode_block(added_block);
-  CHECK(gone.level(51) == CharLevel{} && gone.level(3) == (CharLevel{4, 2000}));
+  CHECK(gone.level(51) == CharLevel{} && gone.level(3) == (CharLevel{4, 3000}));
   set_character_names({}, kNumChars);
   set_wide_store({});
   std::error_code ec;
@@ -626,7 +626,7 @@ void fill_record(save::SaveChar& rec) {
 }
 
 void test_session() {
-  data::GameTables tables = make_tables(900);
+  data::GameTables tables = make_tables(1290);
   give_every_record_a_grid(tables);
   tables.growth[1][0] = 0x07;
   tables.growth[2][0] = 0x11;
@@ -639,23 +639,23 @@ void test_session() {
   fill_record(state.slot.chars[5]);
   // A character without a level of its own stands at the level of the save's stars with that level's first experience.
   CHECK(state.level(0) == (save::CharLevel{1, 0}));
-  CHECK_EQ(state.exp_to_next_level(0), 300);
+  CHECK_EQ(state.exp_to_next_level(0), 430);
   state.slot.head[save::head::kStarsTotal] = 20;
-  CHECK(state.level(0) == (save::CharLevel{21, 63000}));
-  CHECK_EQ(state.exp_to_next_level(0), 6300);
+  CHECK(state.level(0) == (save::CharLevel{21, 90300}));
+  CHECK_EQ(state.exp_to_next_level(0), 9030);
   state.slot.head[save::head::kStarsTotal] = 99;
-  CHECK(state.level(0) == (save::CharLevel{99, 1455300}));
+  CHECK(state.level(0) == (save::CharLevel{99, 2085930}));
   CHECK_EQ(state.exp_to_next_level(0), 0);
   CHECK_EQ(state.level_progress(0), 1000);
   state.slot.head[save::head::kStarsTotal] = 0;
   state.slot.set_level(5, {200, 77});
   CHECK(state.level(5) == (save::CharLevel{99, 77}));
-  state.slot.set_level(5, {3, 1000});
-  CHECK_EQ(state.exp_to_next_level(5), 800);
-  CHECK_EQ(state.level_progress(5), 111);
+  state.slot.set_level(5, {3, 1500});
+  CHECK_EQ(state.exp_to_next_level(5), 1080);
+  CHECK_EQ(state.level_progress(5), 162);
   state.slot.levels.clear();
 
-  // A won fight that pays 900: the party's character rises to level 3, the one outside takes 675 and rises to level 2. Both go into the
+  // A won fight that pays 1290: the party's character rises to level 3, the one outside takes 967 and rises to level 2. Both go into the
   // save with their stats, growth words and the grid cells of their levels; a record that never fought stays as it was. `opened` takes
   // the cells the party's new levels open, counted before the result is written.
   std::array<int, kPcSlots> opened{};
@@ -683,8 +683,8 @@ void test_session() {
   };
   CHECK(!fight(false, true).star_up);
   CHECK(opened == (std::array<int, kPcSlots>{2, 0, 0}));
-  CHECK(state.slot.level(0) == (save::CharLevel{3, 900}));
-  CHECK(state.slot.level(5) == (save::CharLevel{2, 675}));
+  CHECK(state.slot.level(0) == (save::CharLevel{3, 1290}));
+  CHECK(state.slot.level(5) == (save::CharLevel{2, 967}));
   CHECK(state.slot.level(9) == save::CharLevel{});
   const save::SaveChar& fought = state.slot.chars[0];
   CHECK(fought.max_hp == 80 && fought.atk == 42 && fought.def == 25 && fought.evd == 21 && fought.mag == 9);
@@ -699,26 +699,26 @@ void test_session() {
   CHECK_EQ(outside.unlocked[1], 0);
   CHECK_EQ(state.slot.chars[9].unlocked[0], 0);
   CHECK_EQ(state.slot.head[save::head::kStarsTotal], 0);
-  // The next fight starts from the save: level 3 with 900, and 900 more reach level 4 (1800), which opens cell 0x12 (row 1, column 8).
+  // The next fight starts from the save: level 3 with 1290, and 1290 more reach level 4 (2580), which opens cell 0x12 (row 1, column 8).
   const PartyMember again = game::party_member_from_state(tables, state, 0);
   CHECK_EQ(again.level, 3);
-  CHECK_EQ(again.exp, 900);
+  CHECK_EQ(again.exp, 1290);
   CHECK(again.snap == again.stat);
   // A boss fight gives its star to the save and opens no cells by it: only the levels do.
   CHECK(fight(true, true).star_up);
   CHECK(opened == (std::array<int, kPcSlots>{1, 0, 0}));
   CHECK_EQ(state.slot.head[save::head::kStarsTotal], 1);
   CHECK_EQ(state.slot.head[save::head::kStarsCurrent], 1);
-  CHECK(state.slot.level(0) == (save::CharLevel{4, 1800}));
-  CHECK(state.slot.level(5) == (save::CharLevel{3, 1350}));
+  CHECK(state.slot.level(0) == (save::CharLevel{4, 2580}));
+  CHECK(state.slot.level(5) == (save::CharLevel{3, 1934}));
   CHECK_EQ(state.slot.chars[0].unlocked[1], 0x180);
   CHECK_EQ(state.slot.chars[5].unlocked[1], 0x80);
   CHECK_EQ(state.slot.chars[9].unlocked[0], 0);
   // Off again, a fight leaves the levels as they are and the star growth runs: a star-up opens every record's cells of its stars.
   CHECK(fight(true, false).star_up);
   CHECK(opened == (std::array<int, kPcSlots>{}));
-  CHECK(state.slot.level(0) == (save::CharLevel{4, 1800}));
-  CHECK(state.slot.level(5) == (save::CharLevel{3, 1350}));
+  CHECK(state.slot.level(0) == (save::CharLevel{4, 2580}));
+  CHECK(state.slot.level(5) == (save::CharLevel{3, 1934}));
   CHECK_EQ(state.slot.head[save::head::kStarsTotal], 2);
   CHECK_EQ(state.slot.chars[9].unlocked[0], 0x80);
   CHECK_EQ(state.slot.chars[9].unlocked[1], 0x80);
@@ -727,8 +727,8 @@ void test_session() {
   state.slot.head[save::head::kStarsTotal] = 4;
   save::SaveSlot next;
   game::ngplus::carry_over(state.slot, next, &tables);
-  CHECK(next.level(0) == (save::CharLevel{4, 1800}));
-  CHECK(next.level(5) == (save::CharLevel{3, 1350}));
+  CHECK(next.level(0) == (save::CharLevel{4, 2580}));
+  CHECK(next.level(5) == (save::CharLevel{3, 1934}));
   CHECK(next.level(9) == save::CharLevel{});
   CHECK_EQ(next.chars[5].unlocked[1], 0x80);
   CHECK_EQ(next.chars[9].unlocked[1], 0x180);
@@ -747,7 +747,7 @@ void test_star_rules() {
   save::SaveSlot slot;
   slot.head[save::head::kStarsTotal] = 20;
   for (const size_t id : {size_t{0}, size_t{5}}) slot.chars[id].max_hp = slot.chars[id].cur_hp = 10;
-  slot.set_level(5, {2, 300});
+  slot.set_level(5, {2, 430});
   CHECK_EQ(game::newgame::repair_missed_star_ups(&tables, slot), 1);
   CHECK(slot.chars[0].max_hp > 10);
   CHECK_EQ(static_cast<int>(slot.chars[5].max_hp), 10);

@@ -228,9 +228,9 @@ inline int progress_cap(const StarRow& row) { return static_cast<short>(row.step
 // ---- classic levels (an OpenCross feature)
 // A character's level runs from 1 to kMaxLevel. A level-up gives the growth of one star, so level L holds that of the stars 0 .. L - 2.
 inline constexpr int kMaxLevel = 99;
-// The experience the step from `level` to the next one takes: 300 x level, 0 from the top level on.
+// The experience the step from `level` to the next one takes: 430 x level, 0 from the top level on.
 int exp_to_next(int level);
-// The experience a character holds when it reaches `level`: every step below it, 150 x level x (level - 1).
+// The experience a character holds when it reaches `level`: every step below it, 215 x level x (level - 1).
 int exp_at_level(int level);
 // The level a character with `exp` experience has reached.
 int level_of_exp(int exp);

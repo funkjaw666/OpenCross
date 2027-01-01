@@ -352,7 +352,7 @@ std::array<int, 7> typical_star_growth(const std::array<int, 7>& base, const std
 
 // ------------------------------------------------------------------------------------------------ classic levels
 namespace {
-constexpr int kExpPerLevel = 300;
+constexpr int kExpPerLevel = 430;
 }  // namespace
 
 int exp_to_next(int level) { return level >= 1 && level < kMaxLevel ? kExpPerLevel * level : 0; }
